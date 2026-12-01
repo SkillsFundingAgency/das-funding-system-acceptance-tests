@@ -1,7 +1,6 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
-using WireMock.Server;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 
@@ -10,7 +9,6 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 /// </summary>
 internal class StaticObjects
 {
-    internal static WireMockServer? WireMockServer;
     internal static EarningsOuterClient? EarningsOuterClient;
     internal static LearningSqlClient? ApprenticeshipsSqlClient;
     internal static EarningsSqlClient? EarningsSqlClient;
