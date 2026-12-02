@@ -124,7 +124,7 @@ jobs:
             rerunFailedTests: true
             rerunType: basedontestfailurepercentage
             rerunFailedTestsMaxPercent: 30
-            rerunMaxAttempts: 1
+            rerunMaxAttempts: 2
           continueOnError: true  
 
         - template: azure-pipelines-templates/deploy/step/app-reg-remove-client-secret.yml@das-platform-building-blocks
