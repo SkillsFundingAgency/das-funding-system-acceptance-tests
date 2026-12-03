@@ -49,8 +49,8 @@ Scenario: Price change; Costs array combinations
 	And the AgreedPrice on the earnings entity is updated to <new_total_price>
 Examples:
 	| start_date      | end_date               | agreed_price | training_code | pc_from_date    | new_total_price | training_price | epao | new_inst_amount | academic_year_string | delivery_period |
-	| currentAY-07-23 | currentAYPlusTwo-03-23 |        15000 |             2 | currentAY-07-23 |           18000 |          18000 | null |             750 | currentAY            |              12 |
-	| currentAY-07-23 | currentAYPlusTwo-03-23 |        15000 |             2 | null            |               0 | null           | null |             750 | currentAY            |              12 |
+	| currentAY-07-23 | currentAYPlusTwo-03-23 |        15000 |             2 | currentAY-07-23 |           18000 |          18000 | null |             720 | currentAY            |              12 |
+	| currentAY-07-23 | currentAYPlusTwo-03-23 |        15000 |             2 | null            |               0 | null           | null |               0 | currentAY            |              12 |
 	| currentAY-08-01 | currentAY-07-31        |        15000 |             2 | null            |           18000 |          15000 | 3000 |            1200 | currentAY            |               1 |
 
 @regression @ignoreInPREPRODandPP
