@@ -11,6 +11,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SFA.DAS.Payments.RequiredPa
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SFA.DAS.LearnerData.Events", "SFA.DAS.LearnerData.Events\SFA.DAS.LearnerData.Events.csproj", "{2C17DE2C-B3F1-45B1-89BF-4F15AA61FD66}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "LocalSetup", "LocalSetup", "{6B1E3C2A-4D5F-4A7B-9C8D-1E2F3A4B5C6D}"
+	ProjectSection(SolutionItems) = preProject
+		LocalSetup\RunMeLocallyReadMe.md = LocalSetup\RunMeLocallyReadMe.md
+		LocalSetup\EnableReadCommittedSnapshot.sql = LocalSetup\EnableReadCommittedSnapshot.sql
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU

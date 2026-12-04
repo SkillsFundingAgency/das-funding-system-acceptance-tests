@@ -3,6 +3,7 @@ using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
 using SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
+using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 using SFA.DAS.Learning.Types;
 
@@ -88,8 +89,12 @@ public class RecalculateEarningsStepDefinitions
 
         await _context.ReceiveEarningsRecalculatedEvent(testData.LearningKey);
 
-        testData.ApprenticeshipEarningsRecalculatedEvent!.DeliveryPeriods.Where(Dp => Dp.AcademicYear == Convert.ToInt16(academicYear) && Dp.Period >= deliveryPeriod).All(p => p.LearningAmount.Should().Equals(newInstalmentAmount));
-        testData.ApprenticeshipEarningsRecalculatedEvent!.DeliveryPeriods.Where(Dp => Dp.AcademicYear > Convert.ToInt16(academicYear)).All(p => p.LearningAmount.Should().Equals(newInstalmentAmount));
+        testData.ApprenticeshipEarningsRecalculatedEvent!.DeliveryPeriods
+            .Where(dp => dp.AcademicYear == Convert.ToInt16(academicYear) && dp.Period >= deliveryPeriod)
+            .Should().AllSatisfy(p => p.LearningAmount.Should().Be(newInstalmentAmount));
+        testData.ApprenticeshipEarningsRecalculatedEvent!.DeliveryPeriods
+            .Where(dp => dp.AcademicYear > Convert.ToInt16(academicYear))
+            .Should().AllSatisfy(p => p.LearningAmount.Should().Be(newInstalmentAmount));
     }
 
     [Then(@"the earnings are recalculated based on the new expected earnings (.*)")]
@@ -189,38 +194,6 @@ public class RecalculateEarningsStepDefinitions
         }, "Failed to find installments in Earnings Profile History");
     }
 
-    [Given(@"a price change event is approved")]
-    public async Task GivenAPriceChangeEventIsApproved(Table table)
-    {
-        var testData = _context.Get<TestData>();
-        var fixture = new Fixture();
-
-        var apprenticeshipPriceChangedEvent = fixture.Build<LearningPriceChangedEvent>()
-        .With(_ => _.LearningKey, Guid.Parse(table.Rows[0]["apprenticeship_key"]))
-        .With(_ => _.ApprovalsApprenticeshipId, long.Parse(table.Rows[0]["apprenticeship_id"]))
-        .With(_ => _.Episode, new LearningEpisode
-        {
-            Prices = new List<LearningEpisodePrice>
-            {
-                new LearningEpisodePrice
-                {
-                    EndPointAssessmentPrice = decimal.Parse(table.Rows[0]["assessment_price"]),
-                    StartDate = testData.OriginalStartDate.GetValueOrDefault(),
-                    EndDate = testData.PlannedEndDate.GetValueOrDefault(),
-                    TrainingPrice = decimal.Parse(table.Rows[0]["training_price"]),
-                    Key = Guid.NewGuid()
-                }
-            },
-            EmployerAccountId = long.Parse(table.Rows[0]["employer_account_id"]),
-            Ukprn = long.Parse(table.Rows[0]["provider_id"]),
-            Key = _context.Get<Learning.Types.LearningCreatedEvent>().Episode.Key
-        })
-        .With(_ => _.EffectiveFromDate, DateTime.Parse(table.Rows[0]["effective_from_date"]))
-        .With(_ => _.ApprovedDate, DateTime.Parse(table.Rows[0]["approved_date"]))
-        .Create();
-
-        await TestServiceBus.Das.SendPriceChangeApprovedMessage(apprenticeshipPriceChangedEvent);
-    }
 
     [Then("an end date changed event is published to approvals with end date (.*)")]
     public async Task EndDateChangedEventIsPublishedToApprovals(TokenisableDateTime endDate)
@@ -231,6 +204,18 @@ public class RecalculateEarningsStepDefinitions
 
         Assert.AreEqual(testData.EndDateChangedEvent.PlannedEndDate.Date, endDate.Value, "Unexpected planned end found!");
         Assert.AreEqual(testData.EndDateChangedEvent.ApprovalsApprenticeshipId, testData.CommitmentsApprenticeshipCreatedEvent.ApprenticeshipId, "Unexpected ApprenticeshipId found!" );
+    }
+
+    [Then("an approved learning updated event is published to approvals")]
+    public async Task ThenAnApprovedLearningUpdatedEventIsPublishedToApprovals()
+    {
+        var testData = _context.Get<TestData>();
+
+        await _context.ReceiveApprovedLearningUpdatedEvent(testData.LearningKey);
+
+        testData.ApprovedLearningUpdatedEvent.Should().NotBeNull();
+        testData.ApprovedLearningUpdatedEvent.LearningKey.Should().Be(testData.LearningKey);
+        testData.ApprovedLearningUpdatedEvent.ApprenticeshipId.Should().Be(testData.CommitmentsApprenticeshipCreatedEvent.ApprenticeshipId);
     }
 
     [Then("calculate {int} unapproved earnings for programme aim with amount {decimal}")]
@@ -254,6 +239,23 @@ public class RecalculateEarningsStepDefinitions
 
         Assert.AreEqual(amount, instalments.First().Amount,
             $"Expected first unapproved earning amount to be {amount} but found {instalments.First().Amount}");
+    }
+
+    [Then("a withhold payments for learning event is published")]
+    public async Task ThenAWithholdPaymentsForLearningEventIsPublished()
+    {
+        var testData = _context.Get<TestData>();
+
+        await WaitHelper.WaitForIt(() =>
+        {
+            var matchingEvent = MultipleEndpointSafeMessageHandler<WithholdPaymentsForLearningEvent>.GetMessage(
+                x => x.LearningKey == testData.LearningKey
+                     && x.UKPRN == testData.CommitmentsApprenticeshipCreatedEvent.ProviderId
+                     && x.ULN == long.Parse(testData.Uln)
+                     && x.CourseCode == testData.CommitmentsApprenticeshipCreatedEvent.TrainingCode);
+
+            return matchingEvent != null;
+        }, "Failed to find published Withhold Payments For Learning Event");
     }
 
     [Then("no earnings are calculated for the apprenticeship with training code (.*)")]

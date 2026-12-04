@@ -23,6 +23,24 @@ public class MathAndEnglishAssertionsStepDefinitions(
         testData.IsMathsAndEnglishAdded = true;
     }
 
+    [Given("Maths and English learning is recorded from (.*) for (.*) days with learnAimRef (.*) and withdrawal after (.*) days, learning support from (.*) to (.*)")]
+    [When("Maths and English learning is recorded from (.*) for (.*) days with learnAimRef (.*) and withdrawal after (.*) days, learning support from (.*) to (.*)")]
+    public async Task AddMathsAndEnglishLearningWithWithdrawalAndLearningSupport(TokenisableDateTime startDate, int duration,
+        string learnAimRef, int withdrawalOnDay, TokenisableDateTime learningSupportStartDate, TokenisableDateTime learningSupportEndDate)
+    {
+        var testData = context.Get<TestData>();
+
+        var endDate = startDate.Value.AddDays(duration - 1);
+        var withdrawalDate = startDate.Value.AddDays(withdrawalOnDay - 1);
+
+        var learnerBuilder = testData.GetLearnerDataBuilder();
+        learnerBuilder.WithMathsAndEnglish(me => me.WithCourseDetails(startDate.Value, endDate, learnAimRef, 2)
+            .WithWithdrawalDate(withdrawalDate)
+            .WithLearningSupport(learningSupportStartDate.Value, learningSupportEndDate.Value));
+
+        testData.IsMathsAndEnglishAdded = true;
+    }
+
     [When("English and Maths learning is recorded from (.*) to (.*) with learnAimRef (.*) and completion on (.*)")]
     public async Task AddMathsAndEnglishLearningWithCompletion(TokenisableDateTime startDate, TokenisableDateTime endDate, string learnAimRef, TokenisableDateTime completionDate)
     {
