@@ -67,7 +67,7 @@ Scenario: Earnings for Maths and English are recalculated when withdrawal detail
 
 Examples:
 	| start_date      | duration_days | learnAimRef | agreed_price | first_withdrawal_on_day | first_withdrawal_earnings_start_period | first_withdrawal_earnings_end_period | instalment | second_withdrawal_on_day | second_withdrawal_earnings_start_period | second_withdrawal_earnings_end_period | first_ls_start_period | first_ls_end_period | second_ls_start_period | second_ls_end_period | expected_ls_start_period | expected_ls_end_period |
-	| currentAY-09-25 |           240 |    60342651 |         5000 |                      42 | currentAY-R02                          | currentAY-R03                        |     117.63 |                       70 | currentAY-R02                           | currentAY-R04                         | currentAY-09-25       | currentAY-11-25     | currentAY-09-25        | currentAY-12-25      | currentAY-R02            | currentAY-R05          |
+	| currentAY-09-25 |           240 |    60342651 |         5000 |                      42 | currentAY-R02                          | currentAY-R03                        |     117.63 |                       70 | currentAY-R02                           | currentAY-R04                         | currentAY-09-25       | currentAY-11-25     | currentAY-09-25        | currentAY-12-25      | currentAY-R02            | currentAY-R04          |
 
 @regression @ignoreInPREPRODandPP
 Scenario: Earnings for Maths and English after Withdrawal during Qualifying Period

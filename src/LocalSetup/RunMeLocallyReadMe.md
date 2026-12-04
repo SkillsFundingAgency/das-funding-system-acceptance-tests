@@ -11,18 +11,18 @@ Work through the sections in order.
 
 Clone these alongside this repo. Repo locations to be added.
 
-| Component | Repo | Used for |
-|---|---|---|
-| System Acceptance Tests (this repo) | _TBC_ | The tests |
-| Learning (inner API, functions, database) | _TBC_ | Learning service |
-| Apprenticeship Earnings (inner API, message handlers, database) | _TBC_ | Earnings service |
-| LearnerData API (inner API, database) | _TBC_ | Stores learner data submitted by providers |
-| LearnerData outer API | _TBC_ | Outer API the tests call |
-| LearnerData Jobs (ProcessLearners function) | _TBC_ | Picks up `LearnerDataEvent` and calls the Jobs outer API |
-| LearnerDataJobs outer API | _TBC_ | Course lookup, then saves to the LearnerData inner API |
-| API stub (WireMock) | _TBC_ | Approvals and other HTTP stubs |
-| Commitments stubs (node) | _TBC_ | Courses, collection calendar and SLD data stubs |
-| Courses database | _TBC_ | The tests update `dbo.ApprenticeshipFunding` |
+| Component | Repo |
+|---|---|
+| System Acceptance Tests (this repo) | This Repo|
+| Learning | https://github.com/SkillsFundingAgency/das-learning |
+| Apprenticeship Earnings | https://github.com/SkillsFundingAgency/das-funding-apprenticeship-earnings |
+| LearnerData API | https://github.com/SkillsFundingAgency/das-learner-data-api |
+| LearnerData outer API | https://github.com/SkillsFundingAgency/das-apim-endpoints |
+| LearnerData Jobs | https://github.com/SkillsFundingAgency/das-learner-data-jobs |
+| LearnerDataJobs outer API | https://github.com/SkillsFundingAgency/das-apim-endpoints |
+| API stub (WireMock) | https://github.com/SkillsFundingAgency/das-api-stub |
+| Commitments stubs (node) | https://github.com/SkillsFundingAgency/das-commitments-stubs |
+| Courses database | https://github.com/SkillsFundingAgency/das-courses-api |
 
 ---
 
@@ -38,17 +38,14 @@ Clone these alongside this repo. Repo locations to be added.
 
 ### Azure Service Bus
 
-- An emulator is not supported. You need a **real Azure Service Bus namespace**, and the shared local/dev namespace works.
+- You need a **real Azure Service Bus namespace**
 - Auth is `DefaultAzureCredential`:
   - Run `az login` with an account that has the **Azure Service Bus Data Owner** role on the namespace.
 - All endpoints publish to and subscribe from topic **`bundle-1`**.
 - The tests create and delete their own queue and subscription for each run.
-- **NServiceBus function apps start their endpoint lazily, on the first message.** Their `bundle-1` subscriptions are not created on startup. If an app never receives its first message, create its subscription manually:
-  1. Forward to the app's queue.
-  2. Delete the `$Default` rule.
-  3. Add a SQL rule on `[NServiceBus.EnclosedMessageTypes]`.
+- `SFA.DAS.LearnerData.Functions.ProcessLearners` requires its subscription to be created manually `SFA.DAS.LearnerData.Events.LearnerDataEvent`.
 
-  This applies to `SFA.DAS.LearnerData.Functions.ProcessLearners`, which handles `SFA.DAS.LearnerData.Events.LearnerDataEvent`.
+
 
 ### SQL Server
 
@@ -73,13 +70,13 @@ Publish each database project to your local SQL Server:
 | `SFA.DAS.Funding.ApprenticeshipEarnings.Database` | Apprenticeship Earnings |
 | `SFA.DAS.Learning.Database` (default name `SFA.DAS.Apprenticeships.Database`) | Learning |
 | `SFA.DAS.LearnerData.Database` | LearnerData API |
-| Courses database | _TBC_ |
+| Courses database | CoursesApi |
 
 
 
 ### 3.2 Enable read committed snapshot on all databases
 
-Run **[`EnableReadCommittedSnapshot.sql`](EnableReadCommittedSnapshot.sql)** against your local SQL Server. If your database names differ, edit the list at the top of the script first.
+Run **[`EnableReadCommittedSnapshot.sql`](EnableReadCommittedSnapshot.sql)** against your local SQL Server.
 
 **Why:** Azure SQL Database has `READ_COMMITTED_SNAPSHOT` ON by default, but a local publish leaves it OFF.
 
@@ -90,13 +87,7 @@ Run **[`EnableReadCommittedSnapshot.sql`](EnableReadCommittedSnapshot.sql)** aga
 
 ### 3.3 Azurite config
 
-Load a `Configuration` table row for each app in section 4. _Details to follow._
-
-### 3.4 Service Bus
-
-1. Run `az login`.
-2. Make sure your account has the Data Owner role on the namespace.
-3. Create any subscriptions that don't create themselves (see section 2).
+TBD
 
 ---
 
@@ -119,19 +110,6 @@ Start these before running the tests:
 | LearnerData Jobs: ProcessLearners | Azure Function (NServiceBus) | 7261 |
 | LearnerDataJobs outer API | API | 7054 (https) |
 
-Notes:
 
-- The LearnerData outer API and the LearnerData InnerApi both build an exe called `SFA.DAS.LearnerData.Api.exe`. If your app runner tracks processes by exe name, check that both are actually running, for example by opening `https://localhost:5248/ping`.
-- Restart the LearnerData outer API after changing stub data, because it caches standards.
 
 ---
-
-## 5. Troubleshooting
-
-| Symptom | Likely cause |
-|---|---|
-| `OneTimeSetUp` SQL `Execution Timeout Expired` | Read committed snapshot is off. Re-run step 3.2. |
-| `Unable to find LearnerData for Uln` | The LearnerData Jobs chain isn't running, or the ProcessLearners subscription is missing. |
-| `MessagingEntityNotFound` | A queue or subscription is missing on the Service Bus namespace. |
-| Connection refused on a localhost port | An app isn't running, or it's on its http port instead of https. |
-| Messages in a `*-error` queue | A downstream call failed. Check that app's log. |

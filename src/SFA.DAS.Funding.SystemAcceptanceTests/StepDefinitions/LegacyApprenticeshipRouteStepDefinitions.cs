@@ -31,4 +31,24 @@ public class LegacyApprenticeshipRouteStepDefinitions(ScenarioContext context, L
 
         Assert.IsNull(earnings, "Expected no Earnings record to exist for this Learning, but one was found");
     }
+
+    [Then(@"the learning is stored in earnings without on-programme earnings")]
+    public void ThenTheLearningIsStoredInEarningsWithoutOnProgrammeEarnings()
+    {
+        var testData = context.Get<TestData>();
+
+        var earnings = earningsSqlClient.GetApprenticeshipEarningsEntityModel(testData.LearningKey);
+
+        earnings.Should().NotBeNull("legacy learnings are stored in Earnings");
+
+        // Legacy learnings get a blank earnings profile; any employer hiring grant is held in AdditionalPayments and is not checked here
+        earnings!.Episodes.Should().NotBeEmpty("the legacy learning should have an episode in Earnings");
+        earnings!.Episodes.Should().AllSatisfy(episode =>
+        {
+            episode.EarningsProfile.Should().NotBeNull("each legacy episode should have a blank earnings profile");
+            episode.EarningsProfile.OnProgramTotal.Should().Be(0);
+            episode.EarningsProfile.CompletionPayment.Should().Be(0);
+            episode.EarningsProfile.Instalments.Should().BeEmpty("legacy learnings should have no on-programme instalments");
+        });
+    }
 }
