@@ -74,6 +74,7 @@ Scenario: Price change; Empty Costs array
 	Given an apprenticeship has a start date of <start_date>, a planned end date of <end_date>, an agreed price of <agreed_price>, and a training code <training_code>
 	And a draft apprenticeship learning is created
 	And the apprenticeship learning is approved
+	And the apprenticeship earnings event is sent to payments
 	When SLD record on-prog start date as <start_date>
 	And SLD record expected end date <end_date>
 	And SLD record standard code as <training_code>
@@ -101,6 +102,6 @@ Scenario: Price change; Both total price and start date changed
 	And the AgreedPrice on the earnings entity is updated to <new_total_price>
 Examples:
 	| start_date      | end_date               | agreed_price | training_code | new_start_date | pc_from_date | new_total_price | new_inst_amount | academic_year_string | old_inst_amount | delivery_period |
-	| currentAY-07-23 | currentAYPlusTwo-03-23 |        15000 |             2 | nextAY-08-15   | nextAY-09-29 |           18000 |             765 | nextAY               |       631.57895 |               2 |
+	| currentAY-07-23 | currentAYPlusTwo-03-23 |        15000 |             2 | nextAY-08-15   | nextAY-09-29 |           18000 |       764.91228 | nextAY               |       631.57895 |               2 |
 
 

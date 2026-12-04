@@ -8,6 +8,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship;
 [Binding]
 public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext context, LearningSqlClient learningSqlClient)
 {
+    [Given("the {word} earnings event is sent to payments")]
     [Then("the {word} earnings event is sent to payments")]
     public async Task ThenSendTheApprovedEarningsToPayments(string learningType)
     {
