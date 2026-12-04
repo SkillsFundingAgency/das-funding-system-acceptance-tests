@@ -15,6 +15,15 @@ public class BeforeScenarioHooks
         }
     }
 
+    [BeforeScenario("ignoreInLOCAL", Order = 0)]
+    public static void SkipScenarioInLocal()
+    {
+        if (string.Equals(Configurator.EnvironmentName, "LOCAL", StringComparison.OrdinalIgnoreCase))
+        {
+            Assert.Ignore($"Scenario skipped in environment '{Configurator.EnvironmentName}'.");
+        }
+    }
+
     [BeforeScenario(Order = 1)]
     public void BeforeScenarioHook(ScenarioContext context)
     {
@@ -23,12 +32,6 @@ public class BeforeScenarioHooks
         Console.WriteLine($"Begin Scenario {context.ScenarioInfo.Title}");
         PopulateContextTestData(context);
         RegisterDependencies(context);
-    }
-
-    [BeforeScenario]
-    public void AssignContextToSingletons(ScenarioContext context)
-    {
-        StaticObjects.LearnerDataOuterApiHelper.SetContext(context);
     }
 
     private static void PopulateContextTestData(ScenarioContext context)

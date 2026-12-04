@@ -1,4 +1,5 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
+using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Configuration;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 using SFA.DAS.Payments.EarningEvents.Messages.External;
 using System.Globalization;
@@ -10,6 +11,7 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
 {
     [Given("the {word} earnings event is sent to payments")]
     [Then("the {word} earnings event is sent to payments")]
+    [When("the {word} earnings event is sent to payments")]
     public async Task ThenSendTheApprovedEarningsToPayments(string learningType)
     {
         var testData = context.Get<TestData>();
@@ -39,25 +41,25 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
     {
         await ThenSendTheApprovedEarningsToPayments(learningType);
 
-        var testData = context.Get<TestData>();
-        var growthAndSkillsPaymentsEvent = GetCapturedGrowthAndSkillsPaymentsEvent(learningType, testData);
-
-        var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
-
-        periods.Count.Should().Be(table.Rows.Count,
-            "expected number of payments periods should match expected rows");
-
-        table.Rows.All(row =>
+        await AssertCapturedEventWithRetry(learningType, growthAndSkillsPaymentsEvent =>
         {
-            var expectedDeliveryPeriod = int.Parse(GetCellValue(row, "deliveryPeriod"), CultureInfo.InvariantCulture);
-            var expectedAmount = decimal.Parse(GetCellValue(row, "amount"), CultureInfo.InvariantCulture);
-            var expectedTypes = GetExpectedTypeAliases(GetCellValue(row, "type"));
+            var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
 
-            return periods.Any(period =>
-                period.DeliveryPeriod == expectedDeliveryPeriod &&
-                expectedTypes.Contains(period.EarningType, StringComparer.OrdinalIgnoreCase) &&
-                period.Amount == expectedAmount);
-        }).Should().BeTrue("expected payments periods should match expected values");
+            periods.Count.Should().Be(table.Rows.Count,
+                "expected number of payments periods should match expected rows");
+
+            table.Rows.All(row =>
+            {
+                var expectedDeliveryPeriod = int.Parse(GetCellValue(row, "deliveryPeriod"), CultureInfo.InvariantCulture);
+                var expectedAmount = decimal.Parse(GetCellValue(row, "amount"), CultureInfo.InvariantCulture);
+                var expectedTypes = GetExpectedTypeAliases(GetCellValue(row, "type"));
+
+                return periods.Any(period =>
+                    period.DeliveryPeriod == expectedDeliveryPeriod &&
+                    expectedTypes.Contains(period.EarningType, StringComparer.OrdinalIgnoreCase) &&
+                    period.Amount == expectedAmount);
+            }).Should().BeTrue("expected payments periods should match expected values");
+        });
     }
 
     [Then("the {word} incentive earning {word} sent to payments for provider & employer")]
@@ -107,39 +109,45 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
     }
 
     [Then("(.*) learning support earnings are sent to payments from periods (.*) to (.*)")]
+    [When("(.*) learning support earnings are sent to payments from periods (.*) to (.*)")]
     public async Task ThenLearningSupportEarningsAreSentToPaymentsFromPeriods(string learningType, TokenisablePeriod learningSupportStart, TokenisablePeriod learningSupportEnd)
     {
-        var testData = context.Get<TestData>();
-        var growthAndSkillsPaymentsEvent = GetCapturedGrowthAndSkillsPaymentsEvent(learningType, testData);
+        var startPeriod = learningSupportStart.Value;
+        var endPeriod = learningSupportEnd.Value;
 
-        var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
-
-        var learningSupportPeriods = periods
-            .Where(x => x.EarningType.Contains("LearningSupport", StringComparison.OrdinalIgnoreCase))
-            .Select(x => new Period(
-                x.AcademicYear,
-                x.DeliveryPeriod))
-            .ToList();
-
-        learningSupportPeriods.Should().NotBeEmpty("expected learning support earnings to be sent to payments");
-
-        learningSupportPeriods.Should().NotContain(x =>
-                x.IsBefore(learningSupportStart.Value),
-            $"Expected no Learning Support payment earnings before {learningSupportStart.Value.ToCollectionPeriodString()}");
-
-        learningSupportPeriods.Should().NotContain(x =>
-                learningSupportEnd.Value.IsBefore(x),
-            $"Expected no Learning Support payment earnings after {learningSupportEnd.Value.ToCollectionPeriodString()}");
-
-        while (learningSupportStart.Value.IsBefore(learningSupportEnd.Value.GetNextPeriod()))
+        await AssertCapturedEventWithRetry(learningType, growthAndSkillsPaymentsEvent =>
         {
-            learningSupportPeriods.Should().ContainSingle(x =>
-                x.AcademicYear == learningSupportStart.Value.AcademicYear &&
-                x.PeriodValue == learningSupportStart.Value.PeriodValue,
-                $"Expected a single Learning Support payment earning for {learningSupportStart.Value.ToCollectionPeriodString()}");
+            var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
 
-            learningSupportStart.Value = learningSupportStart.Value.GetNextPeriod();
-        }
+            var learningSupportPeriods = periods
+                .Where(x => x.EarningType.Contains("LearningSupport", StringComparison.OrdinalIgnoreCase))
+                .Select(x => new Period(
+                    x.AcademicYear,
+                    x.DeliveryPeriod))
+                .ToList();
+
+            learningSupportPeriods.Should().NotBeEmpty("expected learning support earnings to be sent to payments");
+
+            learningSupportPeriods.Should().NotContain(x =>
+                    x.IsBefore(startPeriod),
+                $"Expected no Learning Support payment earnings before {startPeriod.ToCollectionPeriodString()}");
+
+            learningSupportPeriods.Should().NotContain(x =>
+                    endPeriod.IsBefore(x),
+                $"Expected no Learning Support payment earnings after {endPeriod.ToCollectionPeriodString()}");
+
+            // Use a local cursor so each retry attempt starts from the beginning of the range
+            var current = startPeriod;
+            while (current.IsBefore(endPeriod.GetNextPeriod()))
+            {
+                learningSupportPeriods.Should().ContainSingle(x =>
+                    x.AcademicYear == current.AcademicYear &&
+                    x.PeriodValue == current.PeriodValue,
+                    $"Expected a single Learning Support payment earning for {current.ToCollectionPeriodString()}");
+
+                current = current.GetNextPeriod();
+            }
+        });
     }
 
     [Then("no {word} learning support earnings are sent to payments")]
@@ -165,6 +173,30 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
         periods.Should().BeEmpty("expected no apprenticeship earnings periods to be sent to payments");
     }
 
+    [Then("the {word} earnings to payments event has no instalments after the delivery period {word} and academic year {word}")]
+    [When("the {word} earnings to payments event has no instalments after the delivery period {word} and academic year {word}")]
+    public async Task ThenEarningsToPaymentsEventHasNoInstalmentsAfterPeriod(string learningType, string deliveryPeriod, string academicYear)
+    {
+        await AssertCapturedEventWithRetry(learningType, growthAndSkillsPaymentsEvent =>
+        {
+            var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
+
+            if (deliveryPeriod.Equals("null", StringComparison.OrdinalIgnoreCase))
+            {
+                periods.Should().BeEmpty("expected no instalments in payments event when withdrawal happens from the start of learning");
+                return;
+            }
+
+            var expectedDeliveryPeriod = Convert.ToByte(deliveryPeriod, CultureInfo.InvariantCulture);
+            var expectedAcademicYear = Convert.ToInt16(academicYear, CultureInfo.InvariantCulture);
+
+            periods.Should().OnlyContain(period =>
+                    period.AcademicYear < expectedAcademicYear ||
+                    (period.AcademicYear == expectedAcademicYear && period.DeliveryPeriod <= expectedDeliveryPeriod),
+                $"expected no earnings periods after delivery period {expectedDeliveryPeriod} in academic year {expectedAcademicYear} in the payments event");
+        });
+    }
+
     [Then("the EnglishAndMaths and on programme earnings to payments events have different learning key and earning version")]
     public void ThenEnglishAndMathsAndOnProgrammeEventsHaveDifferentLearningKeyAndEarningVersion()
     {
@@ -184,6 +216,62 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
         englishAndMathsEvent.Command.EarningsId
             .Should().NotBe(onProgrammeEvent.Command.EarningsId,
                 "EnglishAndMaths and on programme events should have different EarningsId'svalues");
+    }
+
+    /// <summary>
+    /// Runs the assertion against the captured payments event. If it fails, a newer event for the same
+    /// learner and course type may still be on its way (e.g. after a resubmission the first, stale event
+    /// can be captured before the recalculated one arrives). So keep picking up newer events and
+    /// re-asserting until it passes or EventWaitTimeInSeconds elapses; then the last failure is reported.
+    /// </summary>
+    private async Task AssertCapturedEventWithRetry(string learningType, Action<GrowthAndSkillsPaymentsRecalculatedEvent> assertion)
+    {
+        var testData = context.Get<TestData>();
+        var courseType = NormalizeLearningType(learningType);
+        var endTime = DateTime.Now.AddSeconds(Configurator.GetConfiguration().EventWaitTimeInSeconds);
+
+        while (true)
+        {
+            var growthAndSkillsPaymentsEvent = GetCapturedGrowthAndSkillsPaymentsEvent(learningType, testData);
+
+            try
+            {
+                assertion(growthAndSkillsPaymentsEvent);
+                return;
+            }
+            catch (Exception) when (DateTime.Now < endTime)
+            {
+                // Swallow and retry with a newer event, if one arrives before the timeout
+            }
+
+            await Task.Delay(TimeSpan.FromMilliseconds(500));
+
+            var learnerKey = growthAndSkillsPaymentsEvent.Command.Learner.LearnerKey;
+            var newerEvent = GrowthAndSkillsPaymentsRecalculatedEventHandler
+                .GetMessage(x => x.Command.Learner.LearnerKey == learnerKey &&
+                                 x.Command.Training.CourseType == courseType);
+
+            if (newerEvent != null)
+            {
+                SetCapturedGrowthAndSkillsPaymentsEvent(courseType, testData, newerEvent);
+            }
+        }
+    }
+
+    private static void SetCapturedGrowthAndSkillsPaymentsEvent(CourseType courseType, TestData testData, GrowthAndSkillsPaymentsRecalculatedEvent growthAndSkillsPaymentsEvent)
+    {
+        switch (courseType)
+        {
+            case CourseType.Apprenticeship:
+                testData.ApprenticeshipGrowthAndSkillsPaymentsEvent = growthAndSkillsPaymentsEvent;
+                break;
+            case CourseType.FunctionalSkill:
+                testData.MathsAndEnglishGrowthAndSkillsPaymentsEvent = growthAndSkillsPaymentsEvent;
+                break;
+            case CourseType.ShortCourse:
+                testData.ShortCourseGrowthAndSkillsPaymentsEvent = growthAndSkillsPaymentsEvent;
+                break;
+        }
     }
 
     private static string GetCellValue(DataTableRow row, params string[] columnNames)
@@ -227,7 +315,7 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
         await WaitHelper.WaitForIt(() =>
         {
             growthAndSkillsPaymentsEvent = GrowthAndSkillsPaymentsRecalculatedEventHandler
-                .GetMessage(x => x.Command.Learner.LearnerKey == learnerKey &&
+                .GetMessage(x => x.Command.Learner.LearnerKey == learnerKey && 
                                 x.Command.Training.CourseType == courseType);
 
             return growthAndSkillsPaymentsEvent != null;
