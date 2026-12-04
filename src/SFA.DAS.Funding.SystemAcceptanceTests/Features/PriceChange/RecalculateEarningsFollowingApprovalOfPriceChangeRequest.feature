@@ -5,7 +5,7 @@ I want my earnings to reflect approved changes to the total price
 So that I am paid the correct amount
 
 ** Note that the training code used in the below examples have Funding Band Max value set as below: **
-** training_code 1 = 17,000 **
+** training_code 1 = 19,000 (band effective from 2025-07-07) **
 ** training_code 2 = 18,000 **
 
 Example 1: Price Rise in year 1 - New Price at Funding Band Max
@@ -31,7 +31,7 @@ Scenario: Price change - Total price change ONLY - recalc earnings
 Examples:
 	| start_date      | end_date     | agreed_price | training_code | pc_from_date    | new_total_price | new_inst_amount | academic_year_string | old_inst_amount | delivery_period |
 	| currentAY-08-23 | nextAY-04-23 |        15000 |             2 | currentAY-08-29 |           18000 |             720 | currentAY            |             600 |               1 |
-	| currentAY-08-24 | nextAY-04-24 |        15000 |             1 | currentAY-09-23 |           18000 |          684.21 | currentAY            |             600 |               2 |
+	| currentAY-08-24 | nextAY-04-24 |        15000 |             1 | currentAY-09-23 |           20000 |       768.42105 | currentAY            |             600 |               2 |
 	| currentAY-08-25 | nextAY-04-25 |        15000 |             2 | nextAY-12-01    |           18000 |            1200 | nextAY               |             600 |               5 |
 	| currentAY-08-26 | nextAY-04-26 |        15000 |             1 | nextAY-08-01    |            8000 |            -100 | nextAY               |             600 |               1 |
 	| currentAY-08-27 | nextAY-04-27 |        15000 |             2 | currentAY-08-29 |           18000 |             720 | currentAY            |             600 |               1 |
