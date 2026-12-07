@@ -9,7 +9,9 @@ Scenario: Apprenticeship with a start date before 01 August 2026 generates no ea
 	When a draft apprenticeship learning is created
 	And the apprenticeship learning is approved
 	Then the learning is created
-	And the learning is stored in earnings without on-programme earnings
+	And no earnings are generated for the apprenticeship
+	# TODO 10.2: replace the line above with the line below once Earnings stores non-opted-in learnings
+	#And the learning is stored in earnings without on-programme earnings
 
 @regression
 Scenario: Apprenticeship for a non-enrolled provider generates no earnings
@@ -18,4 +20,6 @@ Scenario: Apprenticeship for a non-enrolled provider generates no earnings
 	When a draft apprenticeship learning is created
 	And the apprenticeship learning is approved
 	Then the learning is created
-	And the learning is stored in earnings without on-programme earnings
+	And no earnings are generated for the apprenticeship
+	# TODO 10.2: replace the line above with the line below once Earnings stores non-opted-in learnings
+	#And the learning is stored in earnings without on-programme earnings

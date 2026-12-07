@@ -9,4 +9,6 @@ Scenario: Legacy approval route creates learning but does not generate on-progra
 	Given an apprenticeship has a start date of currentAY-08-23, a planned end date of nextAY-08-23, an agreed price of 15000, and a training code 2
 	When the apprenticeship commitment is approved via the legacy route
 	Then the learning is created
-	And the learning is stored in earnings without on-programme earnings
+	And no earnings are generated for the apprenticeship
+	# TODO 10.2: replace the line above with the line below once Earnings stores non-opted-in learnings
+	#And the learning is stored in earnings without on-programme earnings

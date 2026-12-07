@@ -22,6 +22,13 @@
                 .FirstOrDefault();
         }
 
+        public LearnerData? GetLearnerData(long uln, int trainingCode)
+        {
+            return
+                _sqlServerClient.GetList<LearnerData>($"SELECT * FROM [dbo].[LearnerData] WHERE [ULN] = {uln} AND [TrainingCode] = {trainingCode}")
+                .FirstOrDefault();
+        }
+
         public class LearnerData
         {
             public long ULN { get; set; }
