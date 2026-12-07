@@ -151,3 +151,4 @@ Scenario: English and Maths course withdrawn from the start then reinstated
 	And SLD submit updated learners details
 	Then Maths and English earnings are generated from periods currentAY-R01 to currentAY-R05 with instalment amount 94.20 for learnAimRef 60075880
 	And the functionalSkill earnings event is sent to payments
+	And no functionalSkill learning support earnings are sent to payments
