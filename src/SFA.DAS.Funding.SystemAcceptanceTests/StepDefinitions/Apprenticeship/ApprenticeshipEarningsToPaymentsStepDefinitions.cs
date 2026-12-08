@@ -36,6 +36,26 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
         }
     }
 
+    [Then("no further {word} earnings event is sent to payments")]
+    public async Task ThenNoFurtherEarningsEventIsSentToPayments(string learningType)
+    {
+        var testData = context.Get<TestData>();
+        var courseType = NormalizeLearningType(learningType);
+
+        Guid? learnerKey = null;
+        await WaitHelper.WaitForIt(() =>
+        {
+            learnerKey = learningSqlClient.TryGetApprenticeshipByUln(testData.Uln)?.Learner?.Key;
+            return learnerKey != null;
+        }, "Failed to find the expected learner in learning DB");
+
+        await WaitHelper.WaitForUnexpected(() =>
+            GrowthAndSkillsPaymentsRecalculatedEventHandler.GetMessage(x =>
+                x.Command.Learner.LearnerKey == learnerKey &&
+                x.Command.Training.CourseType == courseType) != null,
+            $"Unexpected growth and skills payments recalculated event found for learner key {learnerKey} and course type {courseType}");
+    }
+
     [Then("send the (.*) approved earnings to payments")]
     public async Task ThenSendTheApprovedEarningsToPayments(string learningType, Table table)
     {

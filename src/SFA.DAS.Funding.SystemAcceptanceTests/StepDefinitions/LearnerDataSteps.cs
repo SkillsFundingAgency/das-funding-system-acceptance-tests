@@ -18,20 +18,15 @@ public class LearnerDataSteps(ScenarioContext context, LearnerDataOuterApiHelper
             .OrderBy(x => x.StartDate)
             .First().StandardCode;
 
+        SFA.DAS.LearnerData.Events.LearnerDataEvent? publishedEvent = null;
         await WaitHelper.WaitForIt(() =>
         {
-            var publishedEvent = LearnerDataEventHandler.GetMessage(x => x.ULN == long.Parse(testData.Uln));
-            if (publishedEvent == null)
-            {
-                return false;
-            }
-
-            Assert.AreEqual(expectedStandardCode, publishedEvent.StandardCode,
-                $"Expected StandardCode {expectedStandardCode} from earliest start date delivery but found {publishedEvent.StandardCode}");
-
-
-            return true;
+            publishedEvent = LearnerDataEventHandler.GetMessage(x => x.ULN == long.Parse(testData.Uln));
+            return publishedEvent != null;
         }, "Failed to find published LearnerDataEvent for the learner.");
+
+        Assert.AreEqual(expectedStandardCode, publishedEvent!.StandardCode,
+            $"Expected StandardCode {expectedStandardCode} from earliest start date delivery but found {publishedEvent.StandardCode}");
     }
 
     [Then("the progression learning with training code (.*) and start date (.*) is added to Learner Data db")]

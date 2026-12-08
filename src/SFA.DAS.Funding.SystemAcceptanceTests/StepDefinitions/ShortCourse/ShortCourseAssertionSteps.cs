@@ -378,20 +378,18 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
             return earningsModel?.Count > 0;
         }, "Failed to find short course earnings entity.");
 
+        // Filter on UKPRN as well as ULN: in change of provider scenarios each provider's record publishes its own
+        // LearnerDataEvent for the same ULN, and GetMessage clears every match, so a ULN-only filter can take the wrong one
+        LearnerData.Events.LearnerDataEvent? publishedEvent = null;
         await WaitHelper.WaitForIt(() =>
         {
-            var publishedEvent = LearnerDataEventHandler.GetMessage(x => x.ULN == long.Parse(testData.Uln));
-            if (publishedEvent != null)
-            {
-                Assert.AreEqual(ukprn, publishedEvent.UKPRN, "UKPRN does not match");
-                Assert.AreEqual(LearnerData.Events.LearningType.ApprenticeshipUnit, publishedEvent.LearningType, "LearningType does not match");
-                //Assert.AreEqual(shortCourseOnProgramme.CourseCode, publishedEvent.StandardCode.ToString(), "StandardCode does not match"); TODO assert this correctly when we build 1607, might be called LARSCode on the event
-                Assert.AreEqual((int)earningsModel!.GetEpisode(ukprn, shortCourseOnProgramme.CourseCode).CoursePrice, publishedEvent.TrainingPrice, "TrainingPrice does not match CoursePrice");
+            publishedEvent = LearnerDataEventHandler.GetMessage(x => x.ULN == long.Parse(testData.Uln) && x.UKPRN == ukprn);
+            return publishedEvent != null;
+        }, $"Failed to find published LearnerDataEvent for UKPRN {ukprn}.");
 
-                return true;
-            }
-            return false;
-        }, "Failed to find published LearnerDataEvent.");
+        Assert.AreEqual(LearnerData.Events.LearningType.ApprenticeshipUnit, publishedEvent!.LearningType, "LearningType does not match");
+        //Assert.AreEqual(shortCourseOnProgramme.CourseCode, publishedEvent.StandardCode.ToString(), "StandardCode does not match"); TODO assert this correctly when we build 1607, might be called LARSCode on the event
+        Assert.AreEqual((int)earningsModel!.GetEpisode(ukprn, shortCourseOnProgramme.CourseCode).CoursePrice, publishedEvent.TrainingPrice, "TrainingPrice does not match CoursePrice");
     }
 
     [Then("the learner ref is not stored and the short course data is not sent to approvals")]
