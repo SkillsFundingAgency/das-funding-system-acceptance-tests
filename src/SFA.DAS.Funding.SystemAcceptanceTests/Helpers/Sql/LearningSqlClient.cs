@@ -161,16 +161,24 @@ public class LearningSqlClient
     {
         var dates = AcademicYearParser.ParseFrom(academicYear);
 
+        // Mirrors Learning's GetLearningsByAcademicYearQueryHandler (approved episode for the provider)
+        // plus its IsActiveInYear filter, so this returns the same learners as the get learners endpoint
         var learners = _sqlServerClient.GetList<Http.LearnerDataOuterApiClient.Learning>(
-            $"SELECT DISTINCT lrn.[Uln], lrn.[Key] " +
-            $"FROM [dbo].[ApprenticeshipLearning] l " +
-            $"INNER JOIN [dbo].[Learner] lrn ON lrn.[Key] = l.[LearnerKey] " +
-            $"INNER JOIN [dbo].[ApprenticeshipEpisode] ep ON ep.LearningKey = l.[Key] " +
-            $"INNER JOIN [dbo].[EpisodePrice] eppr ON eppr.EpisodeKey = ep.[Key] " +
-            $"WHERE (eppr.StartDate <= '{dates.End.ToString("yyyy-MM-dd")}' AND eppr.EndDate >= '{dates.Start.ToString("yyyy-MM-dd")}') " +
-            $"AND ep.Ukprn = {ukprn} " +
-            $"AND ep.IsRemoved = 0 "
-        );
+            @"SELECT DISTINCT lrn.[Uln], lrn.[Key]
+              FROM [dbo].[ApprenticeshipLearning] l
+              INNER JOIN [dbo].[Learner] lrn ON lrn.[Key] = l.[LearnerKey]
+              WHERE EXISTS (
+                  SELECT 1 FROM [dbo].[ApprenticeshipEpisode] e
+                  WHERE e.LearningKey = l.[Key] AND e.Ukprn = @ukprn AND e.IsRemoved = 0 AND e.IsApproved = 1)
+              AND EXISTS (
+                  SELECT 1 FROM [dbo].[ApprenticeshipEpisode] e
+                  WHERE e.LearningKey = l.[Key]
+                    AND e.IsRemoved = 0
+                    AND NOT (e.CompletionDate IS NOT NULL AND e.CompletionDate < @start)
+                    AND EXISTS (SELECT 1 FROM [dbo].[EpisodePrice] p WHERE p.EpisodeKey = e.[Key] AND p.StartDate <= @end)
+                    AND NOT (e.WithdrawalDate IS NOT NULL AND e.WithdrawalDate < @start)
+                    AND NOT (e.WithdrawalDate IS NOT NULL AND e.WithdrawalDate = (SELECT MIN(p2.StartDate) FROM [dbo].[EpisodePrice] p2 WHERE p2.EpisodeKey = e.[Key])))",
+            new { ukprn, start = dates.Start, end = dates.End });
 
         return learners;
     }
@@ -181,6 +189,7 @@ public class LearningSqlClient
         var ukprn2 = Constants.AlternativeUkPrn;
         var ukprn3 = Constants.Fm36UkPrn;
         var ukprn4 = Constants.ShortCourseGetDataUkPrn;
+        var ukprn5 = Constants.GetLearnersForProviderUkPrn;
 
         var sql = @"
 
@@ -190,7 +199,7 @@ public class LearningSqlClient
             DELETE ep
             FROM dbo.EpisodePrice ep
             JOIN dbo.ApprenticeshipEpisode e ON ep.EpisodeKey = e.[Key]
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             /*===========================================================
             2. Delete Apprenticeship Learning History 
@@ -199,7 +208,7 @@ public class LearningSqlClient
             FROM History.ApprenticeshipLearningHistory lh
             JOIN dbo.ApprenticeshipLearning l ON lh.LearningKey = l.[Key]
             JOIN dbo.ApprenticeshipEpisode e ON l.[Key] = e.LearningKey
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             /*===========================================================
             3. Delete Learning Supports
@@ -208,7 +217,7 @@ public class LearningSqlClient
             FROM dbo.ApprenticeshipLearningSupport ls
             JOIN dbo.ApprenticeshipLearning l ON ls.LearningKey = l.[Key]
             JOIN dbo.ApprenticeshipEpisode e ON ls.EpisodeKey = e.[Key]
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             /*===========================================================
             4. Delete Episode Breaks In Learning
@@ -216,7 +225,7 @@ public class LearningSqlClient
             DELETE ebil
             FROM dbo.EpisodeBreakInLearning ebil
             JOIN dbo.ApprenticeshipEpisode e ON ebil.EpisodeKey = e.[Key]
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             /*===========================================================
             5a. Delete English and Maths Breaks In Learning
@@ -226,7 +235,7 @@ public class LearningSqlClient
             JOIN dbo.EnglishAndMaths me on mels.EnglishAndMathsKey = me.[Key]
             JOIN dbo.ApprenticeshipLearning l ON me.LearningKey = l.[Key]
             JOIN dbo.ApprenticeshipEpisode e ON l.[Key] = e.LearningKey
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
  
 
             /*===========================================================
@@ -237,7 +246,7 @@ public class LearningSqlClient
             JOIN dbo.EnglishAndMaths me on mebil.EnglishAndMathsKey = me.[Key]
             JOIN dbo.ApprenticeshipLearning l ON me.LearningKey = l.[Key]
             JOIN dbo.ApprenticeshipEpisode e ON l.[Key] = e.LearningKey
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
  
             /*===========================================================
             6. Delete English and Maths
@@ -246,7 +255,7 @@ public class LearningSqlClient
             FROM dbo.EnglishAndMaths me
             JOIN dbo.ApprenticeshipLearning l ON me.LearningKey = l.[Key]
             JOIN dbo.ApprenticeshipEpisode e ON l.[Key] = e.LearningKey
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             /*===========================================================
             7. Delete Episodes, Learning and Learners
@@ -260,13 +269,13 @@ public class LearningSqlClient
             SELECT DISTINCT l.[Key], l.LearnerKey
             FROM dbo.ApprenticeshipLearning l
             JOIN dbo.ApprenticeshipEpisode e ON e.LearningKey = l.[Key]
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             INSERT INTO #LearningKeys (LearningKey, LearnerKey)
             SELECT DISTINCT l.[Key], l.LearnerKey
             FROM dbo.ShortCourseLearning l
             JOIN dbo.ShortCourseEpisode e ON e.LearningKey = l.[Key]
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             /*===========================================================
             8. Delete from Short Course tables
@@ -275,25 +284,25 @@ public class LearningSqlClient
             FROM History.ShortCourseLearningHistory sclh
             JOIN dbo.ShortCourseLearning scl ON sclh.LearningKey = scl.[Key]
             JOIN dbo.ShortCourseEpisode sce ON scl.[Key] = sce.LearningKey
-            WHERE sce.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE sce.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             DELETE scm
             FROM dbo.ShortCourseMilestone scm
             JOIN dbo.ShortCourseEpisode e ON scm.EpisodeKey = e.[Key]
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             DELETE scls
             FROM dbo.ShortCourseLearningSupport scls
             JOIN dbo.ShortCourseEpisode e ON scls.EpisodeKey = e.[Key]
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             DELETE e
             FROM dbo.ApprenticeshipEpisode e
-            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE e.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             DELETE sce
             FROM dbo.ShortCourseEpisode sce
-            WHERE sce.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4);
+            WHERE sce.Ukprn in (@Ukprn1, @Ukprn2, @Ukprn3, @Ukprn4, @Ukprn5);
 
             DELETE l
             FROM dbo.ApprenticeshipLearning l
@@ -310,7 +319,7 @@ public class LearningSqlClient
             DROP TABLE #LearningKeys;
         ";
 
-        _sqlServerClient.Execute(sql, new { Ukprn1 = ukprn1, Ukprn2 = ukprn2, Ukprn3 = ukprn3, Ukprn4 = ukprn4 });
+        _sqlServerClient.Execute(sql, new { Ukprn1 = ukprn1, Ukprn2 = ukprn2, Ukprn3 = ukprn3, Ukprn4 = ukprn4, Ukprn5 = ukprn5 });
     }
 }
 

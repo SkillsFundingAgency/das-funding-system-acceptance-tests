@@ -279,7 +279,7 @@ public class CreateDraftStepDefinitions(
         testData.LearnerData = draftLearnerData;
     }
 
-    private static LearnerDataRequest CreateBasicDraftLearner(ApprenticeshipCreatedEvent apprenticeshipCreatedEvent)
+    internal static LearnerDataRequest CreateBasicDraftLearner(ApprenticeshipCreatedEvent apprenticeshipCreatedEvent)
     {
         return new LearnerDataRequest
         {

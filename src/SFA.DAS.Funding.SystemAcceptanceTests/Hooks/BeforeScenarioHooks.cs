@@ -50,6 +50,14 @@ public class BeforeScenarioHooks
         context.Get<TestData>().Ukprn = Constants.ShortCourseGetDataUkPrn;
     }
 
+    [BeforeScenario("getLearnersForProvider", Order = 2)]
+    public void UseGetLearnersForProviderUkprn(ScenarioContext context)
+    {
+        // These scenarios compare the provider's whole learner list, so they get their own UKPRN
+        // to stop other tests changing the list part-way through
+        context.Get<TestData>().Ukprn = Constants.GetLearnersForProviderUkPrn;
+    }
+
     private static void PopulateContextTestData(ScenarioContext context)
     {
         var testData = new TestData(TestIdentifierProvider.GetNextUln());
