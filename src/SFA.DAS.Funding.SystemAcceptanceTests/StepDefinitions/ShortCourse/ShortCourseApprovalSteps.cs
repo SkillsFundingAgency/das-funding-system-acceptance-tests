@@ -24,7 +24,7 @@ public class ShortCourseApprovalSteps(ScenarioContext context, EarningsSqlClient
     {
         var testData = context.Get<TestData>();
 
-        var secondCourseOnProgramme = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn].Delivery.OnProgramme.MaxBy(x => x.StartDate);
+        var secondCourseOnProgramme = testData.ShortCourseCreateUpdateRequests[testData.Ukprn].Delivery.OnProgramme.MaxBy(x => x.StartDate);
 
         var secondApprenticeshipCreatedEvent = CreateApprenticeshipCreatedEvent(testData, secondCourseOnProgramme, "XYZ987");
         await TestServiceBus.Das.SendApprenticeshipApprovedMessage(secondApprenticeshipCreatedEvent);
@@ -58,12 +58,13 @@ public class ShortCourseApprovalSteps(ScenarioContext context, EarningsSqlClient
 
         long ukPrn = UkprnProvider.GetUkprnForProvider(provider);
 
-        await ApproveShortCourse(ApprenticeshipEmployerType.Levy, ukprn: ukPrn);
+        await ApproveShortCourse(ApprenticeshipEmployerType.Levy, ukprnOverride: ukPrn);
     }
 
-    private async Task ApproveShortCourse(ApprenticeshipEmployerType employerType, bool withTransfer = false, long ukprn = Constants.UkPrn)
+    private async Task ApproveShortCourse(ApprenticeshipEmployerType employerType, bool withTransfer = false, long? ukprnOverride = null)
     {
         var testData = context.Get<TestData>();
+        var ukprn = ukprnOverride ?? testData.Ukprn;
         testData.IsShortCourseApproved = true;
         var shortCourseOnProgramme = testData.ShortCourseCreateUpdateRequests[ukprn].Delivery.OnProgramme.Single();
 
@@ -113,7 +114,7 @@ public class ShortCourseApprovalSteps(ScenarioContext context, EarningsSqlClient
     {
         var testData = context.Get<TestData>();
         testData.IsShortCourseApproved = true;
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
 
@@ -146,8 +147,10 @@ public class ShortCourseApprovalSteps(ScenarioContext context, EarningsSqlClient
         string apprenticshipHashedId, 
         ApprenticeshipEmployerType employerType = ApprenticeshipEmployerType.Levy, 
         bool isTransfer = false,
-        long ukprn = Constants.UkPrn)
+        long? ukprnOverride = null)
     {
+        var ukprn = ukprnOverride ?? testData.Ukprn;
+
         return new CommitmentsV2.Messages.Events.ApprenticeshipCreatedEvent
         {
             ApprenticeshipId = TestIdentifierProvider.GetNextApprovalsApprenticeshipId(),

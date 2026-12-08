@@ -53,13 +53,13 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions
 
             Guid? apprenticeshipLearningKey = testData.LearningKey;
 
-            var shortCourseRequest = testData.ShortCourseCreateUpdateRequests?.GetValueOrDefault(Constants.UkPrn);
+            var shortCourseRequest = testData.ShortCourseCreateUpdateRequests?.GetValueOrDefault(testData.Ukprn);
             var courseCode = shortCourseRequest?.Delivery?.OnProgramme?.SingleOrDefault()?.CourseCode;
 
             var shortCourseLearningKey = courseCode == null 
                 ? null 
                 :learningSqlClient.GetShortCourseLearning(testData.Uln)?
-                .GetEpisode(Constants.UkPrn, courseCode)?
+                .GetEpisode(testData.Ukprn, courseCode)?
                 .LearningKey;
 
             var learningKeyToUse = apprenticeshipLearningKey.HasValue && apprenticeshipLearningKey.Value != Guid.Empty
@@ -77,13 +77,13 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions
 
             Guid? apprenticeshipLearningKey = testData.LearningKey;
 
-            var shortCourseRequest = testData.ShortCourseCreateUpdateRequests?.GetValueOrDefault(Constants.UkPrn);
+            var shortCourseRequest = testData.ShortCourseCreateUpdateRequests?.GetValueOrDefault(testData.Ukprn);
             var courseCode = shortCourseRequest?.Delivery?.OnProgramme?.SingleOrDefault()?.CourseCode;
 
             var shortCourseLearningKey = courseCode == null
                 ? null
                 : learningSqlClient.GetShortCourseLearning(testData.Uln)?
-                .GetEpisode(Constants.UkPrn, courseCode)?
+                .GetEpisode(testData.Ukprn, courseCode)?
                 .LearningKey;
 
             var learningKeyToUse = apprenticeshipLearningKey.HasValue && apprenticeshipLearningKey.Value != Guid.Empty

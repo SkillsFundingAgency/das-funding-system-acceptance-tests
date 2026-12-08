@@ -169,9 +169,10 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers
             }
         }
 
-        public async Task AssertBasicShortCourseEarningsGenerated(long ukprn = Constants.UkPrn)
+        public async Task AssertBasicShortCourseEarningsGenerated(long? ukprnOverride = null)
         {
             var testData = context.Get<TestData>();
+            var ukprn = ukprnOverride ?? testData.Ukprn;
 
             var expectedCourse = testData.ShortCourseCreateUpdateRequests[ukprn]!.Delivery.OnProgramme.Single();
             var expectedStartDate = expectedCourse.StartDate;
@@ -235,9 +236,10 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers
             Assert.IsTrue(earningsModel!.GetEpisode(testData.CommitmentsApprenticeshipCreatedEvent).EarningsProfile.IsApproved, "Short course earnings should be approved.");
         }
 
-        public async Task AssertShortCourseEarningsAreGeneratedWithoutDuplication(long ukprn = Constants.UkPrn)
+        public async Task AssertShortCourseEarningsAreGeneratedWithoutDuplication(long? ukprnOverride = null)
         {
             var testData = context.Get<TestData>();
+            var ukprn = ukprnOverride ?? testData.Ukprn;
             var courseCode = testData.ShortCourseCreateUpdateRequests[ukprn]!.Delivery.OnProgramme.Single().CourseCode;
 
             List<ShortCourseEarningsModel>? earningsModel = null;
@@ -258,9 +260,10 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers
             Assert.AreEqual(2, instalments.Count, "Expected exactly 2 instalments for the short course, but found a different count.");
         }
 
-        public async Task AssertSecondInstalmentIsEarntInPeriod(TokenisablePeriod period, long ukprn = Constants.UkPrn)
+        public async Task AssertSecondInstalmentIsEarntInPeriod(TokenisablePeriod period, long? ukprnOverride = null)
         {
             var testData = context.Get<TestData>();
+            var ukprn = ukprnOverride ?? testData.Ukprn;
             var courseCode = testData.ShortCourseCreateUpdateRequests[ukprn]!.Delivery.OnProgramme.Single().CourseCode;
 
             List<ShortCourseEarningsModel>? earningsModel = null;
@@ -309,9 +312,10 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers
             Assert.AreEqual(1, earningsModel!.Count, "Expected exactly 1 episode for the earliest short course earnings, but found a different count.");
         }
 
-        public async Task AssertUnapprovedEarningsGeneratedForNewCourse(long ukprn = Constants.UkPrn)
+        public async Task AssertUnapprovedEarningsGeneratedForNewCourse(long? ukprnOverride = null)
         {
             var testData = context.Get<TestData>();
+            var ukprn = ukprnOverride ?? testData.Ukprn;
             var courseCode = testData.ProgressionCourseCode!;
 
             List<ShortCourseEarningsModel>? earningsModel = null;
@@ -329,7 +333,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers
         public async Task AssertApprovedEarningsGeneratedForNewCourse()
         {
             var testData = context.Get<TestData>();
-            var ukprn = Constants.UkPrn;
+            var ukprn = testData.Ukprn;
             var courseCode = testData.ProgressionCourseCode!;
 
             List<ShortCourseEarningsModel>? earningsModel = null;
@@ -367,7 +371,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers
         public async Task AssertEarningsAreStillRecordedAgainstTheFirstProvider()
         {
             var testData = context.Get<TestData>();
-            var ukprn = Constants.UkPrn;
+            var ukprn = testData.Ukprn;
             var courseCode = testData.ShortCourseCreateUpdateRequests[ukprn]!.Delivery.OnProgramme.Single().CourseCode;
 
             List<ShortCourseEarningsModel>? earningsModel = null;

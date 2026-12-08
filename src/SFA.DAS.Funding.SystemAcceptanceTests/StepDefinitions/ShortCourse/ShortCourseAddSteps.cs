@@ -11,15 +11,14 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
     [Given(@"SLD informs us of a new learner with a short course start date (.*)")]
     public async Task GivenANewLearnerWithAShortCourse(TokenisableDateTime startDate)
     {
-        context.Set(new TestData(TestIdentifierProvider.GetNextUln()));
+        StartNewLearner();
         await AddShortCourse(startDate.Value); 
     }
 
     [Given("SLD informs us of a new learner with an invalid short course start date (.*)")]
     public async Task GivenSLDInformsUsOfANewLearnerWithAnInvalidShortCourse(TokenisableDateTime startDate)
     {
-        var testData = new TestData(TestIdentifierProvider.GetNextUln());
-        context.Set(testData);
+        var testData = StartNewLearner();
 
         var shortCourseRequest = new ShortCourseLearnerDataBuilder(testData)
             .WithStartDate(startDate.Value)
@@ -27,7 +26,7 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
             .WithCourseCode("INVALID_COURSE")
             .Build();
 
-        var response = await learnerDataOuterApiHelper.AddShortCourseLearnerDataWithResponse(Constants.UkPrn, shortCourseRequest);
+        var response = await learnerDataOuterApiHelper.AddShortCourseLearnerDataWithResponse(testData.Ukprn, shortCourseRequest);
         context.Set(response, "InvalidShortCourseResponse");
     }
 
@@ -42,13 +41,13 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
     public async Task SLDInformUsThatTheSameLearnerHasBeenReinstatedByTheTrainingProvider()
     {
         var testData = context.Get<TestData>();
-        await AddShortCourse(testData.ShortCourseCreateUpdateRequests[Constants.UkPrn].Delivery.OnProgramme.First().StartDate);
+        await AddShortCourse(testData.ShortCourseCreateUpdateRequests[testData.Ukprn].Delivery.OnProgramme.First().StartDate);
     }
 
     [Given(@"SLD informs us of a new learner with a short course starting on (.*) and ending on (.*)")]
     public async Task GivenANewLearnerWithAShortCourseExplicitEndDate(TokenisableDateTime startDate, TokenisableDateTime endDate)
     {
-        context.Set(new TestData(TestIdentifierProvider.GetNextUln()));
+        StartNewLearner();
         await AddShortCourse(startDate.Value, endDate.Value);
     }
 
@@ -56,6 +55,15 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
     public async Task WhenTheProviderAddsAShortCourseForTheLearnerStartingOn(TokenisableDateTime startDate)
     {
         await AddShortCourse(startDate.Value);
+    }
+
+    // Starts a fresh TestData (and ULN) for a new learner, keeping the scenario's UKPRN: a tag hook such as
+    // @shortCourseGetData sets it before the scenario runs, and a plain new TestData would reset it to the default
+    private TestData StartNewLearner()
+    {
+        var testData = new TestData(TestIdentifierProvider.GetNextUln()) { Ukprn = context.Get<TestData>().Ukprn };
+        context.Set(testData);
+        return testData;
     }
 
     private async Task AddShortCourse(DateTime startDate, DateTime? endDate = null)
@@ -69,18 +77,18 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
             .WithEndDate(endDate.Value)
             .Build();
 
-        testData.ShortCourseCreateUpdateRequests[Constants.UkPrn] = shortCourseRequest;
+        testData.ShortCourseCreateUpdateRequests[testData.Ukprn] = shortCourseRequest;
 
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, shortCourseRequest);
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, shortCourseRequest);
 
-        testData.ShortCourseCreateUpdateRequests[Constants.UkPrn] = shortCourseRequest;
+        testData.ShortCourseCreateUpdateRequests[testData.Ukprn] = shortCourseRequest;
     }
 
     [Given(@"SLD informs us of a the same new short course learner again")]
     public async Task GivenTheSameNewShortCourseLearner()
     {
         var testData = context.Get<TestData>();
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, testData.ShortCourseCreateUpdateRequests[Constants.UkPrn]!);
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, testData.ShortCourseCreateUpdateRequests[testData.Ukprn]!);
     }
 
     [When(@"SLD informs us of a change to the short course dates pre approval")]
@@ -88,7 +96,7 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
     {
         var testData = context.Get<TestData>();
 
-        var newStartDate = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn].Delivery.OnProgramme.Single().StartDate.AddMonths(2);
+        var newStartDate = testData.ShortCourseCreateUpdateRequests[testData.Ukprn].Delivery.OnProgramme.Single().StartDate.AddMonths(2);
         var newEndDate = newStartDate.AddMonths(4);
 
         var shortCourseRequest = new ShortCourseLearnerDataBuilder(testData)
@@ -96,9 +104,9 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
             .WithEndDate(newEndDate)
             .Build();
 
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, shortCourseRequest);
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, shortCourseRequest);
 
-        testData.ShortCourseCreateUpdateRequests[Constants.UkPrn] = shortCourseRequest;
+        testData.ShortCourseCreateUpdateRequests[testData.Ukprn] = shortCourseRequest;
     }
 
     [When(@"SLD informs us of a short course for the learner starting on (.*) with updated learner details")]
@@ -121,9 +129,9 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
             .WithDateOfBirth(dateOfBirth)
             .Build();
 
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, shortCourseRequest);
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, shortCourseRequest);
 
-        testData.ShortCourseCreateUpdateRequests[Constants.UkPrn] = shortCourseRequest;
+        testData.ShortCourseCreateUpdateRequests[testData.Ukprn] = shortCourseRequest;
     }
 
     [Given(@"SLD informs us the short course learning was completed on (.*)")]
@@ -132,10 +140,10 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
     {
         var testData = context.Get<TestData>();
 
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         shortCourseRequest.Delivery.OnProgramme.Single().CompletionDate = completionDate.Value;
 
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, shortCourseRequest);
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, shortCourseRequest);
     }
 
     [Given(@"SLD informs us the short course learning has completed on (.*) if applicable")]
@@ -153,17 +161,17 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
     {
         var testData = context.Get<TestData>();
 
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         shortCourseRequest.Delivery.OnProgramme.Single().WithdrawalDate = withdrawalDate.Value;
 
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, shortCourseRequest);
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, shortCourseRequest);
     }
 
     [When(@"SLD informs us the short course changes provider")]
     public async Task WhenSLDInformsUsTheShortCourseChangesProvider()
     {
         var testData = context.Get<TestData>();
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
 
         var response = await learnerDataOuterApiHelper.AddShortCourseLearnerDataWithResponse(Constants.AlternativeUkPrn, shortCourseRequest);
         context.Set(response, "ShortCourseChangeProviderResponse");
@@ -190,14 +198,14 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
 
         context.Set(shortCourseRequest, "SecondaryShortCourseRequest");
 
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, shortCourseRequest);
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, shortCourseRequest);
     }
 
     [Given(@"the training provider recorded that the 30% milestone has been reached pre-approval")]
     public async Task GivenTheTrainingProviderRecordedThatThe30PercentMilestoneHasBeenReachedPreApproval()
     {
         var testData = context.Get<TestData>();
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         
         var builder = new ShortCourseLearnerDataBuilder(testData)
             .WithStartDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate)
@@ -205,8 +213,8 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
             .WithMilestone(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete);
 
         var updatedRequest = builder.Build();
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, updatedRequest);
-        testData.ShortCourseCreateUpdateRequests[Constants.UkPrn] = updatedRequest;
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, updatedRequest);
+        testData.ShortCourseCreateUpdateRequests[testData.Ukprn] = updatedRequest;
     }
 
     [Given(@"the training provider also recorded that the learner completed pre-approval")]
@@ -214,7 +222,7 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
     public async Task GivenTheTrainingProviderAlsoRecordedThatTheLearnerCompletedPreApproval()
     {
         var testData = context.Get<TestData>();
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
 
         var builder = new ShortCourseLearnerDataBuilder(testData)
             .WithStartDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate)
@@ -223,8 +231,8 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
             .WithCompletionDate(shortCourseRequest.Delivery.OnProgramme.Single().ExpectedEndDate);
 
         var updatedRequest = builder.Build();
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, updatedRequest);
-        testData.ShortCourseCreateUpdateRequests[Constants.UkPrn] = updatedRequest;
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, updatedRequest);
+        testData.ShortCourseCreateUpdateRequests[testData.Ukprn] = updatedRequest;
     }
 
     [Given(@"the training provider also recorded that the learner has withdrawn pre-approval")]
@@ -232,7 +240,7 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
     public async Task TrainingProviderAlsoRecordedThatTheLearnerHasWithdrawnPreApproval()
     {
         var testData = context.Get<TestData>();
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
 
         var builder = new ShortCourseLearnerDataBuilder(testData)
             .WithStartDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate)
@@ -241,7 +249,7 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
             .WithWithdrawalDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate);
 
         var updatedRequest = builder.Build();
-        await learnerDataOuterApiHelper.AddShortCourseLearnerData(Constants.UkPrn, updatedRequest);
-        testData.ShortCourseCreateUpdateRequests[Constants.UkPrn] = updatedRequest;
+        await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, updatedRequest);
+        testData.ShortCourseCreateUpdateRequests[testData.Ukprn] = updatedRequest;
     }
 }

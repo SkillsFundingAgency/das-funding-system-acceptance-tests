@@ -13,7 +13,7 @@ public class ShortCourseProgressionSteps(ScenarioContext context, LearnerDataOut
     public async Task SLDSubmitsAProgressionPUTForANewCourseWithStartDateAlongsideTheExistingCourse(TokenisableDateTime startDate)
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var existingRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
         var existingOnProgramme = existingRequest.Delivery.OnProgramme.Single();
 

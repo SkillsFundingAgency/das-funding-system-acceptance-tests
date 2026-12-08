@@ -42,6 +42,14 @@ public class BeforeScenarioHooks
         context.Get<TestData>().Ukprn = Constants.Fm36UkPrn;
     }
 
+    [BeforeScenario("shortCourseGetData", Order = 2)]
+    public void UseShortCourseGetDataUkprn(ScenarioContext context)
+    {
+        // The short course earnings call returns the whole provider's data, and fails if any other test's
+        // short course is part-way through being created, so this feature gets its own UKPRN
+        context.Get<TestData>().Ukprn = Constants.ShortCourseGetDataUkPrn;
+    }
+
     private static void PopulateContextTestData(ScenarioContext context)
     {
         var testData = new TestData(TestIdentifierProvider.GetNextUln());
