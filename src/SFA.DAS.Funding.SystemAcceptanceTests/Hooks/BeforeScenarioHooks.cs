@@ -15,6 +15,15 @@ public class BeforeScenarioHooks
         }
     }
 
+    [BeforeScenario("ignoreInLOCAL", Order = 0)]
+    public static void SkipScenarioInLocal()
+    {
+        if (string.Equals(Configurator.EnvironmentName, "LOCAL", StringComparison.OrdinalIgnoreCase))
+        {
+            Assert.Ignore($"Scenario skipped in environment '{Configurator.EnvironmentName}'.");
+        }
+    }
+
     [BeforeScenario(Order = 1)]
     public void BeforeScenarioHook(ScenarioContext context)
     {

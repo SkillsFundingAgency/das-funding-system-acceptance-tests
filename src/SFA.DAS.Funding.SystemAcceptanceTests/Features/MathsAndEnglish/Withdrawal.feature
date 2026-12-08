@@ -25,6 +25,7 @@ Scenario: Earnings for Maths and English after Withdrawal after Qualifying Perio
 	And SLD record on-programme cost as total price <agreed_price> from date <start_date> with duration <duration_days>
 	And SLD submit updated learners details
 	Then Maths and English earnings are generated from periods <expected_first_earning_period> to <expected_last_period> with instalment amount <instalment> for learnAimRef <learnAimRef>
+	And the functionalSkill earnings event is sent to payments
 
 Examples:
 	| start_date      | duration_days | learnAimRef | agreed_price | withdrawal_on_day | expected_first_earning_period | expected_last_period | instalment |
@@ -53,18 +54,20 @@ Scenario: Earnings for Maths and English are recalculated when withdrawal detail
 	Given a learning is created with start date <start_date>, duration of <duration_days> and agreed price <agreed_price>
 	And the apprenticeship learning is approved
 	And SLD record on-programme cost as total price <agreed_price> from date <start_date> with duration <duration_days>
-	And Maths and English learning is recorded from <start_date> for <duration_days> days with learnAimRef <learnAimRef> and withdrawal after <first_withdrawal_on_day> days
+	And Maths and English learning is recorded from <start_date> for <duration_days> days with learnAimRef <learnAimRef> and withdrawal after <first_withdrawal_on_day> days, learning support from <first_ls_start_period> to <first_ls_end_period>
 	And SLD submit updated learners details
 	And Maths and English earnings are generated from periods <first_withdrawal_earnings_start_period> to <first_withdrawal_earnings_end_period> with instalment amount <instalment> for learnAimRef <learnAimRef>
 	When SLD inform us that Maths and English details have changed
-	And Maths and English learning is recorded from <start_date> for <duration_days> days with learnAimRef <learnAimRef> and withdrawal after <second_withdrawal_on_day> days
+	And Maths and English learning is recorded from <start_date> for <duration_days> days with learnAimRef <learnAimRef> and withdrawal after <second_withdrawal_on_day> days, learning support from <second_ls_start_period> to <second_ls_end_period>
 	And SLD record on-programme cost as total price <agreed_price> from date <start_date> with duration <duration_days>
 	And SLD submit updated learners details
 	Then Maths and English earnings are generated from periods <second_withdrawal_earnings_start_period> to <second_withdrawal_earnings_end_period> with instalment amount <instalment> for learnAimRef <learnAimRef>
+	And the functionalSkill earnings event is sent to payments
+	And functionalSkill learning support earnings are sent to payments from periods <expected_ls_start_period> to <expected_ls_end_period>
 
 Examples:
-	| start_date      | duration_days | learnAimRef | agreed_price | first_withdrawal_on_day | first_withdrawal_earnings_start_period | first_withdrawal_earnings_end_period | instalment | second_withdrawal_on_day | second_withdrawal_earnings_start_period | second_withdrawal_earnings_end_period |
-	| currentAY-09-25 |           240 |    60342651 |         5000 |                      42 | currentAY-R02                          | currentAY-R03                        |     117.63 |                       70 | currentAY-R02                           | currentAY-R04                         |
+	| start_date      | duration_days | learnAimRef | agreed_price | first_withdrawal_on_day | first_withdrawal_earnings_start_period | first_withdrawal_earnings_end_period | instalment | second_withdrawal_on_day | second_withdrawal_earnings_start_period | second_withdrawal_earnings_end_period | first_ls_start_period | first_ls_end_period | second_ls_start_period | second_ls_end_period | expected_ls_start_period | expected_ls_end_period |
+	| currentAY-09-25 |           240 |    60342651 |         5000 |                      42 | currentAY-R02                          | currentAY-R03                        |     117.63 |                       70 | currentAY-R02                           | currentAY-R04                         | currentAY-09-25       | currentAY-11-25     | currentAY-09-25        | currentAY-12-25      | currentAY-R02            | currentAY-R04          |
 
 @regression @ignoreInPREPRODandPP
 Scenario: Earnings for Maths and English after Withdrawal during Qualifying Period
@@ -147,3 +150,5 @@ Scenario: English and Maths course withdrawn from the start then reinstated
 	And Maths and English learning is recorded from currentAY-08-05 to currentAY-01-07 with learnAimRef 60075880
 	And SLD submit updated learners details
 	Then Maths and English earnings are generated from periods currentAY-R01 to currentAY-R05 with instalment amount 94.20 for learnAimRef 60075880
+	And the functionalSkill earnings event is sent to payments
+	And no functionalSkill learning support earnings are sent to payments

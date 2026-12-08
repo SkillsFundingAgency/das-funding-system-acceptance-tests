@@ -40,16 +40,14 @@ public class LearnerDataSteps(ScenarioContext context, LearnerDataOuterApiHelper
         var testData = context.Get<TestData>();
         var uln = testData.Uln;
 
-        await WaitHelper.WaitForIt(() => learnerDataSqlClient.GetLearnerData(Convert.ToInt64(uln)) != null, "Unable to find LearnerData for Uln");
+        LearnerDataSqlClient.LearnerData? data = null;
+        await WaitHelper.WaitForIt(() =>
+        {
+            data = learnerDataSqlClient.GetLearnerData(Convert.ToInt64(uln), trainingCode);
+            return data != null;
+        }, $"Unable to find LearnerData for Uln {uln} with training code {trainingCode}");
 
-        var data = learnerDataSqlClient.GetLearnerData(Convert.ToInt64(uln));
-
-        Assert.IsNotNull(data);
-
-        data = learnerDataSqlClient.GetLearnerData(Convert.ToInt64(uln));
-
-        data.TrainingCode.Should().Be(testData.UpdateLearnerData.Delivery.OnProgramme.OrderByDescending(x => x.StartDate).FirstOrDefault()?.StandardCode);
-        data.StartDate.Date.Should().Be(testData.UpdateLearnerData.Delivery.OnProgramme.OrderByDescending(x => x.StartDate).FirstOrDefault()?.StartDate!.Date);
+        data!.StartDate.Date.Should().Be(startDate.Value.Date);
     }
 
     [Then(@"we have stored the learningType of ""(.*)"" for that learning")]

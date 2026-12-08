@@ -17,7 +17,8 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http
         public LearnerDataOuterApiClient()
         {
             _fundingConfig = Configurator.GetConfiguration();
-            _urlProvider = new LearnerDataOuterUrlProvider(_fundingConfig.UseLegacyLearnerDataOuterUrls);
+            var isLocal = string.Equals(Configurator.EnvironmentName, "LOCAL", StringComparison.OrdinalIgnoreCase);
+            _urlProvider = new LearnerDataOuterUrlProvider(_fundingConfig.UseLegacyLearnerDataOuterUrls, isLocal);
 
             var baseUrl = _fundingConfig.OuterApiBaseUrl;
             _subscriptionKey = _fundingConfig.LearnerDataOuterApiSubscriptionKey;

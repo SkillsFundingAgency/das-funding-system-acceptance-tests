@@ -89,8 +89,12 @@ public class RecalculateEarningsStepDefinitions
 
         await _context.ReceiveEarningsRecalculatedEvent(testData.LearningKey);
 
-        testData.ApprenticeshipEarningsRecalculatedEvent!.DeliveryPeriods.Where(Dp => Dp.AcademicYear == Convert.ToInt16(academicYear) && Dp.Period >= deliveryPeriod).All(p => p.LearningAmount.Should().Equals(newInstalmentAmount));
-        testData.ApprenticeshipEarningsRecalculatedEvent!.DeliveryPeriods.Where(Dp => Dp.AcademicYear > Convert.ToInt16(academicYear)).All(p => p.LearningAmount.Should().Equals(newInstalmentAmount));
+        testData.ApprenticeshipEarningsRecalculatedEvent!.DeliveryPeriods
+            .Where(dp => dp.AcademicYear == Convert.ToInt16(academicYear) && dp.Period >= deliveryPeriod)
+            .Should().AllSatisfy(p => p.LearningAmount.Should().Be(newInstalmentAmount));
+        testData.ApprenticeshipEarningsRecalculatedEvent!.DeliveryPeriods
+            .Where(dp => dp.AcademicYear > Convert.ToInt16(academicYear))
+            .Should().AllSatisfy(p => p.LearningAmount.Should().Be(newInstalmentAmount));
     }
 
     [Then(@"the earnings are recalculated based on the new expected earnings (.*)")]

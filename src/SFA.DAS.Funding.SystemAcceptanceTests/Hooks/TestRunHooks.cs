@@ -5,7 +5,6 @@ using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
-using WireMock.Server;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 
@@ -26,19 +25,6 @@ public class TestRunHooks
         if (Configurator.GetConfiguration().ShouldCleanUpTestRecords)
         {
             PurgeAllDataForTestUkprn();
-        }
-    }
-
-    [BeforeTestRun(Order = 1)]
-    public static void StartLocalWireMockServer()
-    {
-        if (Configurator.EnvironmentName == "LOCAL")
-        {
-            var localWireMockUrl = new Uri(Configurator.GetConfiguration().WireMockBaseUrl);
-            if (localWireMockUrl.Host != "localhost")
-                throw new ArgumentException("WireMockBaseUrl must be localhost when running tests against local environment.");
-
-            StaticObjects.WireMockServer = WireMockServer.Start(localWireMockUrl.Port);
         }
     }
 
@@ -98,12 +84,6 @@ public class TestRunHooks
         StaticObjects.CoursesSqlClient!.UpdateEmployerMaxLevyCap(StaticObjects.ShortCourseEmployerMaxLevyCap);
     }
 
-
-    [AfterTestRun(Order = 1)]
-    public static void StopLocalWireMockServer()
-    {
-        StaticObjects.WireMockServer?.Stop();
-    }
 
     [AfterTestRun(Order = 2)]
     public static async Task TearDownSubscription()
