@@ -46,10 +46,10 @@ public class LearnerDataOuterUrlProvider
             ? $"{_pathPrefix}/providers/{ukprn}/shortCourses/{learningKey}"
             : $"{_pathPrefix}/providers/{ukprn}/shortCourses/{learningKey}?academicYear={academicYear}&collectionPeriod={collectionPeriod}";
 
-    public string GetShortCourseEarningsData(long ukprn, int academicYear, byte collectionPeriod)
+    public string GetShortCourseEarningsData(long ukprn, int academicYear, byte collectionPeriod, int page, int pageSize)
         => _useLegacyLearnerDataOuterUrls
-            ? $"{_pathPrefix}/providers/{ukprn}/collectionPeriods/{academicYear}/{collectionPeriod}/shortCourses"
-            : $"{_pathPrefix}/providers/{ukprn}/shortCourses/earnings?academicYear={academicYear}&collectionPeriod={collectionPeriod}";
+            ? $"{_pathPrefix}/providers/{ukprn}/collectionPeriods/{academicYear}/{collectionPeriod}/shortCourses?page={page}&pagesize={pageSize}"
+            : $"{_pathPrefix}/providers/{ukprn}/shortCourses/earnings?academicYear={academicYear}&collectionPeriod={collectionPeriod}&page={page}&pagesize={pageSize}";
 
     public string UpdateLearning(long ukprn, Guid learnerKey, int academicYear, byte collectionPeriod)
         => _useLegacyLearnerDataOuterUrls

@@ -29,7 +29,7 @@ internal static class ApprenticeshipEventHelper
            .With(_ => _.DateOfBirth, DateTime.Now.AddYears((-25)))
            .With(_ => _.IsOnFlexiPaymentPilot, true)
            .With(_ => _.TrainingCourseVersion, "1.0")
-           .With(_ => _.ProviderId, Constants.UkPrn)
+           .With(_ => _.ProviderId, testData.Ukprn)
            .With(_ => _.ApprenticeshipId, TestIdentifierProvider.GetNextApprovalsApprenticeshipId())
            .Create();
     }

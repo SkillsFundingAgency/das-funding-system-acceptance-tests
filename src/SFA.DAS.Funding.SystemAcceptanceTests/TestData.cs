@@ -14,6 +14,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests;
 public class TestData
 {
     internal string Uln { get; }
+    internal long Ukprn { get; set; } = Constants.UkPrn; // overridden for @fm36 scenarios
     internal Guid LearnerKey { get; set; } = Guid.Empty;
     internal Guid LearningKey { get; set; } = Guid.Empty;
     internal Guid ShortCourseLearnerKey { get; set; } = Guid.Empty;

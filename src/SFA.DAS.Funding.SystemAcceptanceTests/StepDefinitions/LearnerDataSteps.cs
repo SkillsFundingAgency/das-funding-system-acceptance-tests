@@ -65,7 +65,7 @@ public class LearnerDataSteps(ScenarioContext context, LearnerDataOuterApiHelper
     public async Task SLDWantToKnowTheLearnersAlreadyOnApprenticeshipServiceForAProvider()
     {
         var testData = context.Get<TestData>();
-        var learnerData = await learnerDataOuterApiHelper.GetLearnersForProvider(Constants.UkPrn, Convert.ToInt32(TableExtensions.CalculateAcademicYear("0")));
+        var learnerData = await learnerDataOuterApiHelper.GetLearnersForProvider(testData.Ukprn, Convert.ToInt32(TableExtensions.CalculateAcademicYear("0")));
 
         testData.LearnersOnService = learnerData;
         context.Set(testData);

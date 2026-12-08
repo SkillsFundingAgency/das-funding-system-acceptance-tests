@@ -1,4 +1,4 @@
-﻿@nonparallelizable
+﻿@nonparallelizable @fm36
 Feature: Fm36
 
 Retrieve Fm36 data

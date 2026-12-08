@@ -110,7 +110,7 @@ public class CreateDraftStepDefinitions(
                 }
         ];
 
-        await learnerDataOuterApiHelper.AddLearnerData(Constants.UkPrn, learnerData);
+        await learnerDataOuterApiHelper.AddLearnerData(testData.Ukprn, learnerData);
 
         testData.LearnerData = learnerData;
         context.Set(testData);
@@ -156,7 +156,7 @@ public class CreateDraftStepDefinitions(
                 }
             };
 
-        var learnerData = await learnerDataOuterApiHelper.AddLearnerData(testData.Uln, Constants.UkPrn, costDetails, startDate.Value, expectedEndDate.Value, standardCode, learningSupport, englishAndMaths);
+        var learnerData = await learnerDataOuterApiHelper.AddLearnerData(testData.Uln, testData.Ukprn, costDetails, startDate.Value, expectedEndDate.Value, standardCode, learningSupport, englishAndMaths);
         testData.LearnerData = learnerData;
         context.Set(testData);
     }
@@ -165,7 +165,7 @@ public class CreateDraftStepDefinitions(
     public async Task LearnerWithEmptyCostsArray()
     {
         var testData = context.Get<TestData>();
-        var learnerData = await learnerDataOuterApiHelper.AddLearnerData(testData.Uln, Constants.UkPrn, new List<CostDetails>());
+        var learnerData = await learnerDataOuterApiHelper.AddLearnerData(testData.Uln, testData.Ukprn, new List<CostDetails>());
         testData.LearnerData = learnerData;
         context.Set(testData);
     }
@@ -190,13 +190,13 @@ public class CreateDraftStepDefinitions(
         {
             testData.LearnerData = await learnerDataOuterApiHelper.AddLearnerData(
                 testData.Uln,
-                Constants.UkPrn,
+                testData.Ukprn,
                 LearningTypeHelper.Parse(learningType));
         }
         else
         {
             testData.LearnerData.Delivery.OnProgramme.First().StandardCode = LearningTypeHelper.GetStandardCode(learningType);
-            await learnerDataOuterApiHelper.AddLearnerData(Constants.UkPrn, testData.LearnerData);
+            await learnerDataOuterApiHelper.AddLearnerData(testData.Ukprn, testData.LearnerData);
         }
 
         context.Set(testData);
@@ -225,7 +225,7 @@ public class CreateDraftStepDefinitions(
             latestCost.EpaoPrice = 1500;
         }
 
-        await learnerDataOuterApiHelper.AddLearnerData(Constants.UkPrn, testData.LearnerData);
+        await learnerDataOuterApiHelper.AddLearnerData(testData.Ukprn, testData.LearnerData);
         context.Set(testData);
     }
 
@@ -235,7 +235,7 @@ public class CreateDraftStepDefinitions(
         var testData = context.Get<TestData>();
         var learnerData = await learnerDataOuterApiHelper.AddLearnerData(
             testData.Uln,
-            Constants.UkPrn,
+            testData.Ukprn,
             new List<CostDetails>
             {
                     new CostDetails

@@ -1,4 +1,4 @@
-﻿@nonparallelizable
+﻿@nonparallelizable @fm36
 Feature: FM36OnProgrammeCompletion
 
 Fm36 Withdrawl tests

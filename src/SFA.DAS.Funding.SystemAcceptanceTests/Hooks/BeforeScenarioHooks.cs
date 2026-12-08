@@ -34,6 +34,14 @@ public class BeforeScenarioHooks
         RegisterDependencies(context);
     }
 
+    [BeforeScenario("fm36", Order = 2)]
+    public void UseFm36Ukprn(ScenarioContext context)
+    {
+        // FM36 requests return a whole provider's data, so FM36 scenarios get their own UKPRN to stop
+        // other tests (e.g. removals part-way through) from breaking them
+        context.Get<TestData>().Ukprn = Constants.Fm36UkPrn;
+    }
+
     private static void PopulateContextTestData(ScenarioContext context)
     {
         var testData = new TestData(TestIdentifierProvider.GetNextUln());

@@ -12,7 +12,7 @@ public class LearningSteps (ScenarioContext context, LearningSqlClient learningS
     {
         var testData = context.Get<TestData>();
 
-        var learners = await learnerDataOuterApiHelper.GetLearnersForProvider(Constants.UkPrn, Convert.ToInt32(TableExtensions.CalculateAcademicYear("0")));
+        var learners = await learnerDataOuterApiHelper.GetLearnersForProvider(testData.Ukprn, Convert.ToInt32(TableExtensions.CalculateAcademicYear("0")));
 
         switch (isReturned)
         {
@@ -32,9 +32,9 @@ public class LearningSteps (ScenarioContext context, LearningSqlClient learningS
     {
         var testData = context.Get<TestData>();
 
-        await WaitHelper.WaitForIt(() => learningSqlClient.GetApprovedLearners(Constants.UkPrn, Convert.ToInt16(TableExtensions.CalculateAcademicYear("0"))) != null, "Unable to find Learners for Ukprn");
+        await WaitHelper.WaitForIt(() => learningSqlClient.GetApprovedLearners(testData.Ukprn, Convert.ToInt16(TableExtensions.CalculateAcademicYear("0"))) != null, "Unable to find Learners for Ukprn");
 
-        var expectedLearners = learningSqlClient.GetApprovedLearners(Constants.UkPrn, Convert.ToInt16(TableExtensions.CalculateAcademicYear("0")));
+        var expectedLearners = learningSqlClient.GetApprovedLearners(testData.Ukprn, Convert.ToInt16(TableExtensions.CalculateAcademicYear("0")));
 
         Assert.IsNotNull(expectedLearners);
 
@@ -122,7 +122,7 @@ public class LearningSteps (ScenarioContext context, LearningSqlClient learningS
 
         var episode = learningSqlClient
                 .GetApprenticeshipByUln(testData.Uln)
-                .Episodes.GetEpisode(Constants.UkPrn, testData.LearningKey);
+                .Episodes.GetEpisode(testData.Ukprn, testData.LearningKey);
 
         var englishAndMaths = learningSqlClient.GetApprenticeshipByUln(testData.Uln)
             .EnglishAndMaths.First();

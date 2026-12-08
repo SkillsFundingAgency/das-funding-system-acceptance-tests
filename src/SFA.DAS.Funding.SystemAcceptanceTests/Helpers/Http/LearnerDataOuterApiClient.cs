@@ -179,9 +179,36 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http
             response.EnsureSuccessStatusCode();
         }
 
+        /// <summary>
+        /// Gets the provider's short course earnings for the period across every page. The endpoint is paged
+        /// (20 a page by default), and a provider shared by the whole test run soon has more learners than that,
+        /// so reading only the first page misses learners.
+        /// </summary>
         public async Task<GetShortCourseEarningsResponse> GetShortCourseEarningsData(long ukprn, int collectionYear, byte collectionPeriod)
         {
-            var request = new HttpRequestMessage(HttpMethod.Get, _urlProvider.GetShortCourseEarningsData(ukprn, collectionYear, collectionPeriod));
+            const int pageSize = 100; // the most the endpoint allows
+            var combined = new GetShortCourseEarningsResponse();
+            GetShortCourseEarningsResponse current;
+            var page = 1;
+
+            do
+            {
+                current = await GetShortCourseEarningsPage(ukprn, collectionYear, collectionPeriod, page, pageSize);
+                combined.Learners.AddRange(current.Learners);
+                page++;
+            } while (page <= current.TotalPages);
+
+            combined.Total = current.Total;
+            combined.Page = 1;
+            combined.PageSize = combined.Learners.Count;
+            combined.TotalPages = 1;
+
+            return combined;
+        }
+
+        private async Task<GetShortCourseEarningsResponse> GetShortCourseEarningsPage(long ukprn, int collectionYear, byte collectionPeriod, int page, int pageSize)
+        {
+            var request = new HttpRequestMessage(HttpMethod.Get, _urlProvider.GetShortCourseEarningsData(ukprn, collectionYear, collectionPeriod, page, pageSize));
             request.Headers.Add("Ocp-Apim-Subscription-Key", _subscriptionKey);
             request.Headers.Add("Cache-Control", "no-cache");
             request.Headers.Add("X-Version", "1");

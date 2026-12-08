@@ -229,7 +229,7 @@ public class RecalculateEarningsStepDefinitions
 
         var earningsData = _earningsEntitySqlClient.GetApprenticeshipEarningsEntityModel(_context);
 
-        var instalments = earningsData.Episodes.GetEpisode(Constants.UkPrn, learnerData.Delivery.OnProgramme.First().StandardCode.ToString()).EarningsProfile.Instalments;
+        var instalments = earningsData.Episodes.GetEpisode(testData.Ukprn, learnerData.Delivery.OnProgramme.First().StandardCode.ToString()).EarningsProfile.Instalments;
 
         Assert.AreEqual(numberOfInstalments, instalments.Count, 
             $"Expected {numberOfInstalments} unapproved earnings but found {instalments.Count}");
