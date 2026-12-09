@@ -124,6 +124,8 @@ public class RecalculateEarningsStepDefinitions
     /// Earnings record "not payable" as FurtherApprovalNeeded on the apprenticeship episode: set while a change awaits
     /// employer approval, cleared once it is approved
     /// </summary>
+    [Given(@"^the apprenticeship earnings are marked as (not payable|payable)$")]
+    [When(@"^the apprenticeship earnings are marked as (not payable|payable)$")]
     [Then(@"^the apprenticeship earnings are marked as (not payable|payable)$")]
     public async Task ApprenticeshipEarningsAreMarkedAsPayableOrNotPayable(string payableState)
     {

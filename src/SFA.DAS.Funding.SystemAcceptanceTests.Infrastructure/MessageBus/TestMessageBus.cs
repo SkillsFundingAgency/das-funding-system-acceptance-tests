@@ -63,6 +63,8 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.MessageBus
         public async Task SendStartDateChangedMessage(object message) => await Send(message, Config.StartDateChangeApprovedEventHandlersQueue);
         public async Task SendPaymentsFrozenMessage(object message) => await Send(message, Config.PaymentsFrozenEventHandlersQueue);
         public async Task SendPaymentsUnfrozenMessage(object message) => await Send(message, Config.PaymentsUnfrozenEventHandlersQueue);
+        // LearningChangeApprovedEvent is handled by the Learning functions endpoint (SFA.DAS.Learning), the same endpoint that handles ApprenticeshipCreatedEvent
+        public async Task SendLearningChangeApprovedMessage(object message) => await Send(message, Config.ApprovalCreatedQueue);
 
 
         public async Task Send(object message, string queueName)

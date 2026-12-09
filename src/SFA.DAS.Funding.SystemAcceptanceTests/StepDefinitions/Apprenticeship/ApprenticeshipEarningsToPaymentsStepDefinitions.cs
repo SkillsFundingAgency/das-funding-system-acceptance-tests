@@ -180,6 +180,18 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
     [Then("(.*) on-programme earnings are sent to payments from periods (.*)")]
     [When("(.*) on-programme earnings are sent to payments from periods (.*)")]
     public async Task ThenOnProgrammeEarningsAreSentToPaymentsFromPeriods(string learningType, string periodRanges)
+        => await AssertOnProgrammeEarningsSentToPayments(learningType, periodRanges, expectedAmount: null);
+
+    /// <summary>
+    /// As above, and every on-programme instalment in the ranges must also be of the given amount (compared to 2dp)
+    /// </summary>
+    [Given("(.*) on-programme earnings of (.*) are sent to payments from periods (.*)")]
+    [Then("(.*) on-programme earnings of (.*) are sent to payments from periods (.*)")]
+    [When("(.*) on-programme earnings of (.*) are sent to payments from periods (.*)")]
+    public async Task ThenOnProgrammeEarningsOfAmountAreSentToPaymentsFromPeriods(string learningType, decimal amount, string periodRanges)
+        => await AssertOnProgrammeEarningsSentToPayments(learningType, periodRanges, amount);
+
+    private async Task AssertOnProgrammeEarningsSentToPayments(string learningType, string periodRanges, decimal? expectedAmount)
     {
         var expectedPeriods = new List<Period>();
         foreach (var range in periodRanges.Split(" and ", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
@@ -225,6 +237,17 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
                 .ToList();
 
             unexpected.Should().BeEmpty($"expected on-programme payment earnings only in periods {periodRanges}");
+
+            if (expectedAmount.HasValue)
+            {
+                var wrongAmounts = periods
+                    .Where(x => x.EarningType.Equals("Learning", StringComparison.OrdinalIgnoreCase)
+                                && Math.Round(x.Amount, 2) != Math.Round(expectedAmount.Value, 2))
+                    .Select(x => $"{new Period(x.AcademicYear, x.DeliveryPeriod).ToCollectionPeriodString()}: {x.Amount}")
+                    .ToList();
+
+                wrongAmounts.Should().BeEmpty($"expected every on-programme payment earning to be {expectedAmount.Value}");
+            }
         });
     }
 
@@ -374,7 +397,6 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
             _ => [type.Trim()]
         };
     }
-
 
     private async Task<GrowthAndSkillsPaymentsRecalculatedEvent> GetGrowthAndSkillsPaymentsEvent(
         TestData testData,
