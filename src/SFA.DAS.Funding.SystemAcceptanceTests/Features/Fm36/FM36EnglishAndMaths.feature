@@ -1,4 +1,5 @@
-﻿Feature: FM36EnglishAndMaths
+﻿@fm36
+Feature: FM36EnglishAndMaths
 
 Retrieve valid Fm36 learning deliveries 
 

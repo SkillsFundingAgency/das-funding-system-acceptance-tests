@@ -166,6 +166,7 @@ public class RecalculateEarningsStepDefinitions
     [Then(@"the history of old earnings is maintained with (.*)")]
     public async Task HistoryOfOldEarningsIsMaintained(double old_instalment_amount)
     {
+        List<TestSupport.Instalment>? historicalInstalments = null;
         await WaitHelper.WaitForIt(() =>
         {
             var earningsApprenticeshipModel = _earningsEntitySqlClient.GetApprenticeshipEarningsEntityModel(_context);
@@ -175,23 +176,19 @@ public class RecalculateEarningsStepDefinitions
             .OrderBy(h => h.CreatedOn)
             .FirstOrDefault()?.State;
 
-            if (!string.IsNullOrWhiteSpace(historicalInstalmentsString))
+            if (string.IsNullOrWhiteSpace(historicalInstalmentsString))
             {
-                var historicalInstalments = JsonConvert.DeserializeObject<TestSupport.EarningsProfileUpdatedEvent>(historicalInstalmentsString)?.Instalments;
-
-                if (historicalInstalments != null)
-                {
-                    foreach (var instalment in historicalInstalments)
-                    {
-                        Assert.AreEqual(old_instalment_amount, instalment.Amount, $"Expected historical earnings amount to be {old_instalment_amount}, but was {instalment.Amount}");
-                    }
-                    return true;
-                }
                 return false;
             }
-            else
-                return false;
+
+            historicalInstalments = JsonConvert.DeserializeObject<TestSupport.EarningsProfileUpdatedEvent>(historicalInstalmentsString)?.Instalments;
+            return historicalInstalments != null;
         }, "Failed to find installments in Earnings Profile History");
+
+        foreach (var instalment in historicalInstalments!)
+        {
+            Assert.AreEqual(old_instalment_amount, instalment.Amount, $"Expected historical earnings amount to be {old_instalment_amount}, but was {instalment.Amount}");
+        }
     }
 
 
@@ -232,7 +229,7 @@ public class RecalculateEarningsStepDefinitions
 
         var earningsData = _earningsEntitySqlClient.GetApprenticeshipEarningsEntityModel(_context);
 
-        var instalments = earningsData.Episodes.GetEpisode(Constants.UkPrn, learnerData.Delivery.OnProgramme.First().StandardCode.ToString()).EarningsProfile.Instalments;
+        var instalments = earningsData.Episodes.GetEpisode(testData.Ukprn, learnerData.Delivery.OnProgramme.First().StandardCode.ToString()).EarningsProfile.Instalments;
 
         Assert.AreEqual(numberOfInstalments, instalments.Count, 
             $"Expected {numberOfInstalments} unapproved earnings but found {instalments.Count}");

@@ -75,7 +75,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     public async Task ThenTheLearningDbIsUpdatedWithTheShortCourse()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
         var expectedLearner = shortCourseRequest.Learner;
         var expectedCourse = shortCourseRequest.Delivery.OnProgramme.Single();
@@ -101,7 +101,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
         var episode = learningModel.GetEpisode(ukprn, courseCode);
         var learning = learningModel.Single(x => x.Key == episode.LearningKey);
         Assert.AreEqual(expectedCourse.CourseCode, learning.TrainingCode, "TrainingCode does not match.");
-        Assert.AreEqual(Constants.UkPrn, episode.Ukprn, "Ukprn does not match.");
+        Assert.AreEqual(testData.Ukprn, episode.Ukprn, "Ukprn does not match.");
         Assert.AreEqual(expectedCourse.StartDate, episode.StartDate, "StartDate does not match.");
         Assert.AreEqual(expectedCourse.ExpectedEndDate, episode.ExpectedEndDate, "ExpectedEndDate does not match.");
         Assert.AreEqual((byte)LearnerData.Events.LearningType.ApprenticeshipUnit, learning.LearningType, "LearningType does not match.");
@@ -130,7 +130,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     public void ThenTheShortCourseIsSetToUnapproved()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
         var learningModel = context.Get<List<ShortCourseLearning>>();
@@ -141,7 +141,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     public void ThenTheShortCourseIsSetToApproved()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
         var learningModel = context.Get<List<ShortCourseLearning>>();
@@ -154,7 +154,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     public void ThenTheLearnerRefIsStoredInTheLearningDb()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
         var learningModel = context.Get<List<ShortCourseLearning>>();
@@ -191,7 +191,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     public async Task WhenSldRequestsShortCourseLearnerApprovedUlnsForAcademicYear(TokenisableAcademicYear academicYear)
     {
         var testData = context.Get<TestData>();
-        testData.ShortCourseLearnersResponse = await learnerDataOuterApiHelper.GetShortCourseLearnerApprovedUlns(Constants.UkPrn, academicYear.Value);
+        testData.ShortCourseLearnersResponse = await learnerDataOuterApiHelper.GetShortCourseLearnerApprovedUlns(testData.Ukprn, academicYear.Value);
     }
 
     [When("SLD requests short course approved ulns for Provider (.*) in academic year (.*)")]
@@ -209,7 +209,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     public async Task WhenSldRequestsShortCourseEarningsDataForCollectionPeriod(TokenisablePeriod period)
     {
         var testData = context.Get<TestData>();
-        testData.ShortCourseEarningsResponse = await learnerDataOuterApiHelper.GetShortCourseEarningsData(Constants.UkPrn, period.Value.AcademicYear, period.Value.PeriodValue);
+        testData.ShortCourseEarningsResponse = await learnerDataOuterApiHelper.GetShortCourseEarningsData(testData.Ukprn, period.Value.AcademicYear, period.Value.PeriodValue);
     }
 
     [When(@"SLD requests short course earnings data for provider (.*) and collection period (.*)")]
@@ -244,7 +244,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     {
         var testData = context.Get<TestData>();
 
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
 
         var learnerKey = learningSqlClient.GetShortCourseLearning(testData.Uln).Single().Learner.Key;
@@ -259,7 +259,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     {
         var testData = context.Get<TestData>();
 
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
 
         var learnerKey = learningSqlClient.GetShortCourseLearning(testData.Uln).Single().Learner.Key;
@@ -275,7 +275,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     {
         var testData = context.Get<TestData>();
 
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
 
         var learnerKey = learningSqlClient.GetShortCourseLearning(testData.Uln).Single().Learner.Key;
@@ -294,7 +294,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
 
         var testData = context.Get<TestData>();
 
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
 
         var learnerKey = learningSqlClient.GetShortCourseLearning(testData.Uln)?.Single().Learner.Key;
@@ -331,7 +331,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     {
         var testData = context.Get<TestData>();
 
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
 
         var learnerKey = learningSqlClient.GetShortCourseLearning(testData.Uln).Single().Learner.Key;
@@ -365,9 +365,10 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
         await ValidateTheShortCourseDataIsSentToApprovals(ukPrn);
     }
 
-    public async Task ValidateTheShortCourseDataIsSentToApprovals(long ukprn = Constants.UkPrn)
+    public async Task ValidateTheShortCourseDataIsSentToApprovals(long? ukprnOverride = null)
     {
         var testData = context.Get<TestData>();
+        var ukprn = ukprnOverride ?? testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
         var shortCourseOnProgramme = shortCourseRequest.Delivery.OnProgramme.OrderByDescending(x => x.StartDate).First();
 
@@ -378,20 +379,18 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
             return earningsModel?.Count > 0;
         }, "Failed to find short course earnings entity.");
 
+        // Filter on UKPRN as well as ULN: in change of provider scenarios each provider's record publishes its own
+        // LearnerDataEvent for the same ULN, and GetMessage clears every match, so a ULN-only filter can take the wrong one
+        LearnerData.Events.LearnerDataEvent? publishedEvent = null;
         await WaitHelper.WaitForIt(() =>
         {
-            var publishedEvent = LearnerDataEventHandler.GetMessage(x => x.ULN == long.Parse(testData.Uln));
-            if (publishedEvent != null)
-            {
-                Assert.AreEqual(ukprn, publishedEvent.UKPRN, "UKPRN does not match");
-                Assert.AreEqual(LearnerData.Events.LearningType.ApprenticeshipUnit, publishedEvent.LearningType, "LearningType does not match");
-                //Assert.AreEqual(shortCourseOnProgramme.CourseCode, publishedEvent.StandardCode.ToString(), "StandardCode does not match"); TODO assert this correctly when we build 1607, might be called LARSCode on the event
-                Assert.AreEqual((int)earningsModel!.GetEpisode(ukprn, shortCourseOnProgramme.CourseCode).CoursePrice, publishedEvent.TrainingPrice, "TrainingPrice does not match CoursePrice");
+            publishedEvent = LearnerDataEventHandler.GetMessage(x => x.ULN == long.Parse(testData.Uln) && x.UKPRN == ukprn);
+            return publishedEvent != null;
+        }, $"Failed to find published LearnerDataEvent for UKPRN {ukprn}.");
 
-                return true;
-            }
-            return false;
-        }, "Failed to find published LearnerDataEvent.");
+        Assert.AreEqual(LearnerData.Events.LearningType.ApprenticeshipUnit, publishedEvent!.LearningType, "LearningType does not match");
+        //Assert.AreEqual(shortCourseOnProgramme.CourseCode, publishedEvent.StandardCode.ToString(), "StandardCode does not match"); TODO assert this correctly when we build 1607, might be called LARSCode on the event
+        Assert.AreEqual((int)earningsModel!.GetEpisode(ukprn, shortCourseOnProgramme.CourseCode).CoursePrice, publishedEvent.TrainingPrice, "TrainingPrice does not match CoursePrice");
     }
 
     [Then("the learner ref is not stored and the short course data is not sent to approvals")]
@@ -475,10 +474,10 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     {
         var testData = context.Get<TestData>();
 
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
 
-        var shortCourseLearningKey = learningSqlClient.GetShortCourseLearning(testData.Uln).GetEpisode(Constants.UkPrn, courseCode).LearningKey;
+        var shortCourseLearningKey = learningSqlClient.GetShortCourseLearning(testData.Uln).GetEpisode(testData.Ukprn, courseCode).LearningKey;
 
         await context.ReceiveLearningWithdrawnEvent(shortCourseLearningKey);
 
@@ -585,10 +584,10 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
     {
         var testData = context.Get<TestData>();
 
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         var courseCode = shortCourseRequest.Delivery.OnProgramme.Single().CourseCode;
 
-        var learningKey = learningSqlClient.GetShortCourseLearning(testData.Uln)?.GetEpisode(Constants.UkPrn, courseCode).LearningKey;
+        var learningKey = learningSqlClient.GetShortCourseLearning(testData.Uln)?.GetEpisode(testData.Ukprn, courseCode).LearningKey;
 
         Assert.Multiple(() =>
         {
@@ -637,7 +636,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
             .HaveCount(2, "There should be 2 episodes in the learning record, one for each provider.");
 
         learningRecord.Should().Contain(
-            l => l.Episodes.Any(e => e.Ukprn == Constants.UkPrn),
+            l => l.Episodes.Any(e => e.Ukprn == testData.Ukprn),
             "One episode should be for Provider A.");
 
         learningRecord.Should().Contain(
@@ -656,7 +655,7 @@ public class ShortCourseAssertionSteps(ScenarioContext context, LearnerDataOuter
             .HaveCount(2, "There should be 2 episodes in the learning record, one for each provider.");
 
         earningRecord.Should().Contain(
-            e => e.Episodes.Any(e => e.Ukprn == Constants.UkPrn),
+            e => e.Episodes.Any(e => e.Ukprn == testData.Ukprn),
             "One episode should be for Provider A.");
 
         earningRecord.Should().Contain(

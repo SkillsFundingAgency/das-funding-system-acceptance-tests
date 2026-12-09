@@ -1,4 +1,4 @@
-﻿@nonparallelizable
+﻿@nonparallelizable @fm36
 Feature: Fm36Paging
 
 This feature tests paging functionality of endpoint

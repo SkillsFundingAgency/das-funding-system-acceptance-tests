@@ -1,4 +1,6 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
+using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
+using SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship.Common;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 
@@ -12,7 +14,7 @@ public class LearningSteps (ScenarioContext context, LearningSqlClient learningS
     {
         var testData = context.Get<TestData>();
 
-        var learners = await learnerDataOuterApiHelper.GetLearnersForProvider(Constants.UkPrn, Convert.ToInt32(TableExtensions.CalculateAcademicYear("0")));
+        var learners = await learnerDataOuterApiHelper.GetLearnersForProvider(testData.Ukprn, Convert.ToInt32(TableExtensions.CalculateAcademicYear("0")));
 
         switch (isReturned)
         {
@@ -27,14 +29,80 @@ public class LearningSteps (ScenarioContext context, LearningSqlClient learningS
         }
     }
 
+    private const string ApprovedUlnsKey = "GetLearnersForProvider_ApprovedUlns";
+    private const string UnapprovedUlnsKey = "GetLearnersForProvider_UnapprovedUlns";
+
+    [Given(@"(\d+) approved and (\d+) unapproved learners exist for the provider in the current academic year")]
+    public async Task GivenApprovedAndUnapprovedLearnersExistForTheProvider(int approvedCount, int unapprovedCount)
+    {
+        var approvedUlns = new List<string>();
+        var unapprovedUlns = new List<string>();
+
+        for (var i = 0; i < approvedCount + unapprovedCount; i++)
+        {
+            var approve = i < approvedCount;
+            var apprenticeshipCreatedEvent = await CreateDraftLearnerForProvider();
+
+            if (approve)
+            {
+                await context.PublishApprenticeshipApprovedMessage(apprenticeshipCreatedEvent);
+                approvedUlns.Add(apprenticeshipCreatedEvent.Uln);
+            }
+            else
+            {
+                unapprovedUlns.Add(apprenticeshipCreatedEvent.Uln);
+            }
+        }
+
+        context.Set(approvedUlns, ApprovedUlnsKey);
+        context.Set(unapprovedUlns, UnapprovedUlnsKey);
+    }
+
+    [Then("the approved learners are returned in the response and the unapproved learners are not")]
+    public void ThenTheApprovedLearnersAreReturnedAndTheUnapprovedLearnersAreNot()
+    {
+        var testData = context.Get<TestData>();
+        var returnedUlns = testData.LearnersOnService.Learners.Select(l => l.Uln).ToHashSet();
+
+        foreach (var uln in context.Get<List<string>>(ApprovedUlnsKey))
+        {
+            Assert.IsTrue(returnedUlns.Contains(uln), $"Expected approved learner with ULN {uln} to be returned, but it was not.");
+        }
+
+        foreach (var uln in context.Get<List<string>>(UnapprovedUlnsKey))
+        {
+            Assert.IsFalse(returnedUlns.Contains(uln), $"Expected unapproved learner with ULN {uln} not to be returned, but it was.");
+        }
+    }
+
+    // Creates a draft apprenticeship for a new learner under the scenario's UKPRN, active in the current academic year
+    private async Task<CommitmentsV2.Messages.Events.ApprenticeshipCreatedEvent> CreateDraftLearnerForProvider()
+    {
+        var startDate = TokenisableDateTime.FromString("currentAY-08-23").Value;
+        var plannedEndDate = TokenisableDateTime.FromString("currentAYPlusTwo-08-23").Value;
+
+        var apprenticeshipCreatedEvent = context.CreateApprenticeshipCreatedMessageWithCustomValues(startDate, plannedEndDate, 15000, "2");
+        apprenticeshipCreatedEvent.Uln = TestIdentifierProvider.GetNextUln();
+
+        await learnerDataOuterApiHelper.AddLearnerData(apprenticeshipCreatedEvent.ProviderId, CreateDraftStepDefinitions.CreateBasicDraftLearner(apprenticeshipCreatedEvent));
+
+        await WaitHelper.WaitForIt(() =>
+        {
+            var learning = learningSqlClient.TryGetApprenticeshipByUln(apprenticeshipCreatedEvent.Uln);
+            return learning?.Episodes != null && learning.Episodes.Any(e => e.Ukprn == apprenticeshipCreatedEvent.ProviderId);
+        }, $"Failed to find draft apprenticeship for ULN {apprenticeshipCreatedEvent.Uln} in Learning DB");
+
+        return apprenticeshipCreatedEvent;
+    }
+
     [Then("all approved and active learners for the provider are returned in the response")]
     public async Task AllApprovedLearnersForTheProviderAreReturned()
     {
         var testData = context.Get<TestData>();
 
-        await WaitHelper.WaitForIt(() => learningSqlClient.GetApprovedLearners(Constants.UkPrn, Convert.ToInt16(TableExtensions.CalculateAcademicYear("0"))) != null, "Unable to find Learners for Ukprn");
+        await WaitHelper.WaitForIt(() => learningSqlClient.GetApprovedLearners(testData.Ukprn, Convert.ToInt16(TableExtensions.CalculateAcademicYear("0"))) != null, "Unable to find Learners for Ukprn");
 
-        var expectedLearners = learningSqlClient.GetApprovedLearners(Constants.UkPrn, Convert.ToInt16(TableExtensions.CalculateAcademicYear("0")));
+        var expectedLearners = learningSqlClient.GetApprovedLearners(testData.Ukprn, Convert.ToInt16(TableExtensions.CalculateAcademicYear("0")));
 
         Assert.IsNotNull(expectedLearners);
 
@@ -122,7 +190,7 @@ public class LearningSteps (ScenarioContext context, LearningSqlClient learningS
 
         var episode = learningSqlClient
                 .GetApprenticeshipByUln(testData.Uln)
-                .Episodes.GetEpisode(Constants.UkPrn, testData.LearningKey);
+                .Episodes.GetEpisode(testData.Ukprn, testData.LearningKey);
 
         var englishAndMaths = learningSqlClient.GetApprenticeshipByUln(testData.Uln)
             .EnglishAndMaths.First();

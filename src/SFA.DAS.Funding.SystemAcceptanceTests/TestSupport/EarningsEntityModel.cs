@@ -188,7 +188,7 @@ public static class EarningsEpisodeModelExtensions
         if (testData.LearnerData != null)
         {
             // this is a bit hacky, but works as long as only one English and Maths course is added to the learner data. If multiple courses are added, this will need to be updated to handle that case.
-            return (Constants.UkPrn, testData.LearnerData.Delivery.OnProgramme.First().StandardCode.ToString());
+            return (testData.Ukprn, testData.LearnerData.Delivery.OnProgramme.First().StandardCode.ToString());
         }
 
         throw new Exception("Unable to determine Ukprn and CourseCode from TestData. Ensure that either CommitmentsApprenticeshipCreatedEvent or LearnerData is set.");

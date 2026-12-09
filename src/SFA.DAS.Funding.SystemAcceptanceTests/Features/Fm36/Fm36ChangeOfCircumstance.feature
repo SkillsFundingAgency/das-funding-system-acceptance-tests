@@ -1,4 +1,4 @@
-﻿@nonparallelizable
+﻿@nonparallelizable @fm36
 Feature: Fm36ChangeOfCircumstance
 
 Fm36 Change Of Circumstance

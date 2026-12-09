@@ -202,15 +202,15 @@ public class LearnerDataOuterApiHelper
         return await _apiClient.GetProviderRefData(ukprn);
     }
 
-    public async Task<UpdateLearnerRequest> UpdateLearning(Guid learningKey, UpdateLearnerRequest request)
+    public async Task<UpdateLearnerRequest> UpdateLearning(Guid learningKey, UpdateLearnerRequest request, long ukprn = Constants.UkPrn)
     {
-        await _apiClient.UpdateLearning(Constants.UkPrn, learningKey, request);
+        await _apiClient.UpdateLearning(ukprn, learningKey, request);
 
         return request;
     }
 
-    public async Task RemoveLearner(Guid learningKey, short? academicYearOverride = null)
+    public async Task RemoveLearner(Guid learningKey, short? academicYearOverride = null, long ukprn = Constants.UkPrn)
     {
-        await _apiClient.DeleteLearner(Constants.UkPrn, learningKey, academicYearOverride);
+        await _apiClient.DeleteLearner(ukprn, learningKey, academicYearOverride);
     }
 }

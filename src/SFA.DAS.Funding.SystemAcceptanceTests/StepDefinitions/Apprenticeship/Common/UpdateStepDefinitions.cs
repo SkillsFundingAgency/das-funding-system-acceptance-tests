@@ -27,7 +27,7 @@ public class UpdateStepDefinitions(
 
         var learnerData = testData.LearnerDataBuilder.Build();
 
-        testData.UpdateLearnerData = await learnerDataOuterApiHelper.UpdateLearning(testData.LearnerKey, learnerData);
+        testData.UpdateLearnerData = await learnerDataOuterApiHelper.UpdateLearning(testData.LearnerKey, learnerData, testData.Ukprn);
     }
 
     [Given(@"SLD submit updated learners details \(with autoapprove\)")]

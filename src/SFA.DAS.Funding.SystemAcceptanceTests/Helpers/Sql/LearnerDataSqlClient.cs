@@ -12,7 +12,7 @@
 
         public void DeleteAllDataForUkprn()
         {
-            _sqlServerClient.Execute($"DELETE FROM [dbo].[LearnerData] where [Ukprn] in ({Constants.UkPrn}, {Constants.AlternativeUkPrn})");
+            _sqlServerClient.Execute($"DELETE FROM [dbo].[LearnerData] where [Ukprn] in ({Constants.UkPrn}, {Constants.AlternativeUkPrn}, {Constants.Fm36UkPrn}, {Constants.ShortCourseGetDataUkPrn}, {Constants.GetLearnersForProviderUkPrn})");
         }
 
         public LearnerData? GetLearnerData(long uln)

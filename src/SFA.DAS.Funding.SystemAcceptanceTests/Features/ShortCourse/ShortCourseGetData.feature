@@ -1,3 +1,4 @@
+@shortCourseGetData
 Feature: Short Course Get Data
 
 #This test contains the 8 scenarios in order for FLP-1673

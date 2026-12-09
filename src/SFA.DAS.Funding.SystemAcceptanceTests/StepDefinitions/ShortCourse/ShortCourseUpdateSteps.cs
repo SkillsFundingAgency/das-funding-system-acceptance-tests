@@ -13,7 +13,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
     public async Task GivenTheTrainingProviderRecordedThatThe30PercentMilestoneHasBeenReached()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
 
         var builder = new ShortCourseLearnerDataBuilder(testData)
@@ -34,7 +34,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
     public async Task GivenTheTrainingProviderAlsoRecordedThatTheLearnerCompleted()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
 
         var builder = new ShortCourseLearnerDataBuilder(testData)
@@ -54,7 +54,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
     public async Task WhenSLDInformUsThatTheLearnerHasWithdrawn()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
 
         shortCourseRequest.Delivery.OnProgramme.Single().WithdrawalDate = DateTime.Now;
@@ -70,7 +70,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
     public async Task SLDInformUsThatWithdrawalReasonHasChanged()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
 
         shortCourseRequest.Delivery.OnProgramme.Single().WithdrawalReasonCode = Constants.WithdrawalReasonCode;
@@ -84,7 +84,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
     public async Task SLDInformUsThatTheLearnerHasWithdrawnWithBothMilestonesRemoved()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
 
         shortCourseRequest.Delivery.OnProgramme.Single().WithdrawalDate = DateTime.Now;
@@ -101,7 +101,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
     public async Task WhenSLDAlsoInformUsThatThe30PercentMilestoneWasRemoved()
     {
         var testData = context.Get<TestData>();
-        var ukprn = Constants.UkPrn;
+        var ukprn = testData.Ukprn;
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
 
         shortCourseRequest.Delivery.OnProgramme.Single().Milestones = [];
@@ -120,10 +120,10 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
     public async Task WhenSLDInformUsThatTheLearnerHasBeenRemoved()
     {
         var testData = context.Get<TestData>();
-        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[Constants.UkPrn];
+        var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[testData.Ukprn];
         var academicYear = shortCourseRequest.Delivery.OnProgramme.Single().StartDate.ToAcademicYearAndPeriod().AcademicYear;
 
-        await learnerDataOuterApiHelper.DeleteShortCourse(Constants.UkPrn, testData.ShortCourseLearnerKey, academicYear);
+        await learnerDataOuterApiHelper.DeleteShortCourse(testData.Ukprn, testData.ShortCourseLearnerKey, academicYear);
     }
 
     [Given(@"Provider (.*) has recorded 30% (.*) and completion (.*)")]

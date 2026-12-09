@@ -9,10 +9,11 @@ Scenario: Start date change pending employer approval marks earnings as not paya
 	Given an apprenticeship has a start date of <start_date>, a planned end date of <end_date>, an agreed price of <agreed_price>, and a training code <training_code>
 	And a draft apprenticeship learning is created
 	And the apprenticeship learning is approved
+	And the apprenticeship earnings event is sent to payments
 	When SLD record on-programme cost as total price <agreed_price> from date <new_start_date> to date <end_date>
 	And SLD submit updated learners details
 	Then a withhold payments for learning event is published
-	And the apprenticeship earnings event is sent to payments
+	And no further apprenticeship earnings event is sent to payments
 
 
 Examples:

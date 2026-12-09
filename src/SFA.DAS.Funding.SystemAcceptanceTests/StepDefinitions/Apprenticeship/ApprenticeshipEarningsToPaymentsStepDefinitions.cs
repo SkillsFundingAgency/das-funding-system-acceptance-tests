@@ -36,6 +36,26 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
         }
     }
 
+    [Then("no further {word} earnings event is sent to payments")]
+    public async Task ThenNoFurtherEarningsEventIsSentToPayments(string learningType)
+    {
+        var testData = context.Get<TestData>();
+        var courseType = NormalizeLearningType(learningType);
+
+        Guid? learnerKey = null;
+        await WaitHelper.WaitForIt(() =>
+        {
+            learnerKey = learningSqlClient.TryGetApprenticeshipByUln(testData.Uln)?.Learner?.Key;
+            return learnerKey != null;
+        }, "Failed to find the expected learner in learning DB");
+
+        await WaitHelper.WaitForUnexpected(() =>
+            GrowthAndSkillsPaymentsRecalculatedEventHandler.GetMessage(x =>
+                x.Command.Learner.LearnerKey == learnerKey &&
+                x.Command.Training.CourseType == courseType) != null,
+            $"Unexpected growth and skills payments recalculated event found for learner key {learnerKey} and course type {courseType}");
+    }
+
     [Then("send the (.*) approved earnings to payments")]
     public async Task ThenSendTheApprovedEarningsToPayments(string learningType, Table table)
     {
@@ -65,47 +85,47 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
     [Then("the {word} incentive earning {word} sent to payments for provider & employer")]
     public async Task ThenTheIncentiveEarningIsSentToPaymentsForProviderAndEmployer(string incentiveEarningNumber, string outcome)
     {
-        var testData = context.Get<TestData>();
-        var growthAndSkillsPaymentsEvent = testData.ApprenticeshipGrowthAndSkillsPaymentsEvent;
-
-        var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
-
         var incentiveExpected = outcome == "is";
 
-        HasIncentivePeriod(periods, incentiveEarningNumber, "provider")
-            .Should().Be(incentiveExpected, $"{incentiveEarningNumber} provider incentive payment event should {(incentiveExpected ? "exist" : "not exist")}");
+        await AssertCapturedEventWithRetry("apprenticeship", growthAndSkillsPaymentsEvent =>
+        {
+            var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
 
-        HasIncentivePeriod(periods, incentiveEarningNumber, "employer")
-            .Should().Be(incentiveExpected, $"{incentiveEarningNumber} employer incentive payment event should {(incentiveExpected ? "exist" : "not exist")}");
+            HasIncentivePeriod(periods, incentiveEarningNumber, "provider")
+                .Should().Be(incentiveExpected, $"{incentiveEarningNumber} provider incentive payment event should {(incentiveExpected ? "exist" : "not exist")}");
+
+            HasIncentivePeriod(periods, incentiveEarningNumber, "employer")
+                .Should().Be(incentiveExpected, $"{incentiveEarningNumber} employer incentive payment event should {(incentiveExpected ? "exist" : "not exist")}");
+        });
     }
 
     [Then("the {word} incentive earning {word} sent to payments for employer")]
     public async Task ThenTheIncentiveEarningIsSentToPaymentsForEmployer(string incentiveEarningNumber, string outcome)
     {
-        var testData = context.Get<TestData>();
-        var growthAndSkillsPaymentsEvent = testData.ApprenticeshipGrowthAndSkillsPaymentsEvent;
-
-        var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
-
         var incentiveExpected = outcome == "is";
 
-        HasIncentivePeriod(periods, incentiveEarningNumber, "employer")
-            .Should().Be(incentiveExpected, $"{incentiveEarningNumber} employer incentive payment event should {(incentiveExpected ? "exist" : "not exist")}");
+        await AssertCapturedEventWithRetry("apprenticeship", growthAndSkillsPaymentsEvent =>
+        {
+            var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
+
+            HasIncentivePeriod(periods, incentiveEarningNumber, "employer")
+                .Should().Be(incentiveExpected, $"{incentiveEarningNumber} employer incentive payment event should {(incentiveExpected ? "exist" : "not exist")}");
+        });
     }
 
     [Then("no incentive earning is sent to payments for provider & employer")]
     public async Task ThenNoIncentiveEarningIsSentToPaymentsForProviderAndEmployer()
     {
-        var testData = context.Get<TestData>();
-        var growthAndSkillsPaymentsEvent = testData.ApprenticeshipGrowthAndSkillsPaymentsEvent;
+        await AssertCapturedEventWithRetry("apprenticeship", growthAndSkillsPaymentsEvent =>
+        {
+            var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
 
-        var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
+            periods.Any(x => x.EarningType.ToString().Contains("ProviderIncentive", StringComparison.OrdinalIgnoreCase))
+                .Should().BeFalse("no provider incentive payment events should be present");
 
-        periods.Any(x => x.EarningType.ToString().Contains("ProviderIncentive", StringComparison.OrdinalIgnoreCase))
-            .Should().BeFalse("no provider incentive payment events should be present");
-
-        periods.Any(x => x.EarningType.ToString().Contains("EmployerIncentive", StringComparison.OrdinalIgnoreCase))
-            .Should().BeFalse("no employer incentive payment events should be present");
+            periods.Any(x => x.EarningType.ToString().Contains("EmployerIncentive", StringComparison.OrdinalIgnoreCase))
+                .Should().BeFalse("no employer incentive payment events should be present");
+        });
     }
 
     [Then("(.*) learning support earnings are sent to payments from periods (.*) to (.*)")]
@@ -153,24 +173,24 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
     [Then("no {word} learning support earnings are sent to payments")]
     public async Task ThenNoLearningSupportApprovedEarningsAreSentToPayments(string learningType)
     {
-        var testData = context.Get<TestData>();
-        var growthAndSkillsPaymentsEvent = GetCapturedGrowthAndSkillsPaymentsEvent(learningType, testData);
+        await AssertCapturedEventWithRetry(learningType, growthAndSkillsPaymentsEvent =>
+        {
+            var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
 
-        var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
-
-        periods.Any(x => x.EarningType.Contains("LearningSupport", StringComparison.OrdinalIgnoreCase))
-            .Should().BeFalse("no learning support payment earnings should be present");
+            periods.Any(x => x.EarningType.Contains("LearningSupport", StringComparison.OrdinalIgnoreCase))
+                .Should().BeFalse("no learning support payment earnings should be present");
+        });
     }
 
     [Then("the {word} earnings to payments event has no instalments")]
     public async Task ThenNoEarningsAreSentToPayments(string learningType)
     {
-        var testData = context.Get<TestData>();
-        var growthAndSkillsPaymentsEvent = GetCapturedGrowthAndSkillsPaymentsEvent(learningType, testData);
+        await AssertCapturedEventWithRetry(learningType, growthAndSkillsPaymentsEvent =>
+        {
+            var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
 
-        var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
-
-        periods.Should().BeEmpty("expected no apprenticeship earnings periods to be sent to payments");
+            periods.Should().BeEmpty("expected no apprenticeship earnings periods to be sent to payments");
+        });
     }
 
     [Then("the {word} earnings to payments event has no instalments after the delivery period {word} and academic year {word}")]

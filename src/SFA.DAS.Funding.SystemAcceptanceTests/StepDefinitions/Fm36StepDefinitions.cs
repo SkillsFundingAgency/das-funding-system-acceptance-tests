@@ -158,7 +158,7 @@ public class Fm36StepDefinitions
 
             var learnerData = learnerDataBuilder.Build();
 
-            await _learnerDataOuterApiHelper.UpdateLearning(record.LearnerKey, learnerData);
+            await _learnerDataOuterApiHelper.UpdateLearning(record.LearnerKey, learnerData, testData.Ukprn);
 
             testData.ResetLearnerDataBuilder();
         }
@@ -185,7 +185,7 @@ public class Fm36StepDefinitions
         var now = DateTime.Now;
         var collectionYear = Convert.ToInt16(TableExtensions.CalculateAcademicYear("0", now));
         var collectionPeriod = TableExtensions.Period[now.ToString("MMMM")];
-        testData.Fm36HttpResponseMessage = await _learnerDataOuterApiClient.GetFm36BlockHttpResponseMessage(Constants.UkPrn, collectionYear, collectionPeriod);
+        testData.Fm36HttpResponseMessage = await _learnerDataOuterApiClient.GetFm36BlockHttpResponseMessage(testData.Ukprn, collectionYear, collectionPeriod);
     }
 
     [When(@"a request is made with page number (.*) and page size (.*)")]
@@ -195,7 +195,7 @@ public class Fm36StepDefinitions
         var now = DateTime.Now;
         var collectionYear = Convert.ToInt16(TableExtensions.CalculateAcademicYear("0", now));
         var collectionPeriod = TableExtensions.Period[now.ToString("MMMM")];
-        testData.Fm36HttpResponseMessage = await _learnerDataOuterApiClient.GetFm36BlockHttpResponseMessage(Constants.UkPrn, collectionYear, collectionPeriod, pageSize, pageNumber);
+        testData.Fm36HttpResponseMessage = await _learnerDataOuterApiClient.GetFm36BlockHttpResponseMessage(testData.Ukprn, collectionYear, collectionPeriod, pageSize, pageNumber);
     }
 
     [Then(@"learner is found in the fm36 response")]

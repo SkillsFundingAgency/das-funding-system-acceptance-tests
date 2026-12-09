@@ -29,10 +29,10 @@ public class LearnerDataOuterUrlProvider
             ? $"{_pathPrefix}/providers/{ukprn}/shortCourses"
             : $"{_pathPrefix}/providers/{ukprn}/shortCourses?academicYear={academicYear}&collectionPeriod={collectionPeriod}";
 
-    public string GetLearners(long ukprn, int academicYear)
+    public string GetLearners(long ukprn, int academicYear, int page, int pageSize)
         => _useLegacyLearnerDataOuterUrls
-            ? $"{_pathPrefix}/Learners/providers/{ukprn}/academicyears/{academicYear}/learners"
-            : $"{_pathPrefix}/providers/{ukprn}/apprenticeships/learners?academicYear={academicYear}";
+            ? $"{_pathPrefix}/Learners/providers/{ukprn}/academicyears/{academicYear}/learners?page={page}&pagesize={pageSize}"
+            : $"{_pathPrefix}/providers/{ukprn}/apprenticeships/learners?academicYear={academicYear}&page={page}&pagesize={pageSize}";
 
     public string GetProviderRefData(long ukprn) => $"{_pathPrefix}/reference-data/providers/{ukprn}";
 
@@ -46,10 +46,10 @@ public class LearnerDataOuterUrlProvider
             ? $"{_pathPrefix}/providers/{ukprn}/shortCourses/{learningKey}"
             : $"{_pathPrefix}/providers/{ukprn}/shortCourses/{learningKey}?academicYear={academicYear}&collectionPeriod={collectionPeriod}";
 
-    public string GetShortCourseEarningsData(long ukprn, int academicYear, byte collectionPeriod)
+    public string GetShortCourseEarningsData(long ukprn, int academicYear, byte collectionPeriod, int page, int pageSize)
         => _useLegacyLearnerDataOuterUrls
-            ? $"{_pathPrefix}/providers/{ukprn}/collectionPeriods/{academicYear}/{collectionPeriod}/shortCourses"
-            : $"{_pathPrefix}/providers/{ukprn}/shortCourses/earnings?academicYear={academicYear}&collectionPeriod={collectionPeriod}";
+            ? $"{_pathPrefix}/providers/{ukprn}/collectionPeriods/{academicYear}/{collectionPeriod}/shortCourses?page={page}&pagesize={pageSize}"
+            : $"{_pathPrefix}/providers/{ukprn}/shortCourses/earnings?academicYear={academicYear}&collectionPeriod={collectionPeriod}&page={page}&pagesize={pageSize}";
 
     public string UpdateLearning(long ukprn, Guid learnerKey, int academicYear, byte collectionPeriod)
         => _useLegacyLearnerDataOuterUrls

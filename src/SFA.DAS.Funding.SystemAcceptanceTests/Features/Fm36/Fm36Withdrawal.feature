@@ -1,4 +1,4 @@
-﻿@nonparallelizable
+﻿@nonparallelizable @fm36
 Feature: Fm36Withdrawal
 
 Fm36 Withdrawl tests

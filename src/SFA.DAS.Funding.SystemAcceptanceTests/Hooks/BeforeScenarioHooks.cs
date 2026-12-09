@@ -34,6 +34,30 @@ public class BeforeScenarioHooks
         RegisterDependencies(context);
     }
 
+    [BeforeScenario("fm36", Order = 2)]
+    public void UseFm36Ukprn(ScenarioContext context)
+    {
+        // FM36 requests return a whole provider's data, so FM36 scenarios get their own UKPRN to stop
+        // other tests (e.g. removals part-way through) from breaking them
+        context.Get<TestData>().Ukprn = Constants.Fm36UkPrn;
+    }
+
+    [BeforeScenario("shortCourseGetData", Order = 2)]
+    public void UseShortCourseGetDataUkprn(ScenarioContext context)
+    {
+        // The short course earnings call returns the whole provider's data, and fails if any other test's
+        // short course is part-way through being created, so this feature gets its own UKPRN
+        context.Get<TestData>().Ukprn = Constants.ShortCourseGetDataUkPrn;
+    }
+
+    [BeforeScenario("getLearnersForProvider", Order = 2)]
+    public void UseGetLearnersForProviderUkprn(ScenarioContext context)
+    {
+        // These scenarios compare the provider's whole learner list, so they get their own UKPRN
+        // to stop other tests changing the list part-way through
+        context.Get<TestData>().Ukprn = Constants.GetLearnersForProviderUkPrn;
+    }
+
     private static void PopulateContextTestData(ScenarioContext context)
     {
         var testData = new TestData(TestIdentifierProvider.GetNextUln());
