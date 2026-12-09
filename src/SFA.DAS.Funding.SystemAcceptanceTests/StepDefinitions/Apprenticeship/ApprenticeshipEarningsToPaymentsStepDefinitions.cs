@@ -170,12 +170,32 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
         });
     }
 
-    [Then("(.*) on-programme earnings are sent to payments from periods (.*) to (.*)")]
-    [When("(.*) on-programme earnings are sent to payments from periods (.*) to (.*)")]
-    public async Task ThenOnProgrammeEarningsAreSentToPaymentsFromPeriods(string learningType, TokenisablePeriod onProgrammeStart, TokenisablePeriod onProgrammeEnd)
+    /// <summary>
+    /// Asserts the on-programme (EarningType.Learning) instalments in the captured payments event.
+    /// Accepts one range ("currentAY-R01 to currentAY-R09") or several joined by " and "
+    /// ("currentAY-R01 to currentAY-R05 and currentAY-R08 to nextAY-R12") for gaps such as a break in learning.
+    /// Each period in the ranges must have exactly one on-programme instalment, and there must be none outside them.
+    /// </summary>
+    [Given("(.*) on-programme earnings are sent to payments from periods (.*)")]
+    [Then("(.*) on-programme earnings are sent to payments from periods (.*)")]
+    [When("(.*) on-programme earnings are sent to payments from periods (.*)")]
+    public async Task ThenOnProgrammeEarningsAreSentToPaymentsFromPeriods(string learningType, string periodRanges)
     {
-        var startPeriod = onProgrammeStart.Value;
-        var endPeriod = onProgrammeEnd.Value;
+        var expectedPeriods = new List<Period>();
+        foreach (var range in periodRanges.Split(" and ", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var bounds = range.Split(" to ", StringSplitOptions.TrimEntries);
+            if (bounds.Length != 2)
+                throw new ArgumentException($"Invalid period range '{range}'. Expected format '<start> to <end>', e.g. 'currentAY-R01 to currentAY-R09'.");
+
+            var current = TokenisablePeriod.FromString(bounds[0]).Value;
+            var endPeriod = TokenisablePeriod.FromString(bounds[1]).Value;
+            while (current.IsBefore(endPeriod.GetNextPeriod()))
+            {
+                expectedPeriods.Add(current);
+                current = current.GetNextPeriod();
+            }
+        }
 
         await AssertCapturedEventWithRetry(learningType, growthAndSkillsPaymentsEvent =>
         {
@@ -191,25 +211,20 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
 
             onProgrammePeriods.Should().NotBeEmpty("expected on-programme earnings to be sent to payments");
 
-            onProgrammePeriods.Should().NotContain(x =>
-                    x.IsBefore(startPeriod),
-                $"Expected no on-programme payment earnings before {startPeriod.ToCollectionPeriodString()}");
-
-            onProgrammePeriods.Should().NotContain(x =>
-                    endPeriod.IsBefore(x),
-                $"Expected no on-programme payment earnings after {endPeriod.ToCollectionPeriodString()}");
-
-            // Use a local cursor so each retry attempt starts from the beginning of the range
-            var current = startPeriod;
-            while (current.IsBefore(endPeriod.GetNextPeriod()))
+            foreach (var expected in expectedPeriods)
             {
                 onProgrammePeriods.Should().ContainSingle(x =>
-                    x.AcademicYear == current.AcademicYear &&
-                    x.PeriodValue == current.PeriodValue,
-                    $"Expected a single on-programme payment earning for {current.ToCollectionPeriodString()}");
-
-                current = current.GetNextPeriod();
+                    x.AcademicYear == expected.AcademicYear &&
+                    x.PeriodValue == expected.PeriodValue,
+                    $"Expected a single on-programme payment earning for {expected.ToCollectionPeriodString()}");
             }
+
+            var unexpected = onProgrammePeriods
+                .Where(x => !expectedPeriods.Any(e => e.AcademicYear == x.AcademicYear && e.PeriodValue == x.PeriodValue))
+                .Select(x => x.ToCollectionPeriodString())
+                .ToList();
+
+            unexpected.Should().BeEmpty($"expected on-programme payment earnings only in periods {periodRanges}");
         });
     }
 
