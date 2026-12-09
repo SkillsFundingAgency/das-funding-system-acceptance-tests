@@ -170,6 +170,49 @@ public class ApprenticeshipEarningsToPaymentsStepDefinitions(ScenarioContext con
         });
     }
 
+    [Then("(.*) on-programme earnings are sent to payments from periods (.*) to (.*)")]
+    [When("(.*) on-programme earnings are sent to payments from periods (.*) to (.*)")]
+    public async Task ThenOnProgrammeEarningsAreSentToPaymentsFromPeriods(string learningType, TokenisablePeriod onProgrammeStart, TokenisablePeriod onProgrammeEnd)
+    {
+        var startPeriod = onProgrammeStart.Value;
+        var endPeriod = onProgrammeEnd.Value;
+
+        await AssertCapturedEventWithRetry(learningType, growthAndSkillsPaymentsEvent =>
+        {
+            var periods = GetPaymentsPeriods(growthAndSkillsPaymentsEvent);
+
+            // Exact match: "LearningSupport" also contains "Learning"
+            var onProgrammePeriods = periods
+                .Where(x => x.EarningType.Equals("Learning", StringComparison.OrdinalIgnoreCase))
+                .Select(x => new Period(
+                    x.AcademicYear,
+                    x.DeliveryPeriod))
+                .ToList();
+
+            onProgrammePeriods.Should().NotBeEmpty("expected on-programme earnings to be sent to payments");
+
+            onProgrammePeriods.Should().NotContain(x =>
+                    x.IsBefore(startPeriod),
+                $"Expected no on-programme payment earnings before {startPeriod.ToCollectionPeriodString()}");
+
+            onProgrammePeriods.Should().NotContain(x =>
+                    endPeriod.IsBefore(x),
+                $"Expected no on-programme payment earnings after {endPeriod.ToCollectionPeriodString()}");
+
+            // Use a local cursor so each retry attempt starts from the beginning of the range
+            var current = startPeriod;
+            while (current.IsBefore(endPeriod.GetNextPeriod()))
+            {
+                onProgrammePeriods.Should().ContainSingle(x =>
+                    x.AcademicYear == current.AcademicYear &&
+                    x.PeriodValue == current.PeriodValue,
+                    $"Expected a single on-programme payment earning for {current.ToCollectionPeriodString()}");
+
+                current = current.GetNextPeriod();
+            }
+        });
+    }
+
     [Then("no {word} learning support earnings are sent to payments")]
     public async Task ThenNoLearningSupportApprovedEarningsAreSentToPayments(string learningType)
     {
