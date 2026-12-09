@@ -258,6 +258,8 @@ public class RecalculateEarningsStepDefinitions
             $"Expected first unapproved earning amount to be {amount} but found {instalments.First().Amount}");
     }
 
+    [Given("a withhold payments for learning event is published")]
+    [When("a withhold payments for learning event is published")]
     [Then("a withhold payments for learning event is published")]
     public async Task ThenAWithholdPaymentsForLearningEventIsPublished()
     {

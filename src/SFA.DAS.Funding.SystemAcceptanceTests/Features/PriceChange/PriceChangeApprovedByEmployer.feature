@@ -18,6 +18,7 @@ Scenario: Price change from the start of the apprenticeship approved by the empl
 	When SLD record on-programme training price <training_price> with epao as <epao_price> from date currentAY-08-23 to date currentAYPlusTwo-08-23
 	And SLD record on-prog start date as currentAY-08-23
 	And SLD submit updated learners details
+	And a withhold payments for learning event is published
 	And the apprenticeship earnings are marked as not payable
 	And we are informed that the employer has approved the price change
 	Then an approved learning updated event is published to approvals
