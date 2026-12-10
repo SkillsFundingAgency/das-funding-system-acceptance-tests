@@ -38,6 +38,18 @@ Scenario: Maths and English completed before the apprenticeship is withdrawn is 
 	And a Maths and English balancing earning of 201.86 is generated for learnAimRef 60075880 for period currentAY-R06
 
 @regression @ignoreInPREPRODandPP
+Scenario: Maths and English completed after the apprenticeship is withdrawn is clawed back
+	Given an apprenticeship has a start date of currentAY-09-25, a planned end date of currentAY-04-15, an agreed price of 12000, and a training code 1
+	And a draft apprenticeship learning is created
+	And the apprenticeship learning is approved
+	When English and Maths learning is recorded from currentAY-09-25 to currentAY-04-15 with learnAimRef 60075880 and completion on currentAY-01-01
+	And SLD record on-programme cost as total price 12000 from date currentAY-09-25 to date currentAY-04-15
+	And Learning withdrawal date is recorded on currentAY-11-20
+	And SLD submit updated learners details
+	Then Maths and English earnings are generated from periods currentAY-R02 to currentAY-R03 with regular instalment amount 67.29 for learnAimRef 60075880
+	And Maths and English balancing earning is removed for learnAimRef 60075880
+
+@regression @ignoreInPREPRODandPP
 Scenario: Balancing earnings for Maths and English on Completion moved earlier
 	Given an apprenticeship has a start date of currentAY-09-25, a planned end date of currentAY-04-15, an agreed price of 12000, and a training code 1
 	And a draft apprenticeship learning is created
