@@ -24,6 +24,7 @@ public class EpisodeModel
     public int AgeAtStartOfApprenticeship { get; set; }
     public DateTime? CompletionDate { get; set; }
     public DateTime? WithdrawalDate { get; set; }
+    public bool FurtherApprovalNeeded { get; set; }
     public List<EpisodePriceModel> Prices { get; set; }
     public EarningsProfileModel EarningsProfile { get; set; }
     public List<EarningsProfileHistoryModel> EarningsProfileHistory { get; set; }

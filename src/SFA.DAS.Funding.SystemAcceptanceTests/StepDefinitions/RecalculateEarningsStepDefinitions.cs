@@ -120,6 +120,26 @@ public class RecalculateEarningsStepDefinitions
         Assert.AreEqual(agreedPrice, apprenticeshipEntity.Episodes.MaxBy(x => x.Prices.MaxBy(y => y.StartDate).StartDate).Prices.MaxBy(x => x.StartDate).AgreedPrice);
     }
 
+    /// <summary>
+    /// Earnings record "not payable" as FurtherApprovalNeeded on the apprenticeship episode: set while a change awaits
+    /// employer approval, cleared once it is approved
+    /// </summary>
+    [Given(@"^the apprenticeship earnings are marked as (not payable|payable)$")]
+    [When(@"^the apprenticeship earnings are marked as (not payable|payable)$")]
+    [Then(@"^the apprenticeship earnings are marked as (not payable|payable)$")]
+    public async Task ApprenticeshipEarningsAreMarkedAsPayableOrNotPayable(string payableState)
+    {
+        var expectFurtherApprovalNeeded = payableState == "not payable";
+
+        await WaitHelper.WaitForIt(() =>
+        {
+            var apprenticeshipEntity = _earningsEntitySqlClient.GetApprenticeshipEarningsEntityModel(_context);
+            var latestEpisode = apprenticeshipEntity?.Episodes?.MaxBy(x => x.Prices.MaxBy(y => y.StartDate)!.StartDate);
+
+            return latestEpisode != null && latestEpisode.FurtherApprovalNeeded == expectFurtherApprovalNeeded;
+        }, $"Expected the apprenticeship earnings to be marked as {payableState} (FurtherApprovalNeeded = {expectFurtherApprovalNeeded}) in the earnings db");
+    }
+
     [Then(@"the ActualStartDate (.*) and PlannedEndDate (.*) are updated on earnings entity")]
     public void ActualStartDateAndPlannedEndDateAreUpdatedOnEarningsEntity(TokenisableDateTime startDate, TokenisableDateTime endDate)
     {
@@ -238,6 +258,8 @@ public class RecalculateEarningsStepDefinitions
             $"Expected first unapproved earning amount to be {amount} but found {instalments.First().Amount}");
     }
 
+    [Given("a withhold payments for learning event is published")]
+    [When("a withhold payments for learning event is published")]
     [Then("a withhold payments for learning event is published")]
     public async Task ThenAWithholdPaymentsForLearningEventIsPublished()
     {
