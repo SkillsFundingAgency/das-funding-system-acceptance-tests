@@ -160,9 +160,35 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http
             return JsonConvert.DeserializeObject<GetProviderRefDataResponse>(await response.Content.ReadAsStringAsync())!;
         }
 
+        /// <summary>
+        /// Gets every page of the provider's approved short course learners for the academic year. The endpoint is paged, and
+        /// the shared test provider has far more learners than fit on one page, so asserting on page 1 alone is unreliable.
+        /// </summary>
         public async Task<GetLearnerResponse> GetShortCourseLearnerApprovedUlns(long ukprn, int academicYear)
         {
-            var request = new HttpRequestMessage(HttpMethod.Get, _urlProvider.GetShortCourseLearnerApprovedUlns(ukprn, academicYear));
+            const int pageSize = 100; // the most the endpoint allows
+            var combined = new GetLearnerResponse();
+            GetLearnerResponse current;
+            var page = 1;
+
+            do
+            {
+                current = await GetShortCourseLearnerApprovedUlnsPage(ukprn, academicYear, page, pageSize);
+                combined.Learners.AddRange(current.Learners);
+                page++;
+            } while (page <= current.TotalPages);
+
+            combined.Total = current.Total;
+            combined.Page = 1;
+            combined.PageSize = combined.Learners.Count;
+            combined.TotalPages = 1;
+
+            return combined;
+        }
+
+        private async Task<GetLearnerResponse> GetShortCourseLearnerApprovedUlnsPage(long ukprn, int academicYear, int page, int pageSize)
+        {
+            var request = new HttpRequestMessage(HttpMethod.Get, _urlProvider.GetShortCourseLearnerApprovedUlns(ukprn, academicYear, page, pageSize));
             request.Headers.Add("Ocp-Apim-Subscription-Key", _subscriptionKey);
             request.Headers.Add("Cache-Control", "no-cache");
             request.Headers.Add("X-Version", "1");

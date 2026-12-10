@@ -15,6 +15,7 @@ Scenario: Withdrawal is recorded; recalc earnings
 	Given an apprenticeship has a start date of <start_date>, a planned end date of <end_date>, an agreed price of <agreed_price>, and a training code <training_code>
 	And a draft apprenticeship learning is created
 	And the apprenticeship learning is approved
+	And the apprenticeship earnings event is sent to payments
 	And the planned number of months must be the number of months from the start date to the planned end date <planned_number_of_months>
 	When SLD record on-programme cost as total price <agreed_price> from date <start_date> to date <end_date>
 	And Learning withdrawal date is recorded on <last_day_of_delivery>
@@ -64,6 +65,7 @@ Scenario: Withdrawal is recorded again; with a different date
 	Given an apprenticeship has a start date of <start_date>, a planned end date of <end_date>, an agreed price of <agreed_price>, and a training code <training_code>
 	And a draft apprenticeship learning is created
 	And the apprenticeship learning is approved
+	And the apprenticeship earnings event is sent to payments
 	When SLD record on-programme cost as total price <agreed_price> from date <start_date> to date <end_date>
 	And Learning withdrawal date is recorded on <initial_last_day_of_delivery>
 	And Learning withdrawal reason is recorded as <initial_withdrawal_reason_code>
@@ -100,6 +102,7 @@ Scenario: Withdrawal is removed; with date set to null
 	Given an apprenticeship has a start date of 2026-08-01, a planned end date of 2027-07-31, an agreed price of 15000, and a training code 2
 	And a draft apprenticeship learning is created
 	And the apprenticeship learning is approved
+	And the apprenticeship earnings event is sent to payments
 	And learning support is recorded from 2026-08-01 to 2027-07-31
 	When SLD record on-programme cost as total price 15000 from date 2026-08-01 to date 2027-07-31
 	And Learning withdrawal date is recorded on 2026-12-15
@@ -108,6 +111,8 @@ Scenario: Withdrawal is removed; with date set to null
 	And earnings are recalculated
 	And the expected number of earnings instalments after withdrawal are 4
 	And the earnings after the delivery period 4 and academic year 2627 are soft deleted
+	And the apprenticeship earnings event is sent to payments
+	And the apprenticeship earnings to payments event has no instalments after the delivery period 4 and academic year 2627
 	When Learning withdrawal date is removed
 	And SLD submit updated learners details
 	Then earnings are recalculated

@@ -36,10 +36,10 @@ public class LearnerDataOuterUrlProvider
 
     public string GetProviderRefData(long ukprn) => $"{_pathPrefix}/reference-data/providers/{ukprn}";
 
-    public string GetShortCourseLearnerApprovedUlns(long ukprn, int academicYear)
+    public string GetShortCourseLearnerApprovedUlns(long ukprn, int academicYear, int page, int pageSize)
         => _useLegacyLearnerDataOuterUrls
-            ? $"{_pathPrefix}/providers/{ukprn}/academicyears/{academicYear}/shortCourses"
-            : $"{_pathPrefix}/providers/{ukprn}/shortCourses/learners?academicYear={academicYear}";
+            ? $"{_pathPrefix}/providers/{ukprn}/academicyears/{academicYear}/shortCourses?page={page}&pagesize={pageSize}"
+            : $"{_pathPrefix}/providers/{ukprn}/shortCourses/learners?academicYear={academicYear}&page={page}&pagesize={pageSize}";
 
     public string UpdateShortCourseLearning(long ukprn, Guid learningKey, int academicYear, byte collectionPeriod)
         => _useLegacyLearnerDataOuterUrls

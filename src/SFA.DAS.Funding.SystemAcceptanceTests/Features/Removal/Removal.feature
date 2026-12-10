@@ -59,6 +59,7 @@ Scenario: Apprentice removed from the ILR and Get Learners endpoint called
 @regression @ignoreInPREPRODandPP
 Scenario: Apprentice removed from the ILR and Get Earnings endpoint called
 	When sld inform us that the learner is to removed
+	And earnings are recalculated
 	And the fm36 data is retrieved for currentDate
 	Then fm36 data does not exist for that apprenticeship
 

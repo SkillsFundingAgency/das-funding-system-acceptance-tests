@@ -41,7 +41,7 @@ Scenario: Dont pay learning support after english and maths completion
 	Then maths and english learning support earnings are generated from periods currentAY-R01 to currentAY-R8
 
 @regression @ignoreInPREPRODandPP
-Scenario: Learning support continues to be paid for English and Maths course after on-prog withdrawal
+Scenario: Learning support for English and Maths stops when the apprenticeship is withdrawn
 	Given an apprenticeship has a start date of currentAY-08-01, a planned end date of currentAY-07-31, an agreed price of 15000, and a training code 1
 	And a draft apprenticeship learning is created
 	And the apprenticeship learning is approved
@@ -49,7 +49,8 @@ Scenario: Learning support continues to be paid for English and Maths course aft
 	And Learning withdrawal date is recorded on currentAY-11-15
 	And a Maths and English learning is recorded from currentAY-08-15 to currentAY-07-20 with learnAimRef 60075880 and learning support from currentAY-08-15 to currentAY-01-31
 	When SLD submit updated learners details
-	Then maths and english learning support earnings are generated from periods currentAY-R01 to currentAY-R06
+	Then maths and english learning support earnings are generated from periods currentAY-R01 to currentAY-R03
+	And Maths and English earnings are generated from periods currentAY-R01 to currentAY-R03 with regular instalment amount 42.82 for learnAimRef 60075880
 
 @regression @ignoreInPREPRODandPP
 Scenario: Learning support moved from English and Maths to On programme 
@@ -60,7 +61,7 @@ Scenario: Learning support moved from English and Maths to On programme
 	And Learning withdrawal date is recorded on currentAY-11-15
 	And a Maths and English learning is recorded from currentAY-08-15 to currentAY-07-20 with learnAimRef 60075880 and learning support from currentAY-08-01 to currentAY-01-31
 	And SLD submit updated learners details
-	And maths and english learning support earnings are generated from periods currentAY-R01 to currentAY-R06
+	And maths and english learning support earnings are generated from periods currentAY-R01 to currentAY-R03
 	When SLD resubmits ILR
 	And SLD record on-programme cost as total price 15000 from date currentAY-08-01 to date currentAY-07-31
 	And learning support is recorded from currentAY-08-01 to currentAY-01-31
