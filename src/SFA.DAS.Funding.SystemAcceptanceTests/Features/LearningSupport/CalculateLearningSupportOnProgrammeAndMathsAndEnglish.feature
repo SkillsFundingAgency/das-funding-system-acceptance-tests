@@ -50,6 +50,7 @@ Scenario: Learning support for English and Maths stops when the apprenticeship i
 	And a Maths and English learning is recorded from currentAY-08-15 to currentAY-07-20 with learnAimRef 60075880 and learning support from currentAY-08-15 to currentAY-01-31
 	When SLD submit updated learners details
 	Then maths and english learning support earnings are generated from periods currentAY-R01 to currentAY-R03
+	And Maths and English earnings are generated from periods currentAY-R01 to currentAY-R03 with regular instalment amount 42.82 for learnAimRef 60075880
 
 @regression @ignoreInPREPRODandPP
 Scenario: Learning support moved from English and Maths to On programme 
