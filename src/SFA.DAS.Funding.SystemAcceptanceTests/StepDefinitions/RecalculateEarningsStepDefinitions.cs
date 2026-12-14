@@ -271,7 +271,8 @@ public class RecalculateEarningsStepDefinitions
                 x => x.LearningKey == testData.LearningKey
                      && x.UKPRN == testData.CommitmentsApprenticeshipCreatedEvent.ProviderId
                      && x.ULN == long.Parse(testData.Uln)
-                     && x.CourseCode == testData.CommitmentsApprenticeshipCreatedEvent.TrainingCode);
+                     && x.CourseCode == testData.CommitmentsApprenticeshipCreatedEvent.TrainingCode
+                     && x.LearningAimReference == "ZPROG001");
 
             return matchingEvent != null;
         }, "Failed to find published Withhold Payments For Learning Event");

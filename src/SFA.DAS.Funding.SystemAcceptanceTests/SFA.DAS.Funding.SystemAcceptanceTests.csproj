@@ -27,7 +27,7 @@
 		<PackageReference Include="Reqnroll.NUnit" Version="3.3.4" />
 	  <PackageReference Include="Reqnroll" Version="3.3.4" />
     <PackageReference Include="RestAssured.Net" Version="1.0.0" />
-    <PackageReference Include="SFA.DAS.Funding.ApprenticeshipEarnings.Types" Version="8.15.66-prerelease-36" />
+    <PackageReference Include="SFA.DAS.Funding.ApprenticeshipEarnings.Types" Version="8.15.67-prerelease-50" />
     <PackageReference Include="SFA.DAS.Funding.ApprenticeshipPayments.Types" Version="0.1.37-prerelease-11" />
     <PackageReference Include="SFA.DAS.Payments.EarningEvents.Messages.External" Version="2.0.8-prerelease-9" />
     <PackageReference Include="NUnit3TestAdapter" Version="6.3.1">
