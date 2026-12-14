@@ -314,14 +314,35 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http
             return JsonConvert.DeserializeObject<List<FM36Learner>>(await response.Content.ReadAsStringAsync())!;
         }
 
+        private static readonly TimeSpan Fm36RetryTimeout = TimeSpan.FromSeconds(30);
+        private static readonly TimeSpan Fm36RetryDelay = TimeSpan.FromSeconds(1);
+
         public async Task<HttpResponseMessage> GetFm36BlockHttpResponseMessage(long ukprn, int collectionYear, byte collectionPeriod, int? pageSize = null, int? pageNumber = null)
         {
             var url = _urlProvider.GetFm36Block(ukprn, collectionYear, collectionPeriod, pageSize, pageNumber);
-            var request = new HttpRequestMessage(HttpMethod.Get, url);
-            request.Headers.Add("Ocp-Apim-Subscription-Key", _subscriptionKey);
-            request.Headers.Add("Cache-Control", "no-cache");
-            request.Headers.Add("X-Version", "1");
-            var response = await _apiClient.SendAsync(request);
+
+            // The FM36 endpoint returns data for the whole provider. If another test is part-way through removing a learner
+            // for the same provider, Earnings can briefly still return that learner after Learning has dropped it, and the
+            // outer API returns 400 BadRequest. This only happens in tests, so retry for a short time until the services catch up.
+            var endTime = DateTime.UtcNow.Add(Fm36RetryTimeout);
+            HttpResponseMessage response;
+
+            while (true)
+            {
+                var request = new HttpRequestMessage(HttpMethod.Get, url);
+                request.Headers.Add("Ocp-Apim-Subscription-Key", _subscriptionKey);
+                request.Headers.Add("Cache-Control", "no-cache");
+                request.Headers.Add("X-Version", "1");
+                response = await _apiClient.SendAsync(request);
+
+                if (response.StatusCode != HttpStatusCode.BadRequest || DateTime.UtcNow >= endTime)
+                {
+                    break;
+                }
+
+                response.Dispose();
+                await Task.Delay(Fm36RetryDelay);
+            }
 
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"Expected HTTP 200 OK response from GetFm36Block request, but got {response.StatusCode}");
 
