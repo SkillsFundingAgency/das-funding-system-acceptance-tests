@@ -24,3 +24,14 @@ Scenario: Inform Approvals when a new learner paid via our earnings calc has wit
 	And Learning withdrawal date is recorded on currentAY-11-15
 	When SLD submit updated learners details
 	Then Approvals are informed the learner has withdrawn on currentAY-11-15
+
+# Inform Approvals of learners that have completed
+@regression @ignoreInPREPRODandPP
+Scenario: Inform Approvals when a new learner paid via our earnings calc has completed
+	Given an apprenticeship has a start date of currentAY-08-01, a planned end date of currentAY-07-31, an agreed price of 15000, and a training code 1
+	And a draft apprenticeship learning is created
+	And Learning Completion is recorded on currentAY-06-15
+	And Learning Achievement date is recorded on currentAY-07-22
+	And SLD record on-programme cost as total price 15000 from date currentAY-08-01 to date currentAY-07-31
+	When SLD submit updated learners details
+	Then Approvals are informed the learner has completed on currentAY-06-15

@@ -34,6 +34,11 @@ public class LearnerDataEvent
     /// Only populated for learners paid through our earnings calc (see <see cref="OnServicePayments"/>).
     /// </summary>
     public DateTime? WithdrawalDate { get; set; }
+
+    /// <summary>
+    /// Only populated for learners paid through our earnings calc (see <see cref="OnServicePayments"/>).
+    /// </summary>
+    public DateTime? CompletionDate { get; set; }
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
