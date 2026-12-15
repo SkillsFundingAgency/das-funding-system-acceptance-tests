@@ -24,6 +24,11 @@ public class LearnerDataEvent
     public int AcademicYear { get; set; }
     public string ConsumerReference { get; set; }
     public LearningType LearningType { get; set; }
+
+    /// <summary>
+    /// True when the learner will be paid through our earnings calc rather than the existing route.
+    /// </summary>
+    public bool OnServicePayments { get; set; }
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]

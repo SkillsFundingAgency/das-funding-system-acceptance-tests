@@ -25,8 +25,21 @@ public class LearnerDataSteps(ScenarioContext context, LearnerDataOuterApiHelper
             return publishedEvent != null;
         }, "Failed to find published LearnerDataEvent for the learner.");
 
+        testData.PublishedLearnerDataEvent = publishedEvent;
+
         Assert.AreEqual(expectedStandardCode, publishedEvent!.StandardCode,
             $"Expected StandardCode {expectedStandardCode} from earliest start date delivery but found {publishedEvent.StandardCode}");
+    }
+
+    [Then("Approvals are informed the learner is paid via our earnings calc")]
+    public void ThenApprovalsAreInformedTheLearnerIsPaidViaOurEarningsCalc()
+    {
+        var testData = context.Get<TestData>();
+        var publishedEvent = testData.PublishedLearnerDataEvent;
+
+        Assert.IsNotNull(publishedEvent, "No LearnerDataEvent has been captured - an earlier step must find the published event first.");
+        Assert.IsTrue(publishedEvent!.OnServicePayments,
+            $"Expected LearnerDataEvent for ULN {publishedEvent.ULN} to have OnServicePayments set to true (paid via our earnings calc), but it was false");
     }
 
     [Then("the progression learning with training code (.*) and start date (.*) is added to Learner Data db")]
