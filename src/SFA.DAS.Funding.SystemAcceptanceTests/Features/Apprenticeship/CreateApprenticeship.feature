@@ -14,3 +14,13 @@ Scenario: Learner with approved apprenticeship history does not have unapproved 
 	And the apprenticeship learning is approved
     When an apprenticeship has a start date of currentAY-08-01, a planned end date of currentAY-07-31, an agreed price of 15000, and a training code 615
 	Then no earnings are calculated for the apprenticeship with training code 615
+
+# Inform Approvals of learners that have withdrawn
+@regression @ignoreInPREPRODandPP
+Scenario: Inform Approvals when a new learner paid via our earnings calc has withdrawn
+	Given an apprenticeship has a start date of currentAY-08-01, a planned end date of nextAY-07-31, an agreed price of 15000, and a training code 2
+	And a draft apprenticeship learning is created
+	And SLD record on-programme cost as total price 15000 from date currentAY-08-01 to date nextAY-07-31
+	And Learning withdrawal date is recorded on currentAY-11-15
+	When SLD submit updated learners details
+	Then Approvals are informed the learner has withdrawn on currentAY-11-15

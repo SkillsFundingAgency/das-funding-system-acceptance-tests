@@ -29,6 +29,11 @@ public class LearnerDataEvent
     /// True when the learner will be paid through our earnings calc rather than the existing route.
     /// </summary>
     public bool OnServicePayments { get; set; }
+
+    /// <summary>
+    /// Only populated for learners paid through our earnings calc (see <see cref="OnServicePayments"/>).
+    /// </summary>
+    public DateTime? WithdrawalDate { get; set; }
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]

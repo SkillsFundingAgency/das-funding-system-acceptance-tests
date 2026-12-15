@@ -42,6 +42,28 @@ public class LearnerDataSteps(ScenarioContext context, LearnerDataOuterApiHelper
             $"Expected LearnerDataEvent for ULN {publishedEvent.ULN} to have OnServicePayments set to true (paid via our earnings calc), but it was false");
     }
 
+    [Then("Approvals are informed the learner has withdrawn on (.*)")]
+    public async Task ThenApprovalsAreInformedTheLearnerHasWithdrawnOn(TokenisableDateTime expectedWithdrawalDate)
+    {
+        var testData = context.Get<TestData>();
+        var uln = long.Parse(testData.Uln);
+
+        // the draft submission also publishes a LearnerDataEvent (without a withdrawal date), so only match the one carrying the withdrawal
+        SFA.DAS.LearnerData.Events.LearnerDataEvent? publishedEvent = null;
+        await WaitHelper.WaitForIt(() =>
+        {
+            publishedEvent = LearnerDataEventHandler.GetMessage(x => x.ULN == uln && x.WithdrawalDate.HasValue);
+            return publishedEvent != null;
+        }, $"Failed to find a published LearnerDataEvent with a withdrawal date for ULN {uln}.");
+
+        testData.PublishedLearnerDataEvent = publishedEvent;
+
+        Assert.IsTrue(publishedEvent!.OnServicePayments,
+            $"Expected LearnerDataEvent for ULN {uln} to have OnServicePayments set to true (paid via our earnings calc), but it was false");
+        Assert.AreEqual(expectedWithdrawalDate.Value.Date, publishedEvent.WithdrawalDate!.Value.Date,
+            $"Expected LearnerDataEvent for ULN {uln} to have withdrawal date {expectedWithdrawalDate.Value:yyyy-MM-dd} but found {publishedEvent.WithdrawalDate:yyyy-MM-dd}");
+    }
+
     [Then("the progression learning with training code (.*) and start date (.*) is added to Learner Data db")]
     public async Task ProgressionLearningIsAddedToLearnerDataDb(int trainingCode, TokenisableDateTime startDate)
     {
