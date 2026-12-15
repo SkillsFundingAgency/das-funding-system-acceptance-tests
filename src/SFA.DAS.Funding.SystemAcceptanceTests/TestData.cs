@@ -2,7 +2,6 @@ using DC.ILR.FundingService.FM36.FundingOutput.Model.Output;
 using SFA.DAS.Funding.ApprenticeshipPayments.Types;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 using SFA.DAS.Learning.Types;
 using SFA.DAS.Payments.FundingSource.Messages.Commands;
 using CommitmentsMessages = SFA.DAS.CommitmentsV2.Messages.Events;
@@ -46,6 +45,7 @@ public class TestData
     internal List<FinalisedOnProgammeLearningPaymentEvent> FinalisedPaymentsList { get; set; }
     internal List<CalculateOnProgrammePayment> CalculatedOnProgrammePaymentList { get; set; }
     internal LearnerDataOuterApiClient.LearnerDataRequest? LearnerData { get; set; }
+    internal SFA.DAS.LearnerData.Events.LearnerDataEvent? PublishedLearnerDataEvent { get; set; }
     internal LearnerDataOuterApiClient.UpdateLearnerRequest? UpdateLearnerData { get; set; }
     internal LearnerDataOuterApiClient.GetLearnerResponse? LearnersOnService { get; set; }
     internal LearnerDataOuterApiClient.GetLearnerResponse? ShortCourseLearnersResponse { get; set; }
