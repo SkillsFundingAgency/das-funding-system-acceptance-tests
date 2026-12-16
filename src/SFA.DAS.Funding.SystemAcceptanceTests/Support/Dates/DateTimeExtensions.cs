@@ -1,4 +1,4 @@
-﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
+﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
 
 public static class DateTimeExtensions
 {

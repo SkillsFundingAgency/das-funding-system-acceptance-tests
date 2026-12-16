@@ -1,4 +1,4 @@
-﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
 
 public static class AcademicYearExtensions
 {

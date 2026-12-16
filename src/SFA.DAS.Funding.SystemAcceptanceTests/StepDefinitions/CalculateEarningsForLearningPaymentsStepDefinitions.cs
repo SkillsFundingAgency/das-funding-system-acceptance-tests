@@ -1,7 +1,7 @@
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Assertions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 

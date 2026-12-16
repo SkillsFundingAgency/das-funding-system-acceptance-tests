@@ -1,4 +1,4 @@
-namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 
 public enum WithdrawalReason : short
 {

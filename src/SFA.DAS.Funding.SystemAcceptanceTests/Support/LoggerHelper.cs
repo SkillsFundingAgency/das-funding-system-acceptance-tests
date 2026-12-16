@@ -1,4 +1,4 @@
-﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
+﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Support;
 
 public static class LoggerHelper
 {

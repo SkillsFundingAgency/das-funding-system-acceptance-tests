@@ -1,6 +1,6 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions
 {
     public static class OnProgrammeListExtensions
     {

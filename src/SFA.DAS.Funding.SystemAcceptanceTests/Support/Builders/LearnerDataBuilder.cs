@@ -1,5 +1,5 @@
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
 using EnglishAndMaths = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient.EnglishAndMaths;
 using OnProgramme = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient.OnProgramme;

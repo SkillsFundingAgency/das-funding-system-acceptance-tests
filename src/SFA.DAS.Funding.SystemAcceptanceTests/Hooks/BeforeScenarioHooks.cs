@@ -1,4 +1,5 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 

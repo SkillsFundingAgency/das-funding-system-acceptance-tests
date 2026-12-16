@@ -1,6 +1,6 @@
 ﻿using SFA.DAS.CommitmentsV2.Messages.Events;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 
 public class PriceEpisodeHelper
 {

@@ -1,4 +1,4 @@
-﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
 
 /// <summary>
 /// This can be used to represent either a Collection or Delivery period.

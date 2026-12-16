@@ -1,6 +1,6 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions
 {
     internal static class TestDataExtensions
     {

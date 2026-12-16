@@ -1,5 +1,4 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 

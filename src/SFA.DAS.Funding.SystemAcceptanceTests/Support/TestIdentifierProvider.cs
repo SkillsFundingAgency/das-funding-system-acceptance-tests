@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Http;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support;
 
 public static class TestIdentifierProvider
 {

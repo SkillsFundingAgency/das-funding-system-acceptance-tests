@@ -1,7 +1,7 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 using System;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 
 public static class TableExtensions
 {
