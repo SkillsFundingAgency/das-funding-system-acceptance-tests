@@ -1,7 +1,8 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient;
-using EnglishAndMaths = SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient.EnglishAndMaths;
-using OnProgramme = SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient.OnProgramme;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
+using EnglishAndMaths = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient.EnglishAndMaths;
+using OnProgramme = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient.OnProgramme;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders
 {
@@ -13,9 +14,9 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders
         {
             Delivery = new Delivery
             {
-                OnProgramme = new List<Http.LearnerDataOuterApiClient.OnProgramme> 
+                OnProgramme = new List<LearnerDataOuterApiClient.OnProgramme> 
                 {
-                    new Http.LearnerDataOuterApiClient.OnProgramme 
+                    new LearnerDataOuterApiClient.OnProgramme 
                 { 
                     AgreementId = "1", 
                     AimSequenceNumber = 1, 
@@ -205,7 +206,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders
             int? priorLearningPercentage = null, int? otherFundingAdjustment = null)
         {
 
-            var mathsAndEnglish = new Http.LearnerDataOuterApiClient.EnglishAndMaths
+            var mathsAndEnglish = new LearnerDataOuterApiClient.EnglishAndMaths
             {
                 StartDate = startDate,
                 EndDate = endDate,

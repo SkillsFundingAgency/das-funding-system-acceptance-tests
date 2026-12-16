@@ -2,9 +2,10 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient;
-using LearningSupport = SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient.LearningSupport;
+using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
+using LearningSupport = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient.LearningSupport;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship.Common;
 
@@ -313,7 +314,7 @@ public class CreateDraftStepDefinitions(
                             EpaoPrice = (int?)p.EndPointAssessmentPrice,
                             FromDate = p.FromDate
                         }).ToList(),
-                        LearningSupport = new List<Helpers.Http.LearnerDataOuterApiClient.LearningSupport>()
+                        LearningSupport = new List<LearnerDataOuterApiClient.LearningSupport>()
                     }
                 },
                 EnglishAndMaths = new List<StubEnglishAndMaths>()

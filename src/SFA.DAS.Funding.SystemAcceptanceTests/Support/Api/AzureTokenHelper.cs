@@ -1,7 +1,7 @@
 ﻿using Azure.Core;
 using Azure.Identity;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 
 public class AzureTokenHelper
 {

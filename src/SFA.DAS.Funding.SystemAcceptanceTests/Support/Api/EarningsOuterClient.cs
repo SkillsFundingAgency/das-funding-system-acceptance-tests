@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 using System.Net;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 
 public class EarningsOuterClient
 {

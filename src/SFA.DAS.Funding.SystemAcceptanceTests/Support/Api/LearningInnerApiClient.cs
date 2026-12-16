@@ -2,7 +2,7 @@
 using System.Net.Http.Json;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Configuration;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 
 public class LearningInnerApiClient
 {

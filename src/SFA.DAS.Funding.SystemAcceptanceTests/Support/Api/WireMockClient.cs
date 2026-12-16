@@ -2,7 +2,7 @@
 using System.Net;
 using System.Text;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 
 /// <summary>
 /// This class is used to create mock responses for the WireMock server

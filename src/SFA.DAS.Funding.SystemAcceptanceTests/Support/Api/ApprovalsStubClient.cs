@@ -2,7 +2,7 @@
 using System.Globalization;
 using System.Net;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 
 /// <summary>
 /// das-api-stub stand-in for Approvals' PUT approvals/{learningKey}

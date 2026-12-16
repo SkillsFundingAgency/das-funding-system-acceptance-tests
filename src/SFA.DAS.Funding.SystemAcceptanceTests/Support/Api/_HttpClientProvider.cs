@@ -9,7 +9,7 @@ using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Configuration;
 using System.Collections.Concurrent;
 using System.Security.Cryptography.X509Certificates;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 
 
 /// <summary>

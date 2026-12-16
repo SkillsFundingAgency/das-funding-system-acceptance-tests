@@ -1,6 +1,4 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
-
-namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 
 public class ApprenticeshipsInnerApiHelper()
 {

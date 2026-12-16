@@ -1,10 +1,11 @@
-﻿using static SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders;
 
 public class EnglishAndMathsBuilder
 {
-    private readonly Http.LearnerDataOuterApiClient.EnglishAndMaths _course = new();
+    private readonly LearnerDataOuterApiClient.EnglishAndMaths _course = new();
 
     public EnglishAndMathsBuilder WithCourseDetails(
         DateTime startDate,
@@ -59,5 +60,5 @@ public class EnglishAndMathsBuilder
         return this;
     }
 
-    public Http.LearnerDataOuterApiClient.EnglishAndMaths Build() => _course;
+    public LearnerDataOuterApiClient.EnglishAndMaths Build() => _course;
 }

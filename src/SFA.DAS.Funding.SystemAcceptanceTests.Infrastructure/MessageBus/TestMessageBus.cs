@@ -1,8 +1,6 @@
-﻿using Azure.Messaging.ServiceBus;
-using NServiceBus;
+﻿using NServiceBus;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Configuration;
 using SFA.DAS.NServiceBus.Configuration;
-using SFA.DAS.NServiceBus.Configuration.AzureServiceBus;
 using SFA.DAS.NServiceBus.Configuration.NewtonsoftJsonSerializer;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.MessageBus
