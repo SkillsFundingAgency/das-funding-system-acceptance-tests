@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 
 #pragma warning disable CS8765, CS8603
 public class TokenisableDateTimeConverter : TypeConverter

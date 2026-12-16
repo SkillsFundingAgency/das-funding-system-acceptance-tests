@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 
 [TypeConverter(typeof(TokenisableAcademicYearConverter))]
 public class TokenisableAcademicYear
