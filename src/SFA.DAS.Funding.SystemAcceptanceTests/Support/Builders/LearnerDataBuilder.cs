@@ -4,7 +4,7 @@ using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterA
 using EnglishAndMaths = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient.EnglishAndMaths;
 using OnProgramme = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient.OnProgramme;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders
 {
     public class LearnerDataBuilder(TestData testData)
     {

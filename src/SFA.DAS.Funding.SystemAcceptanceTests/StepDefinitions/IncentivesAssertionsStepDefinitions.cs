@@ -1,11 +1,5 @@
-using Microsoft.Azure.Amqp.Framing;
-using SFA.DAS.Funding.ApprenticeshipPayments.Types;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
-using SFA.DAS.Learning.Types;
-using Reqnroll;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;

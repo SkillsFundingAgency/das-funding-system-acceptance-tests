@@ -1,26 +1,24 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages.Events;
-using SFA.DAS.Learning.Types;
+﻿using SFA.DAS.Learning.Types;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
+
+internal static class LearningWithdrawalRevertedEventHelper
 {
-    internal static class LearningWithdrawalRevertedEventHelper
+    internal static async Task ReceiveWithdrawalRevertedEvent(this ScenarioContext context, Guid learningKey)
     {
-        internal static async Task ReceiveWithdrawalRevertedEvent(this ScenarioContext context, Guid learningKey)
+        var testData = context.Get<TestData>();
+
+        await WaitHelper.WaitForIt(() =>
         {
-            var testData = context.Get<TestData>();
+            LearningWithdrawalRevertedEvent? learningWithdrawalRevertedEvent =
+                LearningWithdrawalRevertedEventHandler.GetMessage(x => x.LearningKey == learningKey);
 
-            await WaitHelper.WaitForIt(() =>
+            if (learningWithdrawalRevertedEvent != null)
             {
-                LearningWithdrawalRevertedEvent? learningWithdrawalRevertedEvent =
-                    LearningWithdrawalRevertedEventHandler.GetMessage(x => x.LearningKey == learningKey);
-
-                if (learningWithdrawalRevertedEvent != null)
-                {
-                    testData.WithdrawalRevertedEvent = learningWithdrawalRevertedEvent;
-                    return true;
-                }
-                return false;
-            }, "Failed to find published Withdrawal Reverted Event");
-        }
+                testData.WithdrawalRevertedEvent = learningWithdrawalRevertedEvent;
+                return true;
+            }
+            return false;
+        }, "Failed to find published Withdrawal Reverted Event");
     }
 }

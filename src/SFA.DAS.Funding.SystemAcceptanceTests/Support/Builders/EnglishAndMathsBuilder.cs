@@ -1,7 +1,7 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 
 public class EnglishAndMathsBuilder
 {

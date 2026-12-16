@@ -1,6 +1,6 @@
 ﻿using SFA.DAS.CommitmentsV2.Messages.Events;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Data;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 
 /// <summary>
 /// Learning type is a concept in learning domain, but SLD supply us with a course code, which via the courses API called from 

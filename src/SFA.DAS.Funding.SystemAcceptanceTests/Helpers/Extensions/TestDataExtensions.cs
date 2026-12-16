@@ -1,4 +1,4 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions
 {
