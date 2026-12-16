@@ -1,11 +1,13 @@
 ﻿using Newtonsoft.Json;
 using SFA.DAS.Funding.ApprenticeshipPayments.Types;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
+using PaymentEntity = SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.Payments;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 
 public static class PaymentDeliveryPeriodExpectationExtensions
 {
-	public static void AssertAgainstEntityArray(this IEnumerable<PaymentDeliveryPeriodExpectation> periodExpectations, List<Payments> paymentRecords)
+	public static void AssertAgainstEntityArray(this IEnumerable<PaymentDeliveryPeriodExpectation> periodExpectations, List<PaymentEntity> paymentRecords)
 	{
 		foreach (var expectation in periodExpectations)
 		{
@@ -21,7 +23,7 @@ public static class PaymentDeliveryPeriodExpectationExtensions
 		}
     }
 
-	public static void AssertAgainstEntityArray(this PaymentDeliveryPeriodExpectation periodExpectation, List<Payments> paymentRecords)
+	public static void AssertAgainstEntityArray(this PaymentDeliveryPeriodExpectation periodExpectation, List<PaymentEntity> paymentRecords)
 	{
 		var periodPayments = paymentRecords.Where(x =>
 			x.AcademicYear == periodExpectation.DeliveryPeriod.AcademicYear &&

@@ -1,7 +1,7 @@
-﻿using NUnit.Framework.Interfaces;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions

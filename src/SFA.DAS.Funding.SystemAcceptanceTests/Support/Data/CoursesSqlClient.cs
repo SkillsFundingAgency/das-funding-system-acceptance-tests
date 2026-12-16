@@ -1,6 +1,6 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Configuration;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 
 public class CoursesSqlClient
 {

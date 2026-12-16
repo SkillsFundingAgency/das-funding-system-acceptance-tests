@@ -1,8 +1,7 @@
-﻿using Microsoft.IdentityModel.Tokens;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 

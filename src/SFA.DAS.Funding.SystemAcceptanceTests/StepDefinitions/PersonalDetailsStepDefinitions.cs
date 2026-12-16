@@ -2,7 +2,7 @@
 using SFA.DAS.Funding.ApprenticeshipPayments.Types;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions
@@ -49,7 +49,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions
             }
 
             var testData = _context.Get<TestData>();
-            SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql.Learning? apprenticeship = null;
+            Support.Data.Learning? apprenticeship = null;
 
             apprenticeship = _apprenticeshipSqlClient.GetApprenticeship(testData.LearningKey);
 
@@ -65,7 +65,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions
         public void LearnersDateOfBirthIsUpdatedInTheLearningDb(DateTime dob)
         {
             var testData = _context.Get<TestData>();
-            SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql.Learning? apprenticeship = null;
+            Support.Data.Learning? apprenticeship = null;
 
             apprenticeship = _apprenticeshipSqlClient.GetApprenticeship(testData.LearningKey);
 

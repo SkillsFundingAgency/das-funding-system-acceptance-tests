@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Http;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
 
@@ -21,7 +22,7 @@ public static class TestIdentifierProvider
             if (_isInitialised)
                 throw new Exception("TestUlnProvider has already been initialised.");
 
-            var sqlServerClient = Sql.SqlServerClientProvider.GetSqlServerClient(learningDbConnectionString);
+            var sqlServerClient = SqlServerClientProvider.GetSqlServerClient(learningDbConnectionString);
 
             var dbUlnsList = sqlServerClient.GetList<string>("SELECT Uln FROM [dbo].[Learner]");
             var dbApprenticeshipsList = sqlServerClient.GetList<long>("SELECT ApprovalsApprenticeshipId FROM [dbo].[ApprenticeshipEpisode]");

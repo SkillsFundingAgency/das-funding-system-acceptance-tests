@@ -1,3 +1,5 @@
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
+
 namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 
 public static class Extensions

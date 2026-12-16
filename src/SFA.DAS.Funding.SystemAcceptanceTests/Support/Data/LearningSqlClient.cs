@@ -1,9 +1,10 @@
 using FluentAssertions.Equivalency;
 using SFA.DAS.CommitmentsV2.Messages.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 
 public class LearningSqlClient
 {

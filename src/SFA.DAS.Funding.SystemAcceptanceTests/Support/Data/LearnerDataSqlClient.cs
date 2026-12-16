@@ -1,4 +1,4 @@
-﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql
+﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Data
 {
     public class LearnerDataSqlClient
     {

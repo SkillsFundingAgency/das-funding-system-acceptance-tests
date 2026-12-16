@@ -1,6 +1,6 @@
 ﻿using SFA.DAS.Learning.Types;
 using SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
 

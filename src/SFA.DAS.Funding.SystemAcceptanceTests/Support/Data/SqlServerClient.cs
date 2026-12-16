@@ -2,7 +2,7 @@
 using Microsoft.Data.SqlClient;
 using System.Collections.Concurrent;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 
 internal class SqlServerClient
 {
