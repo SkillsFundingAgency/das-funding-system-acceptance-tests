@@ -1,7 +1,7 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages.Events;
 using SFA.DAS.Learning.Types;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging
 {
     internal static class LearningWithdrawalRevertedEventHelper
     {
@@ -11,7 +11,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events
 
             await WaitHelper.WaitForIt(() =>
             {
-                SFA.DAS.Learning.Types.LearningWithdrawalRevertedEvent? learningWithdrawalRevertedEvent =
+                LearningWithdrawalRevertedEvent? learningWithdrawalRevertedEvent =
                     LearningWithdrawalRevertedEventHandler.GetMessage(x => x.LearningKey == learningKey);
 
                 if (learningWithdrawalRevertedEvent != null)

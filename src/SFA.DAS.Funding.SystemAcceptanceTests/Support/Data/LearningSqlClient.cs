@@ -1,4 +1,3 @@
-using FluentAssertions.Equivalency;
 using SFA.DAS.CommitmentsV2.Messages.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;

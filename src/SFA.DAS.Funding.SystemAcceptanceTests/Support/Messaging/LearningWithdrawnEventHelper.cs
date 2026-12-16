@@ -1,7 +1,7 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages.Events;
 using SFA.DAS.Learning.Types;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging
 {
     internal static class LearningWithdrawnEventHelper
     {

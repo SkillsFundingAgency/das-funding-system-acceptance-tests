@@ -2,7 +2,7 @@ using Azure.Identity;
 using Azure.Messaging.ServiceBus;
 using Azure.Messaging.ServiceBus.Administration;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging
 {
     internal class AzureServiceBusClient
     {

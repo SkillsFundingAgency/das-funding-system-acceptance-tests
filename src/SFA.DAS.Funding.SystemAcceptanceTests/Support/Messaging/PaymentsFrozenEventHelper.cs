@@ -1,7 +1,7 @@
 ﻿using SFA.DAS.Learning.Types;
 using SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 
 internal static class PaymentsFrozenEventHelper
 {

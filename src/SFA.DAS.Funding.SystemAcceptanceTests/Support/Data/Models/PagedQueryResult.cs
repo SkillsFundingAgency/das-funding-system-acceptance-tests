@@ -1,4 +1,4 @@
-﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
 
 public class PagedQueryResult<T>
 {

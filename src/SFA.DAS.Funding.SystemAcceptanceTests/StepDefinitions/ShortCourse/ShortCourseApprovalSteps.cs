@@ -1,4 +1,5 @@
 using NUnit.Framework.Interfaces;
+using SFA.DAS.CommitmentsV2.Messages.Events;
 using SFA.DAS.CommitmentsV2.Types;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
 using SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
@@ -142,7 +143,7 @@ public class ShortCourseApprovalSteps(ScenarioContext context, EarningsSqlClient
         }, "Failed to find approved short course earnings entity.");
     }
 
-    private CommitmentsV2.Messages.Events.ApprenticeshipCreatedEvent CreateApprenticeshipCreatedEvent(
+    private ApprenticeshipCreatedEvent CreateApprenticeshipCreatedEvent(
         TestData testData, 
         LearnerDataOuterApiClient.ShortCourseOnProgramme shortCourseOnProgramme, 
         string apprenticshipHashedId, 
@@ -177,7 +178,7 @@ public class ShortCourseApprovalSteps(ScenarioContext context, EarningsSqlClient
             ProviderId = ukprn,
             LegalEntityName = "Test Legal Entity",
             IsOnFlexiPaymentPilot = true,
-            LearningType = CommitmentsV2.Messages.Events.LearningType.ApprenticeshipUnit,
+            LearningType = LearningType.ApprenticeshipUnit,
             TrainingCourseVersion = "1.0",
             ApprenticeshipHashedId = apprenticshipHashedId,
             AccountLegalEntityId = 12345,

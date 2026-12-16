@@ -1,20 +1,22 @@
-﻿using SFA.DAS.CommitmentsV2.Types;
+﻿using SFA.DAS.CommitmentsV2.Messages.Events;
+using SFA.DAS.CommitmentsV2.Types;
+using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
 using SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 using CMT = SFA.DAS.CommitmentsV2.Messages.Events;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 
 internal static class ApprenticeshipEventHelper
 {
-    internal static CMT.ApprenticeshipCreatedEvent CreateApprenticeshipCreatedMessageWithCustomValues(this ScenarioContext context, DateTime actualStartDate, DateTime plannedEndDate, decimal agreedPrice, string trainingCode)
+    internal static ApprenticeshipCreatedEvent CreateApprenticeshipCreatedMessageWithCustomValues(this ScenarioContext context, DateTime actualStartDate, DateTime plannedEndDate, decimal agreedPrice, string trainingCode)
     {
         var fixture = new Fixture();
         var testData = context.Get<TestData>();
         var scenarioTitle = context.ScenarioInfo.Title.Length > 50 ? context.ScenarioInfo.Title.Substring(0, 50) : context.ScenarioInfo.Title;
 
-        return fixture.Build<CMT.ApprenticeshipCreatedEvent>()
+        return fixture.Build<ApprenticeshipCreatedEvent>()
            .With(_ => _.StartDate, new DateTime(actualStartDate.Year, actualStartDate.Month, 1))
            .With(_ => _.ActualStartDate, actualStartDate)
            .With(_ => _.FirstName, "Sys acceptance test")
@@ -34,19 +36,19 @@ internal static class ApprenticeshipEventHelper
            .Create();
     }
 
-    internal static CMT.ApprenticeshipCreatedEvent UpdateApprenticeshipCreatedMessageWithDoB(CMT.ApprenticeshipCreatedEvent apprenticeshipCreatedEvent, DateTime dob)
+    internal static ApprenticeshipCreatedEvent UpdateApprenticeshipCreatedMessageWithDoB(ApprenticeshipCreatedEvent apprenticeshipCreatedEvent, DateTime dob)
     {
         apprenticeshipCreatedEvent.DateOfBirth = dob;
         return apprenticeshipCreatedEvent;
     }
 
-    internal static CMT.ApprenticeshipCreatedEvent UpdateApprenticeshipCreatedMessageWithEmployerType(CMT.ApprenticeshipCreatedEvent apprenticeshipCreatedEvent, ApprenticeshipEmployerType employerType)
+    internal static ApprenticeshipCreatedEvent UpdateApprenticeshipCreatedMessageWithEmployerType(ApprenticeshipCreatedEvent apprenticeshipCreatedEvent, ApprenticeshipEmployerType employerType)
     {
         apprenticeshipCreatedEvent.ApprenticeshipEmployerTypeOnApproval = employerType;
         return apprenticeshipCreatedEvent;
     }
 
-    internal static async Task PublishApprenticeshipApprovedMessage(this ScenarioContext context, CMT.ApprenticeshipCreatedEvent apprenticeshipCreatedEvent)
+    internal static async Task PublishApprenticeshipApprovedMessage(this ScenarioContext context, ApprenticeshipCreatedEvent apprenticeshipCreatedEvent)
     {
         var learningSqlClient = new LearningSqlClient();
 

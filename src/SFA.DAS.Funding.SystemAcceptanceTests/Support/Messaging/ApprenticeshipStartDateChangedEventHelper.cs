@@ -2,7 +2,7 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 
 internal static class ApprenticeshipStartDateChangedEventHelper
 {

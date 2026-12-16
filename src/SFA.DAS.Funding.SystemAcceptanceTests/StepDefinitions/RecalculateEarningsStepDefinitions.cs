@@ -1,10 +1,10 @@
 ﻿using Newtonsoft.Json;
 using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
@@ -186,7 +186,7 @@ public class RecalculateEarningsStepDefinitions
     [Then(@"the history of old earnings is maintained with (.*)")]
     public async Task HistoryOfOldEarningsIsMaintained(double old_instalment_amount)
     {
-        List<TestSupport.Instalment>? historicalInstalments = null;
+        List<Support.Messaging.Instalment>? historicalInstalments = null;
         await WaitHelper.WaitForIt(() =>
         {
             var earningsApprenticeshipModel = _earningsEntitySqlClient.GetApprenticeshipEarningsEntityModel(_context);
@@ -201,7 +201,7 @@ public class RecalculateEarningsStepDefinitions
                 return false;
             }
 
-            historicalInstalments = JsonConvert.DeserializeObject<TestSupport.EarningsProfileUpdatedEvent>(historicalInstalmentsString)?.Instalments;
+            historicalInstalments = JsonConvert.DeserializeObject<Support.Messaging.EarningsProfileUpdatedEvent>(historicalInstalmentsString)?.Instalments;
             return historicalInstalments != null;
         }, "Failed to find installments in Earnings Profile History");
 

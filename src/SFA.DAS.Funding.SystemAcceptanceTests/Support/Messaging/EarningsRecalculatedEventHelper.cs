@@ -1,6 +1,6 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages.Events;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 
 internal static class EarningsRecalculatedEventHelper
 {
