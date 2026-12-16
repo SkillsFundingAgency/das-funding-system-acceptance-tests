@@ -2,7 +2,7 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Assertions;
 
 public static class IncentiveEarningsAssertionHelper
 {

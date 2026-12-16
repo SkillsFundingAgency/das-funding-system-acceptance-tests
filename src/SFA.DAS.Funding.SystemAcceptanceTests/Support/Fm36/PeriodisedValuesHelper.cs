@@ -1,6 +1,6 @@
 ﻿using DC.ILR.FundingService.FM36.FundingOutput.Model.Output;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Fm36;
 
 public static class PeriodisedValuesHelper
 {
