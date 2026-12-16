@@ -1,5 +1,6 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests;
-using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Configuration;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Configuration;
+
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support;
 
 public static class WaitHelper
 {

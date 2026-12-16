@@ -1,6 +1,6 @@
 ﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 
-public class ApprenticeshipsInnerApiHelper()
+public class LearningInnerApiHelper()
 {
     private readonly LearningInnerApiClient _apiClient = new();
 

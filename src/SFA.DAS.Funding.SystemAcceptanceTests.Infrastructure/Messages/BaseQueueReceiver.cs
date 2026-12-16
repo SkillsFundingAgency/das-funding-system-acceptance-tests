@@ -7,7 +7,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages;
 
 #pragma warning disable 8618
 
-public abstract class BaseQueueReciever
+public abstract class BaseQueueReceiver
 {
     protected static FundingConfig _fundingConfig;
     private static readonly SemaphoreSlim _queueLock = new(1, 1);

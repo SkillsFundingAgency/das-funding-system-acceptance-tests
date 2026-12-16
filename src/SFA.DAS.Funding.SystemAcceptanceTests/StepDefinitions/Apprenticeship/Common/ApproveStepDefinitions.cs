@@ -8,7 +8,7 @@ using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship.Common;
 
 [Binding]
-public class ApproveStepDefintions(ScenarioContext context, ApprovalsStubClient approvalsStubClient)
+public class ApproveStepDefinitions(ScenarioContext context, ApprovalsStubClient approvalsStubClient)
 {
 
     [Given(@"the apprenticeship learning is approved")]

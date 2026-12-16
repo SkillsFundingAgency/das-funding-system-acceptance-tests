@@ -9,9 +9,9 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 internal class StaticObjects
 {
     internal static EarningsOuterClient? EarningsOuterClient;
-    internal static LearningSqlClient? ApprenticeshipsSqlClient;
+    internal static LearningSqlClient? LearningSqlClient;
     internal static EarningsSqlClient? EarningsSqlClient;
-    internal static ApprenticeshipsInnerApiHelper? ApprenticeshipsInnerApiHelper;
+    internal static LearningInnerApiHelper? LearningInnerApiHelper;
     internal static EarningsInnerApiHelper? EarningsInnerApiHelper;
     internal static LearnerDataOuterApiHelper? LearnerDataOuterApiHelper;
     internal static CoursesSqlClient? CoursesSqlClient;

@@ -1,10 +1,6 @@
 ﻿using Azure;
 using Azure.Identity;
 using Azure.Security.KeyVault.Secrets;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Configuration;
 using System.Collections.Concurrent;
 using System.Security.Cryptography.X509Certificates;

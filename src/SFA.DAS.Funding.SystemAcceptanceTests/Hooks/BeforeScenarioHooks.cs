@@ -71,9 +71,9 @@ public class BeforeScenarioHooks
     {
         var container = context.ScenarioContainer;
         container.RegisterInstanceAs(StaticObjects.EarningsOuterClient);
-        container.RegisterInstanceAs(StaticObjects.ApprenticeshipsSqlClient);
+        container.RegisterInstanceAs(StaticObjects.LearningSqlClient);
         container.RegisterInstanceAs(StaticObjects.EarningsSqlClient);
-        container.RegisterInstanceAs(StaticObjects.ApprenticeshipsInnerApiHelper);
+        container.RegisterInstanceAs(StaticObjects.LearningInnerApiHelper);
         container.RegisterInstanceAs(StaticObjects.EarningsInnerApiHelper);
         container.RegisterInstanceAs(StaticObjects.LearnerDataOuterApiHelper);
     }

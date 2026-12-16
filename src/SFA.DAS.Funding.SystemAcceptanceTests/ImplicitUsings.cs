@@ -4,6 +4,7 @@ global using NUnit.Framework;
 global using SFA.DAS.Funding.ApprenticeshipEarnings.Types;
 global using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages.Events;
 global using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.MessageBus;
+global using SFA.DAS.Funding.SystemAcceptanceTests.Support;
 global using Reqnroll;
 global using System;
 global using System.Linq;

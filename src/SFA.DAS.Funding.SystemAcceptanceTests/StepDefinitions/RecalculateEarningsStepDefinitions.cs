@@ -14,16 +14,16 @@ public class RecalculateEarningsStepDefinitions
 {
     private readonly ScenarioContext _context;
     private readonly EarningsSqlClient _earningsEntitySqlClient;
-    private readonly ApprenticeshipsInnerApiHelper _apprenticeshipsInnerApiHelper;
+    private readonly LearningInnerApiHelper _learningInnerApiHelper;
 
     public RecalculateEarningsStepDefinitions(
         ScenarioContext context, 
         EarningsSqlClient earningsSqlClient,
-        ApprenticeshipsInnerApiHelper apprenticeshipsInnerApiHelper)
+        LearningInnerApiHelper apprenticeshipsInnerApiHelper)
     {
         _context = context;
         _earningsEntitySqlClient = earningsSqlClient;
-        _apprenticeshipsInnerApiHelper = apprenticeshipsInnerApiHelper;
+        _learningInnerApiHelper = apprenticeshipsInnerApiHelper;
     }
 
     [Given(@"the total price is above or below or at the funding band maximum")]
@@ -69,8 +69,8 @@ public class RecalculateEarningsStepDefinitions
     {
         var testData = _context.Get<TestData>();
 
-        await _apprenticeshipsInnerApiHelper.CreatePriceChangeRequest(_context, testData.NewTrainingPrice, testData.NewAssessmentPrice, testData.PriceChangeEffectiveFrom);
-        await _apprenticeshipsInnerApiHelper.ApprovePendingPriceChangeRequest(_context, testData.NewTrainingPrice, testData.NewAssessmentPrice, testData.PriceChangeApprovedDate);
+        await _learningInnerApiHelper.CreatePriceChangeRequest(_context, testData.NewTrainingPrice, testData.NewAssessmentPrice, testData.PriceChangeEffectiveFrom);
+        await _learningInnerApiHelper.ApprovePendingPriceChangeRequest(_context, testData.NewTrainingPrice, testData.NewAssessmentPrice, testData.PriceChangeApprovedDate);
     }
 
     [When(@"the start date change is approved")]

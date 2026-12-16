@@ -54,7 +54,7 @@ public class TestRunHooks
         // pv2TestMessageBus.Start(config, config.Pv2FundingSourceQueue, config.Pv2ServiceBusFqdn).GetAwaiter().GetResult();
         // TestServiceBus.Pv2 = pv2TestMessageBus;
 
-        BaseQueueReciever.SetConfig(config);
+        BaseQueueReceiver.SetConfig(config);
     }
 
     [BeforeTestRun(Order = 4)]
@@ -67,9 +67,9 @@ public class TestRunHooks
     public static void RegisterSingletons()
     {
         StaticObjects.EarningsOuterClient = new EarningsOuterClient();
-        StaticObjects.ApprenticeshipsSqlClient = new LearningSqlClient();
+        StaticObjects.LearningSqlClient = new LearningSqlClient();
         StaticObjects.EarningsSqlClient = new EarningsSqlClient();
-        StaticObjects.ApprenticeshipsInnerApiHelper = new ApprenticeshipsInnerApiHelper();
+        StaticObjects.LearningInnerApiHelper = new LearningInnerApiHelper();
         StaticObjects.EarningsInnerApiHelper = new EarningsInnerApiHelper();
         StaticObjects.LearnerDataOuterApiHelper = new LearnerDataOuterApiHelper();
         StaticObjects.CoursesSqlClient = new CoursesSqlClient();
