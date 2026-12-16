@@ -107,7 +107,7 @@ public class LearnerDataSteps(ScenarioContext context, LearnerDataOuterApiHelper
     public async Task ThenWeHaveStoredTheLearningTypeForThatLearning(string expectedLearningType)
     {
         var testData = context.Get<TestData>();
-        var expected = LearningTypeHelper.Parse(expectedLearningType);
+        var expected = LearningTypeMapper.Parse(expectedLearningType);
 
         await WaitHelper.WaitForIt(
             () => learningSqlClient.GetApprenticeshipByUln(testData.Uln) != null,

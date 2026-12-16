@@ -2,7 +2,7 @@
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 
-public class PriceEpisodeHelper
+public class PriceEpisodeBuilder
 {
     public PriceEpisode[] CreateSinglePriceEpisodeUsingStartDate(DateTime fromDate, decimal cost)
     {

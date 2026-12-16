@@ -4,7 +4,7 @@ using SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Assertions;
 
-public static class IncentiveEarningsAssertionHelper
+public static class IncentiveEarningAssertions
 {
     /// <summary>
     /// This checks if an incentive earning exists in the given list of additional payment models

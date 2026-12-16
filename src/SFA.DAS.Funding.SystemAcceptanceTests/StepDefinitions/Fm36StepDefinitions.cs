@@ -21,7 +21,7 @@ public class Fm36StepDefinitions
     private readonly ScenarioContext _context;
     private readonly EarningsOuterClient _earningsOuterClient;
     private readonly LearnerDataOuterApiClient _learnerDataOuterApiClient;
-    private readonly LearningSqlClient _apprenticeshipSqlClient;
+    private readonly LearningSqlClient _learningSqlClient;
     private readonly EarningsSqlClient _earningsSqlClient;
     private readonly EarningsInnerApiHelper _earningsInnerApiHelper;
     private readonly LearnerDataOuterApiHelper _learnerDataOuterApiHelper;
@@ -30,7 +30,7 @@ public class Fm36StepDefinitions
         ScenarioContext context,
         EarningsOuterClient earningsOuterClient,
         LearnerDataOuterApiClient learnerDataOuterApiClient,
-        LearningSqlClient apprenticeshipSqlClient,
+        LearningSqlClient learningSqlClient,
         EarningsSqlClient earningsSqlClient,
         EarningsInnerApiHelper earningsInnerApiHelper,
         LearnerDataOuterApiHelper learnerDataOuterApiHelper)
@@ -38,7 +38,7 @@ public class Fm36StepDefinitions
         _context = context;
         _earningsOuterClient = earningsOuterClient;
         _learnerDataOuterApiClient = learnerDataOuterApiClient;
-        _apprenticeshipSqlClient = apprenticeshipSqlClient;
+        _learningSqlClient = learningSqlClient;
         _earningsSqlClient = earningsSqlClient;
         _earningsInnerApiHelper = earningsInnerApiHelper;
         _learnerDataOuterApiHelper = learnerDataOuterApiHelper;
@@ -131,7 +131,7 @@ public class Fm36StepDefinitions
             var learnerKey = Guid.Empty;
             await WaitHelper.WaitForIt(() =>
             {
-                var learning = _apprenticeshipSqlClient.TryGetApprenticeshipByUln(apprenticeshipCreatedEvent.Uln);
+                var learning = _learningSqlClient.TryGetApprenticeshipByUln(apprenticeshipCreatedEvent.Uln);
                 if (learning?.Episodes == null ||
                     learning.TrainingCode.Trim() != apprenticeshipCreatedEvent.TrainingCode ||
                     !learning.Episodes.Any(e => e.Ukprn == apprenticeshipCreatedEvent.ProviderId))
@@ -223,7 +223,7 @@ public class Fm36StepDefinitions
         var testData = _context.Get<TestData>();
         var apprenticeshipCreatedEvent = testData.CommitmentsApprenticeshipCreatedEvent;
 
-        var apprenticeship = _apprenticeshipSqlClient.GetApprenticeship(testData.LearningKey);
+        var apprenticeship = _learningSqlClient.GetApprenticeship(testData.LearningKey);
         var earnings = _earningsSqlClient.GetApprenticeshipEarningsEntityModel(_context);
         if (earnings == null)
         {

@@ -7,7 +7,7 @@ using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterA
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.ShortCourse;
 
 [Binding]
-public class ShortCourseProgressionSteps(ScenarioContext context, LearnerDataOuterApiClient learnerDataOuterApiHelper, ShortCourseEarningsAndPaymentsAssertionHelper assertionHelper)
+public class ShortCourseProgressionSteps(ScenarioContext context, LearnerDataOuterApiClient learnerDataOuterApiHelper, ShortCourseEarningsAssertions assertionHelper)
 {
     [When("SLD submits a progression PUT for a new course with start date (.*) alongside the existing course")]
     public async Task SLDSubmitsAProgressionPUTForANewCourseWithStartDateAlongsideTheExistingCourse(TokenisableDateTime startDate)

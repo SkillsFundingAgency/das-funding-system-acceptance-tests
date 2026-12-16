@@ -6,7 +6,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 /// Learning type is a concept in learning domain, but SLD supply us with a course code, which via the courses API called from 
 /// Learner data outer resolves to a learning type.
 /// </summary>
-internal static class LearningTypeHelper
+internal static class LearningTypeMapper
 {
     internal static int GetStandardCode(string learningType)
     {

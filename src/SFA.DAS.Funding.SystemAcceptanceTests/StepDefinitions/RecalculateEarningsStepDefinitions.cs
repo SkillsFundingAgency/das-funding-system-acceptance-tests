@@ -19,11 +19,11 @@ public class RecalculateEarningsStepDefinitions
     public RecalculateEarningsStepDefinitions(
         ScenarioContext context, 
         EarningsSqlClient earningsSqlClient,
-        LearningInnerApiHelper apprenticeshipsInnerApiHelper)
+        LearningInnerApiHelper learningInnerApiHelper)
     {
         _context = context;
         _earningsEntitySqlClient = earningsSqlClient;
-        _learningInnerApiHelper = apprenticeshipsInnerApiHelper;
+        _learningInnerApiHelper = learningInnerApiHelper;
     }
 
     [Given(@"the total price is above or below or at the funding band maximum")]

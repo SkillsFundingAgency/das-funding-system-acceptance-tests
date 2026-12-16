@@ -1,14 +1,12 @@
-using NUnit.Framework.Interfaces;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 using SFA.DAS.Payments.EarningEvents.Messages.External;
-using SFA.DAS.Payments.EarningEvents.Messages.External.Commands;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Assertions
 {
-    public class ShortCourseEarningsAndPaymentsAssertionHelper(ScenarioContext context, EarningsSqlClient earningsSqlClient, LearningSqlClient learningSqlClient)
+    public class ShortCourseEarningsAssertions(ScenarioContext context, EarningsSqlClient earningsSqlClient, LearningSqlClient learningSqlClient)
     {
         public async Task AssertAllEarningsRemoved()
         {

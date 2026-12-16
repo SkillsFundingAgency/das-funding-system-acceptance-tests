@@ -3,7 +3,7 @@ using SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Assertions;
 
-public static class InstalmentModelListExtensions
+public static class InstalmentAssertions
 {
     /// <summary>
     /// Asserts a condition for all instalments between two periods inclusive.

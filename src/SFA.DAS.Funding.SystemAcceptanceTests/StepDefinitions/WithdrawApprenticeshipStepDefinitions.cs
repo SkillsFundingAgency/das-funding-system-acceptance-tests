@@ -11,7 +11,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 internal class WithdrawApprenticeshipStepDefinitions
 {
     private readonly ScenarioContext _context;
-    private readonly LearningSqlClient _apprenticeshipSqlClient;
+    private readonly LearningSqlClient _learningSqlClient;
     private readonly EarningsSqlClient _earningsSqlClient;
     public WithdrawApprenticeshipStepDefinitions(
         ScenarioContext context,
@@ -19,7 +19,7 @@ internal class WithdrawApprenticeshipStepDefinitions
         EarningsSqlClient earningsSqlClient)
     {
         _context = context;
-        _apprenticeshipSqlClient = apprenticeshipSqlClient;
+        _learningSqlClient = apprenticeshipSqlClient;
         _earningsSqlClient = earningsSqlClient;
     }
 
@@ -33,7 +33,7 @@ internal class WithdrawApprenticeshipStepDefinitions
 
         await WaitHelper.WaitForIt(() =>
         {
-            apprenticeship = _apprenticeshipSqlClient.GetApprenticeship(testData.LearningKey);
+            apprenticeship = _learningSqlClient.GetApprenticeship(testData.LearningKey);
 
             return apprenticeship.Episodes.GetEpisode
             (testData.CommitmentsApprenticeshipCreatedEvent.ProviderId, testData.LearningKey).WithdrawalDate == testData.LastDayOfLearning;
@@ -49,7 +49,7 @@ internal class WithdrawApprenticeshipStepDefinitions
 
         await WaitHelper.WaitForIt(() =>
         {
-            apprenticeship = _apprenticeshipSqlClient.GetApprenticeship(testData.LearningKey);
+            apprenticeship = _learningSqlClient.GetApprenticeship(testData.LearningKey);
             var earnings  = _earningsSqlClient.GetApprenticeshipEarningsEntityModel(_context);
 
             return 

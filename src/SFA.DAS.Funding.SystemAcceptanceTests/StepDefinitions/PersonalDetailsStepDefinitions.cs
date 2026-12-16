@@ -8,11 +8,11 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 internal class PersonalDetailsStepDefinitions
 {
     private readonly ScenarioContext _context;
-    private readonly LearningSqlClient _apprenticeshipSqlClient;
+    private readonly LearningSqlClient _learningSqlClient;
 
-    public PersonalDetailsStepDefinitions(ScenarioContext context, LearningSqlClient apprenticeshipSqlClient)        {
+    public PersonalDetailsStepDefinitions(ScenarioContext context, LearningSqlClient learningSqlClient)        {
         _context = context;
-        _apprenticeshipSqlClient = apprenticeshipSqlClient;
+        _learningSqlClient = learningSqlClient;
     }
 
     [When("Learner's personal details are updated with first name (.*) last name (.*) and email (.*)")]
@@ -48,7 +48,7 @@ internal class PersonalDetailsStepDefinitions
         var testData = _context.Get<TestData>();
         Support.Data.Learning? apprenticeship = null;
 
-        apprenticeship = _apprenticeshipSqlClient.GetApprenticeship(testData.LearningKey);
+        apprenticeship = _learningSqlClient.GetApprenticeship(testData.LearningKey);
 
         Assert.Multiple(() =>
         {
@@ -64,7 +64,7 @@ internal class PersonalDetailsStepDefinitions
         var testData = _context.Get<TestData>();
         Support.Data.Learning? apprenticeship = null;
 
-        apprenticeship = _apprenticeshipSqlClient.GetApprenticeship(testData.LearningKey);
+        apprenticeship = _learningSqlClient.GetApprenticeship(testData.LearningKey);
 
         Assert.AreEqual(dob, apprenticeship.Learner.DateOfBirth, "Unexpected dob found in learning db");
     }

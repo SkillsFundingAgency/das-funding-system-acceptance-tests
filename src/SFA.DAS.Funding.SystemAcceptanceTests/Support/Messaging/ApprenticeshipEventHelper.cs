@@ -20,7 +20,7 @@ internal static class ApprenticeshipEventHelper
            .With(_ => _.FirstName, "Sys acceptance test")
            .With(_ => _.LastName, scenarioTitle)
            .With(_ => _.EndDate, plannedEndDate)
-           .With(_ => _.PriceEpisodes, new PriceEpisodeHelper().CreateSinglePriceEpisodeUsingStartDate(actualStartDate, agreedPrice))
+           .With(_ => _.PriceEpisodes, new PriceEpisodeBuilder().CreateSinglePriceEpisodeUsingStartDate(actualStartDate, agreedPrice))
            .With(_ => _.Uln, testData.Uln)
            .With(_ => _.TrainingCode, trainingCode)
            .With(_ => _.ApprenticeshipEmployerTypeOnApproval, ApprenticeshipEmployerType.Levy)

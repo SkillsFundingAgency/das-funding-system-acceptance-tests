@@ -192,11 +192,11 @@ public class CreateDraftStepDefinitions(
             testData.LearnerData = await learnerDataOuterApiHelper.AddLearnerData(
                 testData.Uln,
                 testData.Ukprn,
-                LearningTypeHelper.Parse(learningType));
+                LearningTypeMapper.Parse(learningType));
         }
         else
         {
-            testData.LearnerData.Delivery.OnProgramme.First().StandardCode = LearningTypeHelper.GetStandardCode(learningType);
+            testData.LearnerData.Delivery.OnProgramme.First().StandardCode = LearningTypeMapper.GetStandardCode(learningType);
             await learnerDataOuterApiHelper.AddLearnerData(testData.Ukprn, testData.LearnerData);
         }
 
