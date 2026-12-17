@@ -1,6 +1,7 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
-using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.EarningsDb;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
@@ -29,7 +30,7 @@ internal class WithdrawApprenticeshipStepDefinitions
     public async Task ApprenticeshipIsMarkedAsWithdrawn()
     {
         var testData = _context.Get<TestData>();
-        Support.Data.Learning? apprenticeship = null;
+        Support.Data.Models.LearningDb.Learning? apprenticeship = null;
 
         await WaitHelper.WaitForIt(() =>
         {
@@ -45,7 +46,7 @@ internal class WithdrawApprenticeshipStepDefinitions
     public async Task LastDayOfLearningIsSetToDateInLearningDb(TokenisableDateTime withdrawalDate)
     {
         var testData = _context.Get<TestData>();
-        Support.Data.Learning? apprenticeship = null;
+        Support.Data.Models.LearningDb.Learning? apprenticeship = null;
 
         await WaitHelper.WaitForIt(() =>
         {

@@ -1,4 +1,5 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 
@@ -46,7 +47,7 @@ internal class PersonalDetailsStepDefinitions
         }
 
         var testData = _context.Get<TestData>();
-        Support.Data.Learning? apprenticeship = null;
+        Support.Data.Models.LearningDb.Learning? apprenticeship = null;
 
         apprenticeship = _learningSqlClient.GetApprenticeship(testData.LearningKey);
 
@@ -62,7 +63,7 @@ internal class PersonalDetailsStepDefinitions
     public void LearnersDateOfBirthIsUpdatedInTheLearningDb(DateTime dob)
     {
         var testData = _context.Get<TestData>();
-        Support.Data.Learning? apprenticeship = null;
+        Support.Data.Models.LearningDb.Learning? apprenticeship = null;
 
         apprenticeship = _learningSqlClient.GetApprenticeship(testData.LearningKey);
 

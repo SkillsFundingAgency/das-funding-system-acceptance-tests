@@ -2,6 +2,7 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 

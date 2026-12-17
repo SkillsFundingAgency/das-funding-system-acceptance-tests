@@ -1,4 +1,4 @@
-using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.EarningsDb;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 

@@ -40,7 +40,7 @@ public class TestData
     internal DateTime NewEndDate { get; set; }
     internal DateTime? PlannedEndDate { get; set; }
     internal DateTime? OriginalStartDate { get; set; }
-    internal List<Support.Data.Models.Payments> PaymentDbRecords { get; set; }
+    internal List<Support.Data.Models.PaymentsDb.Payments> PaymentDbRecords { get; set; }
     internal List<FM36Learner> FM36Learners { get; set; }
     internal ApprenticeshipEarningsRecalculatedEvent? ApprenticeshipEarningsRecalculatedEvent { get; set; }
     internal ApprenticeshipCreatedEvent CommitmentsApprenticeshipCreatedEvent { get; set; }

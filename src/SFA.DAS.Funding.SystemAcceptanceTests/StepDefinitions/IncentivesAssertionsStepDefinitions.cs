@@ -1,7 +1,8 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Assertions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
-using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.EarningsDb;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;

@@ -1,4 +1,5 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
 using System.Collections.Concurrent;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support;
