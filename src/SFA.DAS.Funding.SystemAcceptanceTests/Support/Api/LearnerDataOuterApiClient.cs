@@ -1,7 +1,7 @@
 using DC.ILR.FundingService.FM36.FundingOutput.Model.Output;
 using Newtonsoft.Json;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Configuration;
-using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
 
 

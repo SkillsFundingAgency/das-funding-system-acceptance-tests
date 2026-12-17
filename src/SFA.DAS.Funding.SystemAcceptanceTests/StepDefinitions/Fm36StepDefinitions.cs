@@ -1,9 +1,9 @@
 using DC.ILR.FundingService.FM36.FundingOutput.Model.Output;
 using Newtonsoft.Json;
 using SFA.DAS.CommitmentsV2.Messages.Events;
-using SFA.DAS.Funding.SystemAcceptanceTests.Support;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
@@ -11,7 +11,6 @@ using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Fm36;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 

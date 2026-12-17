@@ -1,8 +1,8 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
-using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
-using EnglishAndMaths = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.EnglishAndMaths;
-using OnProgramme = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.OnProgramme;
+using EnglishAndMaths = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.EnglishAndMaths;
+using OnProgramme = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.OnProgramme;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 

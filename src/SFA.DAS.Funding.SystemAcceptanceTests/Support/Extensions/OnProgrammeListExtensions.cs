@@ -1,4 +1,4 @@
-﻿using LearnerDataOuterOnProgramme = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.OnProgramme;
+﻿using LearnerDataOuterOnProgramme = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.OnProgramme;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
 

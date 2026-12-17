@@ -1,7 +1,7 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
-using Milestone = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.Milestone;
+using Milestone = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.Milestone;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.ShortCourse;
 

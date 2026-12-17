@@ -4,7 +4,7 @@ using SFA.DAS.CommitmentsV2.Types;
 using SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
-using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
 

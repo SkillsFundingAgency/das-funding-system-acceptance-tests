@@ -1,12 +1,11 @@
 ﻿using SFA.DAS.CommitmentsV2.Messages.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
-using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
-using LearningSupport = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearningSupport;
+using LearningSupport = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.LearningSupport;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship.Common;
 

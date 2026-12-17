@@ -1,6 +1,6 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
-using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
-using LearnerDataOuterEnglishAndMaths = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.EnglishAndMaths;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
+using LearnerDataOuterEnglishAndMaths = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.EnglishAndMaths;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 

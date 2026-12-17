@@ -2,7 +2,7 @@ using SFA.DAS.CommitmentsV2.Messages.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
-using LearnerDataOuterLearning = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.Learning;
+using LearnerDataOuterLearning = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.Learning;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 
