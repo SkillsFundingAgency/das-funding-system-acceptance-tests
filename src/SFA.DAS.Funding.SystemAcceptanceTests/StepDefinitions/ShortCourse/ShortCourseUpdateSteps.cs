@@ -1,6 +1,7 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
+using Milestone = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.Milestone;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.ShortCourse;
 
@@ -18,7 +19,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
         var builder = new ShortCourseLearnerDataBuilder(testData)
             .WithStartDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate)
             .WithEndDate(shortCourseRequest.Delivery.OnProgramme.Single().ExpectedEndDate)
-            .WithMilestone(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete);
+            .WithMilestone(Milestone.ThirtyPercentLearningComplete);
 
         var updatedRequest = builder.Build();
         await learnerDataOuterApiHelper.UpdateShortCourseLearning(ukprn, testData.ShortCourseLearnerKey, updatedRequest);
@@ -39,7 +40,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
         var builder = new ShortCourseLearnerDataBuilder(testData)
             .WithStartDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate)
             .WithEndDate(shortCourseRequest.Delivery.OnProgramme.Single().ExpectedEndDate)
-            .WithMilestone(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete)
+            .WithMilestone(Milestone.ThirtyPercentLearningComplete)
             .WithCompletionDate(shortCourseRequest.Delivery.OnProgramme.Single().ExpectedEndDate);
 
         var updatedRequest = builder.Build();
@@ -59,7 +60,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
         shortCourseRequest.Delivery.OnProgramme.Single().WithdrawalDate = DateTime.Now;
         shortCourseRequest.Delivery.OnProgramme.Single().WithdrawalReasonCode = Constants.WithdrawalReasonCodeForRedundancy;
         shortCourseRequest.Delivery.OnProgramme.Single().CompletionDate = null; 
-        shortCourseRequest.Delivery.OnProgramme.Single().Milestones.Remove(LearnerDataOuterApiClient.Milestone.LearningComplete);
+        shortCourseRequest.Delivery.OnProgramme.Single().Milestones.Remove(Milestone.LearningComplete);
 
         await learnerDataOuterApiHelper.UpdateShortCourseLearning(ukprn, testData.ShortCourseLearnerKey, shortCourseRequest);
         testData.ExpectGrowthAndSkillsPaymentsEvent = true;
@@ -89,7 +90,7 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
         shortCourseRequest.Delivery.OnProgramme.Single().WithdrawalDate = DateTime.Now;
         shortCourseRequest.Delivery.OnProgramme.Single().WithdrawalReasonCode = Constants.WithdrawalReasonCode;
         shortCourseRequest.Delivery.OnProgramme.Single().CompletionDate = null;
-        shortCourseRequest.Delivery.OnProgramme.Single().Milestones.Remove(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete);
+        shortCourseRequest.Delivery.OnProgramme.Single().Milestones.Remove(Milestone.ThirtyPercentLearningComplete);
 
         await learnerDataOuterApiHelper.UpdateShortCourseLearning(ukprn, testData.ShortCourseLearnerKey, shortCourseRequest);
         testData.ExpectGrowthAndSkillsPaymentsEvent = true;
@@ -133,13 +134,13 @@ public class ShortCourseUpdateSteps(ScenarioContext context, LearnerDataOuterApi
         var ukprn = UkprnProvider.GetUkprnForProvider(provider);
         var shortCourseRequest = testData.ShortCourseCreateUpdateRequests[ukprn];
 
-        var milestones = new List<LearnerDataOuterApiClient.Milestone>();
+        var milestones = new List<Milestone>();
 
         if (thirtyPercent.Equals("isPayable", StringComparison.OrdinalIgnoreCase))
-            milestones.Add(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete);
+            milestones.Add(Milestone.ThirtyPercentLearningComplete);
 
         if (completion.Equals("isPayable", StringComparison.OrdinalIgnoreCase))
-            milestones.Add(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete);
+            milestones.Add(Milestone.ThirtyPercentLearningComplete);
 
         shortCourseRequest.Delivery.OnProgramme.Single().Milestones = milestones;
 

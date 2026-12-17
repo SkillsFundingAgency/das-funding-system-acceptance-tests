@@ -2,7 +2,7 @@ using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Assertions;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
+using Milestone = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.Milestone;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.ShortCourse;
 
@@ -21,7 +21,7 @@ public class ShortCourseProgressionSteps(ScenarioContext context, LearnerDataOut
             .WithCourseCode("ZSC00005")
             .WithStartDate(startDate.Value)
             .WithEndDate(startDate.Value.AddMonths(3))
-            .WithMilestone(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete)
+            .WithMilestone(Milestone.ThirtyPercentLearningComplete)
             .Build()
             .Delivery.OnProgramme.Single();
 

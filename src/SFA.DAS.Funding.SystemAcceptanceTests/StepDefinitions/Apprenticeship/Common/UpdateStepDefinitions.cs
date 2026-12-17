@@ -1,6 +1,6 @@
 ﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship.Common;
 

@@ -1,12 +1,11 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+﻿using LearnerDataOuterOnProgramme = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.OnProgramme;
 
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions
+namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
+
+public static class OnProgrammeListExtensions
 {
-    public static class OnProgrammeListExtensions
+    public static LearnerDataOuterOnProgramme Latest(this List<LearnerDataOuterOnProgramme> onProgrammes)
     {
-        public static LearnerDataOuterApiClient.OnProgramme Latest(this List<LearnerDataOuterApiClient.OnProgramme> onProgrammes)
-        {
-            return onProgrammes.OrderBy(op => op.StartDate).Last();
-        }
+        return onProgrammes.OrderBy(op => op.StartDate).Last();
     }
 }

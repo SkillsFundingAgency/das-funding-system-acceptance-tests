@@ -4,6 +4,7 @@ using SFA.DAS.CommitmentsV2.Types;
 using SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models;
 
@@ -124,7 +125,7 @@ public class ShortCourseApprovalSteps(ScenarioContext context, EarningsSqlClient
         var firstApprenticeshipCreatedEvent = CreateApprenticeshipCreatedEvent(testData, firstCourseOnProgramme, "ABC123");
         await TestServiceBus.Das.SendApprenticeshipApprovedMessage(firstApprenticeshipCreatedEvent);
 
-        var secondCourseRequest = context.Get<LearnerDataOuterApiClient.ShortCourseRequest>("SecondaryShortCourseRequest");
+        var secondCourseRequest = context.Get<ShortCourseRequest>("SecondaryShortCourseRequest");
         var secondCourseOnProgramme = secondCourseRequest.Delivery.OnProgramme.Single();
         var secondApprenticeshipCreatedEvent = CreateApprenticeshipCreatedEvent(testData, secondCourseOnProgramme, "XYZ987");
         await TestServiceBus.Das.SendApprenticeshipApprovedMessage(secondApprenticeshipCreatedEvent);
@@ -145,7 +146,7 @@ public class ShortCourseApprovalSteps(ScenarioContext context, EarningsSqlClient
 
     private ApprenticeshipCreatedEvent CreateApprenticeshipCreatedEvent(
         TestData testData, 
-        LearnerDataOuterApiClient.ShortCourseOnProgramme shortCourseOnProgramme, 
+        ShortCourseOnProgramme shortCourseOnProgramme, 
         string apprenticshipHashedId, 
         ApprenticeshipEmployerType employerType = ApprenticeshipEmployerType.Levy, 
         bool isTransfer = false,

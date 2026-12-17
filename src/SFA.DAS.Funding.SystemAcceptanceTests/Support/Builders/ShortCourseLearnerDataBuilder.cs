@@ -1,10 +1,12 @@
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
+using Milestone = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.Milestone;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 
 public class ShortCourseLearnerDataBuilder
 {
-    private readonly LearnerDataOuterApiClient.ShortCourseRequest _request;
+    private readonly ShortCourseRequest _request;
 
     public ShortCourseLearnerDataBuilder(TestData testData)
     {
@@ -37,11 +39,11 @@ public class ShortCourseLearnerDataBuilder
     /// </summary>
     public static ShortCourseLearnerDataBuilder CreateNew(TestData testData) => new(testData, true);
 
-    private static LearnerDataOuterApiClient.ShortCourseRequest BuildDefaultRequest(TestData testData)
+    private static ShortCourseRequest BuildDefaultRequest(TestData testData)
     {
-        return new LearnerDataOuterApiClient.ShortCourseRequest
+        return new ShortCourseRequest
         {
-            Learner = new LearnerDataOuterApiClient.ShortCourseLearnerRequestDetails
+            Learner = new ShortCourseLearnerRequestDetails
             {
                 Uln = long.Parse(testData.Uln),
                 LearnerRef = "test",
@@ -51,11 +53,11 @@ public class ShortCourseLearnerDataBuilder
                 Email = "learner@test.com",
                 HasEhcp = false
             },
-            Delivery = new LearnerDataOuterApiClient.ShortCourseDelivery
+            Delivery = new ShortCourseDelivery
             {
                 OnProgramme =
             [
-                new LearnerDataOuterApiClient.ShortCourseOnProgramme
+                new ShortCourseOnProgramme
                 {
                     CourseCode = "ZSC00004",
                     AgreementId = "SCAgreement1",
@@ -107,7 +109,7 @@ public class ShortCourseLearnerDataBuilder
         return this;
     }
 
-    public ShortCourseLearnerDataBuilder WithMilestone(LearnerDataOuterApiClient.Milestone milestone)
+    public ShortCourseLearnerDataBuilder WithMilestone(Milestone milestone)
     {
         _request.Delivery.OnProgramme.Single().Milestones.Add(milestone);
 
@@ -121,7 +123,7 @@ public class ShortCourseLearnerDataBuilder
         return this;
     }
 
-    public LearnerDataOuterApiClient.ShortCourseRequest Build()
+    public ShortCourseRequest Build()
     {
         return _request;
     }

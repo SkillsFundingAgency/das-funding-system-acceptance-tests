@@ -2,6 +2,7 @@ using SFA.DAS.CommitmentsV2.Messages.Events;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 using SFA.DAS.Funding.SystemAcceptanceTests.Support.Dates;
+using LearnerDataOuterLearning = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.Learning;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
 
@@ -158,13 +159,13 @@ public class LearningSqlClient
             new { learningKey });
     }
 
-    public List<LearnerDataOuterApiClient.Learning> GetApprovedLearners(long ukprn, int academicYear)
+    public List<LearnerDataOuterLearning> GetApprovedLearners(long ukprn, int academicYear)
     {
         var dates = AcademicYearParser.ParseFrom(academicYear);
 
         // Mirrors Learning's GetLearningsByAcademicYearQueryHandler (approved episode for the provider)
         // plus its IsActiveInYear filter, so this returns the same learners as the get learners endpoint
-        var learners = _sqlServerClient.GetList<LearnerDataOuterApiClient.Learning>(
+        var learners = _sqlServerClient.GetList<LearnerDataOuterLearning>(
             @"SELECT DISTINCT lrn.[Uln], lrn.[Key]
               FROM [dbo].[ApprenticeshipLearning] l
               INNER JOIN [dbo].[Learner] lrn ON lrn.[Key] = l.[LearnerKey]

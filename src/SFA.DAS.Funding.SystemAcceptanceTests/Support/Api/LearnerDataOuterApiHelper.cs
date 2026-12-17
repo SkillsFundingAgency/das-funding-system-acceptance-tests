@@ -1,4 +1,5 @@
 ﻿using SFA.DAS.CommitmentsV2.Messages.Events;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models;
 using static SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.LearnerDataOuterApiClient;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
