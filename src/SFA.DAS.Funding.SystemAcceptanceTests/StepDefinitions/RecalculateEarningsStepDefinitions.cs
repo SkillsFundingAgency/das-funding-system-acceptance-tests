@@ -1,11 +1,13 @@
 ﻿using Newtonsoft.Json;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
-using SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
-using SFA.DAS.Learning.Types;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.EarningsDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 
@@ -14,16 +16,16 @@ public class RecalculateEarningsStepDefinitions
 {
     private readonly ScenarioContext _context;
     private readonly EarningsSqlClient _earningsEntitySqlClient;
-    private readonly ApprenticeshipsInnerApiHelper _apprenticeshipsInnerApiHelper;
+    private readonly LearningInnerApiHelper _learningInnerApiHelper;
 
     public RecalculateEarningsStepDefinitions(
         ScenarioContext context, 
         EarningsSqlClient earningsSqlClient,
-        ApprenticeshipsInnerApiHelper apprenticeshipsInnerApiHelper)
+        LearningInnerApiHelper learningInnerApiHelper)
     {
         _context = context;
         _earningsEntitySqlClient = earningsSqlClient;
-        _apprenticeshipsInnerApiHelper = apprenticeshipsInnerApiHelper;
+        _learningInnerApiHelper = learningInnerApiHelper;
     }
 
     [Given(@"the total price is above or below or at the funding band maximum")]
@@ -69,8 +71,8 @@ public class RecalculateEarningsStepDefinitions
     {
         var testData = _context.Get<TestData>();
 
-        await _apprenticeshipsInnerApiHelper.CreatePriceChangeRequest(_context, testData.NewTrainingPrice, testData.NewAssessmentPrice, testData.PriceChangeEffectiveFrom);
-        await _apprenticeshipsInnerApiHelper.ApprovePendingPriceChangeRequest(_context, testData.NewTrainingPrice, testData.NewAssessmentPrice, testData.PriceChangeApprovedDate);
+        await _learningInnerApiHelper.CreatePriceChangeRequest(_context, testData.NewTrainingPrice, testData.NewAssessmentPrice, testData.PriceChangeEffectiveFrom);
+        await _learningInnerApiHelper.ApprovePendingPriceChangeRequest(_context, testData.NewTrainingPrice, testData.NewAssessmentPrice, testData.PriceChangeApprovedDate);
     }
 
     [When(@"the start date change is approved")]
@@ -186,7 +188,7 @@ public class RecalculateEarningsStepDefinitions
     [Then(@"the history of old earnings is maintained with (.*)")]
     public async Task HistoryOfOldEarningsIsMaintained(double old_instalment_amount)
     {
-        List<TestSupport.Instalment>? historicalInstalments = null;
+        List<Support.Messaging.Instalment>? historicalInstalments = null;
         await WaitHelper.WaitForIt(() =>
         {
             var earningsApprenticeshipModel = _earningsEntitySqlClient.GetApprenticeshipEarningsEntityModel(_context);
@@ -201,7 +203,7 @@ public class RecalculateEarningsStepDefinitions
                 return false;
             }
 
-            historicalInstalments = JsonConvert.DeserializeObject<TestSupport.EarningsProfileUpdatedEvent>(historicalInstalmentsString)?.Instalments;
+            historicalInstalments = JsonConvert.DeserializeObject<Support.Messaging.EarningsProfileUpdatedEvent>(historicalInstalmentsString)?.Instalments;
             return historicalInstalments != null;
         }, "Failed to find installments in Earnings Profile History");
 

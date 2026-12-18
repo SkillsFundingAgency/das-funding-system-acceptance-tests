@@ -1,13 +1,13 @@
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Assertions;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
+using Milestone = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.Milestone;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.ShortCourse;
 
 [Binding]
-public class ShortCourseProgressionSteps(ScenarioContext context, LearnerDataOuterApiClient learnerDataOuterApiHelper, ShortCourseEarningsAndPaymentsAssertionHelper assertionHelper)
+public class ShortCourseProgressionSteps(ScenarioContext context, LearnerDataOuterApiClient learnerDataOuterApiHelper, ShortCourseEarningsAssertions assertionHelper)
 {
     [When("SLD submits a progression PUT for a new course with start date (.*) alongside the existing course")]
     public async Task SLDSubmitsAProgressionPUTForANewCourseWithStartDateAlongsideTheExistingCourse(TokenisableDateTime startDate)
@@ -21,7 +21,7 @@ public class ShortCourseProgressionSteps(ScenarioContext context, LearnerDataOut
             .WithCourseCode("ZSC00005")
             .WithStartDate(startDate.Value)
             .WithEndDate(startDate.Value.AddMonths(3))
-            .WithMilestone(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete)
+            .WithMilestone(Milestone.ThirtyPercentLearningComplete)
             .Build()
             .Delivery.OnProgramme.Single();
 

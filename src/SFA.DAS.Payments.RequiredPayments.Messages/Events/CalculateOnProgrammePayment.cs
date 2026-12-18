@@ -1,9 +1,10 @@
-﻿using SFA.DAS.Payments.Messages.Core.Events;
-using SFA.DAS.Payments.Model.Core;
+﻿using SFA.DAS.Payments.Model.Core;
 using SFA.DAS.Payments.Model.Core.Entities;
 using SFA.DAS.Payments.Model.Core.OnProgramme;
 
 namespace SFA.DAS.Payments.FundingSource.Messages.Commands;//Note: This is the namespace that the CalculateOnProgrammePayment class is in and intentionally does not match the project
+
+#pragma warning disable 8618
 
 public class CalculateOnProgrammePayment
 {
@@ -65,3 +66,5 @@ public enum FundingPlatformType : byte
     SubmitLearnerData = 1,
     DigitalApprenticeshipService
 }
+
+#pragma warning restore 8618

@@ -1,6 +1,7 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship.Common;
 
@@ -10,7 +11,7 @@ public class UpdateStepDefinitions(
     LearnerDataOuterApiHelper learnerDataOuterApiHelper,
     LearnerDataSqlClient learnerDataSqlClient,
     LearningSqlClient learningSqlClient,
-    Helpers.Http.ApprovalsStubClient approvalsStubClient)
+    ApprovalsStubClient approvalsStubClient)
 {
 
     [Given(@"SLD submit updated learners details")]
@@ -52,7 +53,7 @@ public class UpdateStepDefinitions(
         var currentRequest = testData.LearnerDataBuilder.Build();
         var current = ToSnapshot(currentRequest);
 
-        var changes = new List<Helpers.Http.ApprovalsStubClient.ApprovalsChange>();
+        var changes = new List<ApprovalsStubClient.ApprovalsChange>();
 
         if (!string.Equals(previous.Prices, current.Prices, StringComparison.Ordinal))
         {
@@ -141,12 +142,12 @@ public class UpdateStepDefinitions(
             .Select(x => $"{ToWireDate(x.FromDate.GetValueOrDefault())}|{x.TrainingPrice}|{x.EpaoPrice}"));
     }
 
-    private static Helpers.Http.ApprovalsStubClient.ApprovalsChange CreateChange(string changeType, string oldValue, string newValue)
+    private static ApprovalsStubClient.ApprovalsChange CreateChange(string changeType, string oldValue, string newValue)
     {
-        return new Helpers.Http.ApprovalsStubClient.ApprovalsChange
+        return new ApprovalsStubClient.ApprovalsChange
         {
             ChangeType = changeType,
-            Data = new Helpers.Http.ApprovalsStubClient.ApprovalsChangeData
+            Data = new ApprovalsStubClient.ApprovalsChangeData
             {
                 Old = oldValue,
                 New = newValue

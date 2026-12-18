@@ -1,5 +1,5 @@
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 

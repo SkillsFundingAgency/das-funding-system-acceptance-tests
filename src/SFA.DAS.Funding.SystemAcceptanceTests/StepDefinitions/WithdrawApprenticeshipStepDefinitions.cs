@@ -1,7 +1,10 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.EarningsDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 
@@ -9,7 +12,7 @@ namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 internal class WithdrawApprenticeshipStepDefinitions
 {
     private readonly ScenarioContext _context;
-    private readonly LearningSqlClient _apprenticeshipSqlClient;
+    private readonly LearningSqlClient _learningSqlClient;
     private readonly EarningsSqlClient _earningsSqlClient;
     public WithdrawApprenticeshipStepDefinitions(
         ScenarioContext context,
@@ -17,7 +20,7 @@ internal class WithdrawApprenticeshipStepDefinitions
         EarningsSqlClient earningsSqlClient)
     {
         _context = context;
-        _apprenticeshipSqlClient = apprenticeshipSqlClient;
+        _learningSqlClient = apprenticeshipSqlClient;
         _earningsSqlClient = earningsSqlClient;
     }
 
@@ -27,11 +30,11 @@ internal class WithdrawApprenticeshipStepDefinitions
     public async Task ApprenticeshipIsMarkedAsWithdrawn()
     {
         var testData = _context.Get<TestData>();
-        SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql.Learning? apprenticeship = null;
+        Support.Data.Models.LearningDb.Learning? apprenticeship = null;
 
         await WaitHelper.WaitForIt(() =>
         {
-            apprenticeship = _apprenticeshipSqlClient.GetApprenticeship(testData.LearningKey);
+            apprenticeship = _learningSqlClient.GetApprenticeship(testData.LearningKey);
 
             return apprenticeship.Episodes.GetEpisode
             (testData.CommitmentsApprenticeshipCreatedEvent.ProviderId, testData.LearningKey).WithdrawalDate == testData.LastDayOfLearning;
@@ -43,11 +46,11 @@ internal class WithdrawApprenticeshipStepDefinitions
     public async Task LastDayOfLearningIsSetToDateInLearningDb(TokenisableDateTime withdrawalDate)
     {
         var testData = _context.Get<TestData>();
-        SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql.Learning? apprenticeship = null;
+        Support.Data.Models.LearningDb.Learning? apprenticeship = null;
 
         await WaitHelper.WaitForIt(() =>
         {
-            apprenticeship = _apprenticeshipSqlClient.GetApprenticeship(testData.LearningKey);
+            apprenticeship = _learningSqlClient.GetApprenticeship(testData.LearningKey);
             var earnings  = _earningsSqlClient.GetApprenticeshipEarningsEntityModel(_context);
 
             return 

@@ -1,7 +1,9 @@
 using DC.ILR.FundingService.FM36.FundingOutput.Model.Output;
+using SFA.DAS.CommitmentsV2.Messages.Events;
 using SFA.DAS.Funding.ApprenticeshipPayments.Types;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
 using SFA.DAS.Learning.Types;
 using SFA.DAS.Payments.FundingSource.Messages.Commands;
 using CommitmentsMessages = SFA.DAS.CommitmentsV2.Messages.Events;
@@ -38,19 +40,19 @@ public class TestData
     internal DateTime NewEndDate { get; set; }
     internal DateTime? PlannedEndDate { get; set; }
     internal DateTime? OriginalStartDate { get; set; }
-    internal List<TestSupport.Payments> PaymentDbRecords { get; set; }
+    internal List<Support.Data.Models.PaymentsDb.Payments> PaymentDbRecords { get; set; }
     internal List<FM36Learner> FM36Learners { get; set; }
     internal ApprenticeshipEarningsRecalculatedEvent? ApprenticeshipEarningsRecalculatedEvent { get; set; }
-    internal CommitmentsMessages.ApprenticeshipCreatedEvent CommitmentsApprenticeshipCreatedEvent { get; set; }
+    internal ApprenticeshipCreatedEvent CommitmentsApprenticeshipCreatedEvent { get; set; }
     internal List<FinalisedOnProgammeLearningPaymentEvent> FinalisedPaymentsList { get; set; }
     internal List<CalculateOnProgrammePayment> CalculatedOnProgrammePaymentList { get; set; }
-    internal LearnerDataOuterApiClient.LearnerDataRequest? LearnerData { get; set; }
+    internal LearnerDataRequest? LearnerData { get; set; }
     internal SFA.DAS.LearnerData.Events.LearnerDataEvent? PublishedLearnerDataEvent { get; set; }
-    internal LearnerDataOuterApiClient.UpdateLearnerRequest? UpdateLearnerData { get; set; }
-    internal LearnerDataOuterApiClient.GetLearnerResponse? LearnersOnService { get; set; }
-    internal LearnerDataOuterApiClient.GetLearnerResponse? ShortCourseLearnersResponse { get; set; }
-    internal LearnerDataOuterApiClient.GetShortCourseEarningsResponse? ShortCourseEarningsResponse { get; set; }
-    internal LearnerDataOuterApiClient.GetProviderRefDataResponse? ProviderRefData { get; set; }
+    internal UpdateLearnerRequest? UpdateLearnerData { get; set; }
+    internal GetLearnerResponse? LearnersOnService { get; set; }
+    internal GetLearnerResponse? ShortCourseLearnersResponse { get; set; }
+    internal GetShortCourseEarningsResponse? ShortCourseEarningsResponse { get; set; }
+    internal GetProviderRefDataResponse? ProviderRefData { get; set; }
     internal LearnerDataBuilder? LearnerDataBuilder { get; set; }
     internal EndDateChangedEvent EndDateChangedEvent { get; set; }
     internal LearningWithdrawnEvent LearningWithdrawnEvent { get; set; }
@@ -64,12 +66,12 @@ public class TestData
     internal GrowthAndSkillsPaymentsRecalculatedEvent? MathsAndEnglishGrowthAndSkillsPaymentsEvent { get; set; }
     internal GrowthAndSkillsPaymentsRecalculatedEvent? ShortCourseGrowthAndSkillsPaymentsEvent { get; set; }
 
-    internal Dictionary<long, LearnerDataOuterApiClient.ShortCourseRequest> ShortCourseCreateUpdateRequests { get; set; }
+    internal Dictionary<long, ShortCourseRequest> ShortCourseCreateUpdateRequests { get; set; }
     internal string? ProgressionCourseCode { get; set; }
     public TestData(string uln)
     {
         Uln = uln;
-        ShortCourseCreateUpdateRequests = new Dictionary<long, LearnerDataOuterApiClient.ShortCourseRequest>();
+        ShortCourseCreateUpdateRequests = new Dictionary<long, ShortCourseRequest>();
     }
 }
 #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.

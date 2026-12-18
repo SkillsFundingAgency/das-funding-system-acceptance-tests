@@ -1,7 +1,9 @@
-﻿using SFA.DAS.Funding.ApprenticeshipEarnings.Types;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Extensions;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Assertions;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.EarningsDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 

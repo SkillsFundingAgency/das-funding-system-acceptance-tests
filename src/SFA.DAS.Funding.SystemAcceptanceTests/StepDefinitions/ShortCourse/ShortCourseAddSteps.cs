@@ -1,7 +1,7 @@
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
+using Milestone = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.Milestone;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.ShortCourse;
 
@@ -210,7 +210,7 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
         var builder = new ShortCourseLearnerDataBuilder(testData)
             .WithStartDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate)
             .WithEndDate(shortCourseRequest.Delivery.OnProgramme.Single().ExpectedEndDate)
-            .WithMilestone(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete);
+            .WithMilestone(Milestone.ThirtyPercentLearningComplete);
 
         var updatedRequest = builder.Build();
         await learnerDataOuterApiHelper.AddShortCourseLearnerData(testData.Ukprn, updatedRequest);
@@ -227,7 +227,7 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
         var builder = new ShortCourseLearnerDataBuilder(testData)
             .WithStartDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate)
             .WithEndDate(shortCourseRequest.Delivery.OnProgramme.Single().ExpectedEndDate)
-            .WithMilestone(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete)
+            .WithMilestone(Milestone.ThirtyPercentLearningComplete)
             .WithCompletionDate(shortCourseRequest.Delivery.OnProgramme.Single().ExpectedEndDate);
 
         var updatedRequest = builder.Build();
@@ -245,7 +245,7 @@ public class ShortCourseAddSteps(ScenarioContext context, LearnerDataOuterApiCli
         var builder = new ShortCourseLearnerDataBuilder(testData)
             .WithStartDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate)
             .WithEndDate(shortCourseRequest.Delivery.OnProgramme.Single().ExpectedEndDate)
-            .WithMilestone(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete)
+            .WithMilestone(Milestone.ThirtyPercentLearningComplete)
             .WithWithdrawalDate(shortCourseRequest.Delivery.OnProgramme.Single().StartDate);
 
         var updatedRequest = builder.Build();

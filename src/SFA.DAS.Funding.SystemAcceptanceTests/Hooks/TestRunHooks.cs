@@ -1,10 +1,10 @@
-using System.Reflection;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure;
 using SFA.DAS.Funding.SystemAcceptanceTests.Infrastructure.Messages;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 
@@ -55,7 +55,7 @@ public class TestRunHooks
         // pv2TestMessageBus.Start(config, config.Pv2FundingSourceQueue, config.Pv2ServiceBusFqdn).GetAwaiter().GetResult();
         // TestServiceBus.Pv2 = pv2TestMessageBus;
 
-        BaseQueueReciever.SetConfig(config);
+        BaseQueueReceiver.SetConfig(config);
     }
 
     [BeforeTestRun(Order = 4)]
@@ -68,9 +68,9 @@ public class TestRunHooks
     public static void RegisterSingletons()
     {
         StaticObjects.EarningsOuterClient = new EarningsOuterClient();
-        StaticObjects.ApprenticeshipsSqlClient = new LearningSqlClient();
+        StaticObjects.LearningSqlClient = new LearningSqlClient();
         StaticObjects.EarningsSqlClient = new EarningsSqlClient();
-        StaticObjects.ApprenticeshipsInnerApiHelper = new ApprenticeshipsInnerApiHelper();
+        StaticObjects.LearningInnerApiHelper = new LearningInnerApiHelper();
         StaticObjects.EarningsInnerApiHelper = new EarningsInnerApiHelper();
         StaticObjects.LearnerDataOuterApiHelper = new LearnerDataOuterApiHelper();
         StaticObjects.CoursesSqlClient = new CoursesSqlClient();

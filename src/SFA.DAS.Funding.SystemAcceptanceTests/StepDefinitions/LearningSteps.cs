@@ -1,8 +1,12 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
-using SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship.Common;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship.Common;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
+using SFA.DAS.CommitmentsV2.Messages.Events;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 
@@ -76,7 +80,7 @@ public class LearningSteps (ScenarioContext context, LearningSqlClient learningS
     }
 
     // Creates a draft apprenticeship for a new learner under the scenario's UKPRN, active in the current academic year
-    private async Task<CommitmentsV2.Messages.Events.ApprenticeshipCreatedEvent> CreateDraftLearnerForProvider()
+    private async Task<ApprenticeshipCreatedEvent> CreateDraftLearnerForProvider()
     {
         var startDate = TokenisableDateTime.FromString("currentAY-08-23").Value;
         var plannedEndDate = TokenisableDateTime.FromString("currentAYPlusTwo-08-23").Value;

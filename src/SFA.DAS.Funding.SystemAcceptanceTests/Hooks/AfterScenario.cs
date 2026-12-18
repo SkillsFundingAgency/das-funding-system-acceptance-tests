@@ -1,7 +1,4 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
-using System.Text.Json;
-
-namespace SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
+﻿namespace SFA.DAS.Funding.SystemAcceptanceTests.Hooks;
 
 [Binding]
 internal class AfterScenario

@@ -1,8 +1,10 @@
 ﻿using SFA.DAS.CommitmentsV2.Messages.Events;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Data;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Extensions;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions;
 
@@ -106,7 +108,7 @@ public class LearnerDataSteps(ScenarioContext context, LearnerDataOuterApiHelper
     public async Task ThenWeHaveStoredTheLearningTypeForThatLearning(string expectedLearningType)
     {
         var testData = context.Get<TestData>();
-        var expected = LearningTypeHelper.Parse(expectedLearningType);
+        var expected = LearningTypeMapper.Parse(expectedLearningType);
 
         await WaitHelper.WaitForIt(
             () => learningSqlClient.GetApprenticeshipByUln(testData.Uln) != null,

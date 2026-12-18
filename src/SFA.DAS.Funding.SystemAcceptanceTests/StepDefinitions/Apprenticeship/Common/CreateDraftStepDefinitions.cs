@@ -1,10 +1,12 @@
 ﻿using SFA.DAS.CommitmentsV2.Messages.Events;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Data;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Events;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Sql;
-using SFA.DAS.Funding.SystemAcceptanceTests.TestSupport;
-using static SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient;
-using LearningSupport = SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http.LearnerDataOuterApiClient.LearningSupport;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Data.Models.LearningDb;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Messaging;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Tokenisation;
+using LearningSupport = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.LearningSupport;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.Apprenticeship.Common;
 
@@ -191,11 +193,11 @@ public class CreateDraftStepDefinitions(
             testData.LearnerData = await learnerDataOuterApiHelper.AddLearnerData(
                 testData.Uln,
                 testData.Ukprn,
-                LearningTypeHelper.Parse(learningType));
+                LearningTypeMapper.Parse(learningType));
         }
         else
         {
-            testData.LearnerData.Delivery.OnProgramme.First().StandardCode = LearningTypeHelper.GetStandardCode(learningType);
+            testData.LearnerData.Delivery.OnProgramme.First().StandardCode = LearningTypeMapper.GetStandardCode(learningType);
             await learnerDataOuterApiHelper.AddLearnerData(testData.Ukprn, testData.LearnerData);
         }
 
@@ -313,7 +315,7 @@ public class CreateDraftStepDefinitions(
                             EpaoPrice = (int?)p.EndPointAssessmentPrice,
                             FromDate = p.FromDate
                         }).ToList(),
-                        LearningSupport = new List<Helpers.Http.LearnerDataOuterApiClient.LearningSupport>()
+                        LearningSupport = new List<LearningSupport>()
                     }
                 },
                 EnglishAndMaths = new List<StubEnglishAndMaths>()

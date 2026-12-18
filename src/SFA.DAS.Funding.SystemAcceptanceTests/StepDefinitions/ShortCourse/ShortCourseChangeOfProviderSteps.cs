@@ -1,5 +1,6 @@
-﻿using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Builders;
-using SFA.DAS.Funding.SystemAcceptanceTests.Helpers.Http;
+﻿using SFA.DAS.Funding.SystemAcceptanceTests.Support.Api;
+using SFA.DAS.Funding.SystemAcceptanceTests.Support.Builders;
+using Milestone = SFA.DAS.Funding.SystemAcceptanceTests.Support.Api.Models.LearnerData.Milestone;
 
 namespace SFA.DAS.Funding.SystemAcceptanceTests.StepDefinitions.ShortCourse;
 
@@ -50,7 +51,7 @@ public class ShortCourseChangeOfProviderSteps(ScenarioContext context, LearnerDa
             createShortCourseRequest = ShortCourseLearnerDataBuilder.CreateNew(testData)
                 .WithStartDate(DateTime.Now.AddMonths(-2))
                 .WithEndDate(DateTime.Now.AddMonths(2))
-                .WithMilestone(LearnerDataOuterApiClient.Milestone.ThirtyPercentLearningComplete)
+                .WithMilestone(Milestone.ThirtyPercentLearningComplete)
                 .Build();
         }
         else
